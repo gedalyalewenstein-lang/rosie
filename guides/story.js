@@ -96,7 +96,7 @@
 
   /* 3. חשיפה עדינה של רכיבים שמתחת לקפל */
   if (!("IntersectionObserver" in window)) return;
-  var sel = "article>h2,article>h3,.pull,.box,.tbl,.timeline li,.sources,.cta,.cards li,.shelf";
+  var sel = "article>h2,article>h3,.pull,.box,.tbl,.sources,.cta,.cards li,.shelf";
   var rio = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });

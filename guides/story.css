@@ -81,12 +81,6 @@ h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;font-size:22px;l
 .box p{margin:0 0 14px}
 
 /* ציר זמן */
-.timeline{position:relative;list-style:none;padding:4px 0 0;margin:28px 0 40px;border:0}
-.timeline::before{content:"";position:absolute;right:6px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(var(--warm),var(--gold),var(--acc))}
-.timeline li{position:relative;padding-inline-start:30px;margin:0 0 18px;line-height:1.6;font-size:17.5px}
-.timeline li::before{content:"";position:absolute;right:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2.5px solid var(--warm);box-shadow:0 0 0 4px var(--bg)}
-.timeline li:last-child::before{border-color:var(--acc);background:var(--acc)}
-.timeline b{font-family:"Heebo",system-ui,sans-serif;display:block;font-size:14.5px;font-weight:700;color:var(--warm);letter-spacing:.05em;font-variant-numeric:tabular-nums}
 
 /* טבלאות: נכנסות ברוחב העמוד, בלי גלילה הצידה. בטלפון: אות 13 וריווח 8 (ב-guides.css) */
 .tbl{margin:28px 0;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
@@ -227,7 +221,7 @@ footer{border-top:1px solid var(--line)}
     @keyframes prog{to{transform:scaleX(1)}}
   }
   @supports (animation-timeline:view()){
-    article>h2,article>h3,.pull,.box,.tbl,.timeline li,.sources,.cta,.cards li,.shelf,.chapters li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    article>h2,article>h3,.pull,.box,.tbl,.sources,.cta,.cards li,.shelf,.chapters li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
     h2 .n::after{animation:rule linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
     .pull::before,.pull::after{animation:rule linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
     @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
