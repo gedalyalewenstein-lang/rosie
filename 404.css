@@ -27,12 +27,13 @@ ul,ol{padding-inline-start:22px}li{margin:6px 0}
 b,strong{font-weight:700}
 .formula{background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:14px;padding:6px 16px;margin:16px 0}
 .formula p{margin:10px 0}
-.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+/* טבלאות: תמיד ברוחב העמוד, בלי גלילה הצידה (בקשת הבעלים 1.12) */
+.tbl{overflow:hidden;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;overflow-wrap:break-word}
 th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:700;color:var(--mute);font-size:14px}
 tr:last-child td{border-bottom:0}
-td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+td{font-variant-numeric:tabular-nums}
 .cta{margin:48px 0 8px;padding:22px 18px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
 .cta h2{margin:0 0 6px;font-size:22px}
 .cta p{margin:0 0 16px;color:var(--mute)}
@@ -67,6 +68,21 @@ footer .fmore a{display:inline-flex;align-items:center;min-height:44px;padding:0
 footer nav.flegal a{font-size:13px;font-weight:500;line-height:16px;color:var(--mute);white-space:normal}
 @media (prefers-reduced-motion:no-preference){.top nav a,footer nav a{transition:transform 120ms cubic-bezier(.32,.72,0,1)}.top nav a:active,footer nav a:active{transform:scale(.97)}}
 @media (min-width:640px){h1{font-size:40px}.btns{grid-template-columns:1fr 1fr}}
+/* טלפון: אות קטנה יותר וריווח צר כדי שכל טבלה תיכנס. טבלה רחבה (.stack) נפרסת לקוביות: שורה = קובייה, "תווית: ערך" */
+@media (max-width:600px){
+.tbl table{font-size:13px;line-height:1.45}
+.tbl th{font-size:12px;letter-spacing:0}
+.tbl th,.tbl td{padding:8px}
+.tbl.stack table,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block}
+.tbl.stack thead,.tbl.stack tr:has(>th){display:none}
+.tbl.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl.stack tr:last-child{border-bottom:0}
+.tbl.stack td{padding:2px 0;border:0;background:none}
+.tbl.stack td:empty{display:none}
+.tbl.stack td::before{content:attr(data-label) ": ";color:var(--mute);font-weight:600}
+.tbl.stack td:first-child{padding:0 0 4px;font-size:15px;font-weight:600;color:var(--ink)}
+.tbl.stack td:first-child::before{content:none}
+}
 @media (prefers-reduced-motion:no-preference){.btn,.cards a{transition:transform .15s ease}.btn:active,.cards a:active{transform:scale(.98)}}
 .skip{position:fixed;top:8px;right:8px;z-index:20;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);transform:translateY(-160%)}
 .skip:focus{transform:none}

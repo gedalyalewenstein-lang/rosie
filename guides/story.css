@@ -88,12 +88,10 @@ h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;font-size:22px;l
 .timeline li:last-child::before{border-color:var(--acc);background:var(--acc)}
 .timeline b{font-family:"Heebo",system-ui,sans-serif;display:block;font-size:14.5px;font-weight:700;color:var(--warm);letter-spacing:.05em;font-variant-numeric:tabular-nums}
 
-/* טבלאות: גלילה אופקית פנימית בטלפון עם צל שמרמז שיש עוד */
-.tbl{margin:28px 0;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(to left,var(--paper) 30%,transparent) right/36px 100% no-repeat local,linear-gradient(to right,var(--paper) 30%,transparent) left/36px 100% no-repeat local,
-  radial-gradient(farthest-side at 100% 50%,rgba(60,40,20,.16),transparent) right/12px 100% no-repeat scroll,radial-gradient(farthest-side at 0 50%,rgba(60,40,20,.16),transparent) left/12px 100% no-repeat scroll,var(--paper)}
+/* טבלאות: נכנסות ברוחב העמוד, בלי גלילה הצידה. בטלפון: אות 13 וריווח 8 (ב-guides.css) */
+.tbl{margin:28px 0;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
 table{font-size:15px;line-height:1.55}
-th{color:var(--warm);font-size:12.5px;font-weight:700;letter-spacing:.06em;background:color-mix(in srgb,var(--raise) 70%,transparent);padding:12px 14px}
+th{color:var(--warm);font-size:12px;font-weight:700;letter-spacing:.06em;background:color-mix(in srgb,var(--raise) 70%,transparent);padding:12px 14px}
 td{padding:11px 14px;color:var(--body)}
 tr:nth-child(odd) td{background:color-mix(in srgb,var(--raise) 28%,transparent)}
 td i{font-style:normal;color:var(--mute);direction:ltr;unicode-bidi:isolate;font-size:.92em}

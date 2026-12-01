@@ -113,13 +113,12 @@ select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .faq p{margin:0 0 8px}
 .sources ol{padding-inline-start:20px;font-size:14px;line-height:1.5;color:var(--mute)}
 .sources li{margin:0 0 8px}
-.wtable .tbl td:not(:first-child),.wtable .tbl th:not(:first-child){text-align:center;white-space:nowrap}
+.wtable .tbl td:not(:first-child),.wtable .tbl th:not(:first-child){text-align:center}
 .wtable td{font-variant-numeric:tabular-nums}
-.wtable td:last-child{white-space:nowrap}
 .wtable sup a{text-decoration:none;font-size:11px;padding:0 2px}
 .grid2.sug{margin-top:14px}
 .wtable .note{margin:0 0 8px}
-.wtable .tbl{overflow-x:auto;margin:0 0 12px}
+.wtable .tbl{margin:0 0 12px}
 .sources li a{color:var(--acc-ink);overflow-wrap:anywhere}
 .calc .btn{width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
 .calc .btn.ghost{margin:10px 0 0}
