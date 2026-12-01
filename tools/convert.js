@@ -89,7 +89,7 @@
   var form = document.getElementById('conv');
   if (!form || !parseNum) return;
   var $ = function (id) { return document.getElementById(id); };
-  var n = function (v, d) { return isFinite(v) ? (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString('he-IL', { maximumFractionDigits: d }) : '-'; };
+  var n = function (v, d) { return isFinite(v) ? (Math.round(v * Math.pow(10, d)) / Math.pow(10, d) + 0).toLocaleString('he-IL', { maximumFractionDigits: d }) : '-'; };
 
   // רשימת הרכיבים נבנית מהטבלה (אותה רשימה כמו בטבלה הסטטית)
   var sel = $('c-ing');
@@ -106,7 +106,8 @@
     $('o-sub').textContent = !r ? '-' : (toVol ? n(r.tbsp, 1) + ' כפות · ' + n(r.tsp, 1) + ' כפיות' : n(r.cup, 2) + ' כוס · ' + n(r.tbsp, 1) + ' כפות · ' + n(r.tsp, 1) + ' כפיות') + ' · ' + n(r.ml, 0) + ' מ״ל';
     $('h-c').hidden = !!r;
     var t = parseTemp($('t-qty').value), isF = $('t-unit').value === 'f', tok = isFinite(t) && Math.abs(t) <= 10000;
-    $('o-t').textContent = tok ? n(isF ? fToC(t) : cToF(t), 0) + (isF ? '°C' : '°F') : '-';
+    var tv = isF ? fToC(t) : cToF(t);
+    $('o-t').textContent = tok ? n(tv, Math.abs(tv) < 10 ? 1 : 0) + (isF ? '°C' : '°F') : '-';
     $('h-t').hidden = tok;
     var wu = $('w-unit').value, w = weight(parseNum($('w-qty').value), wu);
     $('o-w').textContent = !w ? '-' : wu === 'g' || wu === 'kg' ? n(w.oz, 2) + ' אונקיות · ' + n(w.lb, 3) + ' פאונד' : n(w.g, w.g < 10 ? 1 : 0) + ' גרם';

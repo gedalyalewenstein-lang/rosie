@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-q6CV1lofu+3ZWKEVeoQFeJ3/VD4zpBR+3Aa3bdmfamo=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-EDEsWOCjlpJOl7la2gGkrZHn+U6tMrYNbHK7xtVNwL0=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2910,7 +2910,7 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35)}
 .lpn-nav .lp-logo,.lpn-nav .lp-logo .mzw{color:#F2F2F7}.lpn-nav .lp-logo .mzw{font-size:30px}.lpn-nav .mzi::after{background:#7FCBA8}
 .lpn-navr{display:flex;align-items:center;gap:4px}
-.lp .lpn-nav .lp-enter{height:44px;padding-inline:16px;border:0;border-radius:var(--r-pill);color:#F2F2F7;font:var(--f-sub)}
+.lp .lpn-nav .lp-enter{height:44px;padding-inline:16px;border:0;border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:#F2F2F7;font:var(--f-sub);font-weight:600;white-space:nowrap}
 .lp .lpn-go{display:inline-flex;align-items:center;height:44px;padding-inline:20px;border-radius:var(--r-pill);background:#38E0A0;color:#04170E;font:600 15px/20px var(--ui);white-space:nowrap}
 /* (c) מניפסט: אפקט הגלילה היחיד בטקסט. מילים מ-20% ל-100% */
 .lpn-mani{padding-block:96px 0}
@@ -3000,7 +3000,7 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 .lpn-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lp .lpn-tiles>*{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:16px;border-radius:16px;background:var(--surface);color:var(--label);font:var(--f-head);text-align:start;width:100%}
 .lpn-tiles .schev{margin:0}
-.lpn-foot .lp-legal{margin-top:24px;border:0;padding:0;column-gap:16px}
+.lpn-foot .lp-legal{margin-top:16px;border:0;padding:0}
 .lpn-mark{display:block;margin-block:48px 0;text-align:center;color:var(--label);line-height:1}
 .lpn-mark .mzw{font-size:52px}
 /* "מיזו מתאימה את עצמה": 4 יכולות קיימות, ומשפט אחד על מה שמתאימים יחד. בלי אנימציה */
@@ -3014,13 +3014,27 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 .lpn-fit .lpn-fine{margin:4px 0 0;font:var(--f-sub);color:var(--label2);text-align:start;max-width:60ch}
 /* תחתית הנחיתה: מדריכים, ספרייה ומחשבון כקישורי טקסט שקטים (גם לסורקים אחרי ה-JS). בלי אנימציה */
 .lpn-more{margin-top:32px}
-.lp .lpn-more h2{font:var(--f-foot);font-weight:600;letter-spacing:0;color:var(--label2);margin:0 0 4px}
-.lpn-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
-.lpn-more a{display:inline-flex;align-items:center;min-height:44px;font:var(--f-sub);color:var(--label2);text-decoration:none}
-.lpn-more a:hover{color:var(--label);text-decoration:underline}
+.lp .lpn-more h2{font:var(--f-foot);font-weight:600;letter-spacing:0;color:var(--label2);margin:0 0 8px;padding-inline:16px}
+/* רשימה מקובצת (כמו בהגדרות): שורה של 48 לכל קישור, מפריד שמתחיל אחרי הריווח, שברון בסוף */
+.lpn-more ul{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--surface);overflow:hidden}
+.lpn-more li{margin:0}
+.lp .lpn-more a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;font:var(--f-sub);color:var(--label);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lpn-more li+li a{background:linear-gradient(var(--separator),var(--separator)) no-repeat left top/calc(100% - 16px) .5px}
+.lpn-more .schev{margin:0}
+.lp .lpn-more a:active{background-color:var(--fill)}
+.lp-qs{margin:4px 0 0;text-align:center;font-size:12px;line-height:16px}
+.lp-qs a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--label2)}
+.lp .lpn-foot .lp-legal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lp .lpn-foot .lp-legal a{min-height:44px;padding:0 8px;border-radius:var(--r-pill);background:var(--surface);color:var(--label2);font:var(--f-foot);font-weight:500;text-align:center;text-decoration:none}
+.lpn-tiles>*:focus-visible,.lpn-more a:focus-visible,.lpn-foot .lp-legal a:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.lp .lpn-foot .lp-legal a{transition:transform 120ms var(--ease)}.lp .lpn-foot .lp-legal a:active{transform:scale(.97)}}
 /* הספרייה בנחיתה (החלטת הבעלים 1.12): קישור טקסט בכמוסה ליד "כניסה", ואזור "מהספרייה" אחרי "מיזו מתאימה את עצמה". בלי אנימציה */
-.lp .lpn-lib{display:inline-flex;align-items:center;height:44px;padding-inline:8px;border-radius:var(--r-pill);color:#F2F2F7;font:var(--f-sub);white-space:nowrap;text-decoration:none}
-@media(max-width:380px){.lpn-nav{padding-inline-start:12px}.lpn-nav .lp-logo .mzw{font-size:26px}.lp .lpn-lib{padding-inline:4px}}
+/* הספרייה, כלים וכניסה: לחצני קפסולה עם משטח עדין בתוך הכמוסה. "לראות דמו" הוא היחיד עם הגוון */
+.lp .lpn-lib{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding-inline:16px;border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:#F2F2F7;font:var(--f-sub);font-weight:600;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.lpn-nav a:focus-visible,.lpn-nav button:focus-visible{outline:2px solid #7FCBA8;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.lp .lpn-lib,.lp .lpn-nav .lp-enter,.lp .lpn-go{transition:transform 120ms var(--ease)}.lp .lpn-lib:active,.lp .lpn-nav .lp-enter:active,.lp .lpn-go:active{transform:scale(.97)}}
+@media(max-width:479px){.lpn-nav{gap:4px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:12px}.lp .lpn-go{padding-inline:16px}}
+@media(max-width:400px){.lpn-nav{padding-inline-start:12px}.lpn-nav .lp-logo .mzw{font-size:26px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:8px;font:var(--f-foot);font-weight:600}.lp .lpn-go{padding-inline:12px;font:600 13px/16px var(--ui)}}
 @media(max-width:349px){.lp .lpn-lib{display:none}}
 @media(max-width:479px){.lp-me .lpn-lib{display:none}}
 .lpn-libs{display:grid;gap:12px;padding-block:96px 0}
@@ -4833,7 +4847,7 @@ function viewLanding() {
   return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}" data-key="lp">
   <div class="lp-fx" aria-hidden="true"><i class="lp-au a1"></i><i class="lp-au a2"></i><i class="lp-au a3"></i><i class="lp-au a4"></i><i class="lp-au a5"></i><i class="lp-grain"></i></div>
   <div class="lp-prog" aria-hidden="true"></div>
-  <nav class="lpn-nav" aria-label="מיזו"><span class="lp-logo">${MIZO}</span><span class="lpn-navr"><a class="lpn-lib" href="guides/">הספרייה</a>${enter}<a class="lpn-go" href="${demo}">לראות דמו</a></span></nav>
+  <nav class="lpn-nav" aria-label="מיזו"><span class="lp-logo">${MIZO}</span><span class="lpn-navr"><a class="lpn-lib" href="guides/">הספרייה</a><a class="lpn-lib" href="tools/">כלים</a>${enter}<a class="lpn-go" href="${demo}">לראות דמו</a></span></nav>
 
   <header class="lp-hero lp-wrap"><div class="lp-hin">
     <div class="lp-htx">
@@ -4951,8 +4965,9 @@ function viewLanding() {
       <a href="guides/">הספרייה<span class="schev" aria-hidden="true"></span></a>${wa ? `<a href="${wa}" target="_blank" rel="noopener">וואטסאפ<span class="schev" aria-hidden="true"></span></a>` : ""}
       <a href="https://instagram.com/mizo.il" target="_blank" rel="noopener">אינסטגרם<span class="schev" aria-hidden="true"></span></a>${me ? `<button type="button" id="lpBack2">חזרה לאפליקציה<span class="schev" aria-hidden="true"></span></button>` : `<button type="button" id="lpEnter3">כניסה<span class="schev" aria-hidden="true"></span></button>`}
     </nav>
-    ${LP_LINKS.length ? `<nav class="lpn-more" aria-label="הספרייה והכלים"><h2>הספרייה והכלים</h2><ul>${LP_LINKS.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>` : ""}
-    <div class="lp-legal"><a href="legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a><a href="legal/accessibility.html" target="_blank" rel="noopener">נגישות</a></div>
+    ${LP_LINKS.length ? `<nav class="lpn-more" aria-label="הספרייה והכלים"><h2>הספרייה והכלים</h2><ul>${LP_LINKS.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}<span class="schev" aria-hidden="true"></span></a></li>`).join("")}</ul></nav>` : ""}
+    <div class="lp-legal"><a href="legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a><a href="legal/accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a></div>
+    <p class="lp-qs"><a href="questions/">שאלות מהמטבח</a></p>
     <span class="lpn-mark">${MIZO}</span>
   </footer>
   </div></div>`;
@@ -6176,7 +6191,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.14.0";
+const APP_VER = "2.14.1";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
