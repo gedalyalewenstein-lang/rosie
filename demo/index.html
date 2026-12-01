@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-afHVCnrPHhlkKUD2GXlzhTKm9anZ4JVU+g5bmAx3nrc=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-1zZPjx8gqwKwFZyd6+kyVwAGcHfQAo1vGDySSv68Ono=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,7 +11,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="mizo">
-<title>mizo · דמו</title>
+<title>מיזו · דמו חי לניהול מטבח</title>
+<meta name="description" content="דמו חי של מיזו על מסעדה לדוגמה: מתכונים, הזמנות לייצור, קבלות ו-Food cost לכל מנה, ישר בדפדפן.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מיזו">
+<meta property="og:title" content="מיזו · דמו חי לניהול מטבח">
+<meta property="og:description" content="דמו חי של מיזו על מסעדה לדוגמה: מתכונים, הזמנות לייצור, קבלות ו-Food cost לכל מנה, ישר בדפדפן.">
+<meta property="og:url" content="https://mizoik.co.il/demo/">
+<meta property="og:image" content="https://mizoik.co.il/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מיזו: Food cost והזמנות למטבח ייצור">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מיזו · דמו חי לניהול מטבח">
+<meta name="twitter:description" content="דמו חי של מיזו על מסעדה לדוגמה: מתכונים, הזמנות לייצור, קבלות ו-Food cost לכל מנה, ישר בדפדפן.">
+<meta name="twitter:image" content="https://mizoik.co.il/site/og.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2988,6 +3003,21 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 .lpn-foot .lp-legal{margin-top:24px;border:0;padding:0;column-gap:16px}
 .lpn-mark{display:block;margin-block:48px 0;text-align:center;color:var(--label);line-height:1}
 .lpn-mark .mzw{font-size:52px}
+/* "מיזו מתאימה את עצמה": 4 יכולות קיימות, ומשפט אחד על מה שמתאימים יחד. בלי אנימציה */
+.lpn-fit{display:grid;gap:12px;padding-block:96px 0}
+.lpn-fit h2{font:var(--f-large);letter-spacing:-.4px}
+.lpn-fit .lp-lead{margin:0}
+.lpn-fit .grp{margin:0}
+.lpn-fit .lpn-fcap{margin:12px 0 0;font:var(--f-foot);font-weight:600;color:var(--label2)}
+.lpn-fit .st b{font-weight:600}
+.lpn-fit .srow .st{font:var(--f-body);color:var(--label)}
+.lpn-fit .lpn-fine{margin:4px 0 0;font:var(--f-sub);color:var(--label2);text-align:start;max-width:60ch}
+/* תחתית הנחיתה: מדריכים, ספרייה ומחשבון כקישורי טקסט שקטים (גם לסורקים אחרי ה-JS). בלי אנימציה */
+.lpn-more{margin-top:32px}
+.lp .lpn-more h2{font:var(--f-foot);font-weight:600;letter-spacing:0;color:var(--label2);margin:0 0 4px}
+.lpn-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
+.lpn-more a{display:inline-flex;align-items:center;min-height:44px;font:var(--f-sub);color:var(--label2);text-decoration:none}
+.lpn-more a:hover{color:var(--label);text-decoration:underline}
 @media(min-width:920px){.lpn-tiles{grid-template-columns:repeat(3,1fr)}}
 
 /* 6. התראת מחיר: שורה ב"שווה לדעת" וגיליון עם 4 המחירים האחרונים. אייקון אפור, רק האחוז בכתום */
@@ -4763,17 +4793,21 @@ const LP_FAQ = [
 /* גרף "Food cost לפי שבוע" בדף הבית: 8 השבועות של כרטיס הדמו (4.9 עד 29.10), נתוני דמו בלבד.
    חושב ב-28.11.2026 מ-app/demo/demo-data.js עם moneyRange של האפליקציה, שבוע אחרי שבוע, אותם ימים כמו rangeOf("8w") (55- עד היום, כמו demo/probe.mjs).
    ממוצע 8 העמודות 29.9. ה-30.2 בדף הוא Food cost של 8 השבועות יחד (כולל תיקון מלאי, שקיים רק לתקופה כולה), ולכן הוא ה-summary */
+/* קישורים סטטיים בתחתית הנחיתה (מדריכים, ספרייה, מחשבון): נכתבים בבנייה מ-seo.py, כדי שגם אחרי ה-JS גוגל רואה אותם. בלי בנייה: ריק */
+const LP_LINKS = [["guides/", "כתבות"], ["tools/dish-cost.html", "מחשבון עלות מנה"], ["guides/food-cost.html", "איך מחשבים Food cost במסעדה"], ["guides/dish-cost.html", "חישוב עלות מנה עם דוגמה"], ["guides/prime-cost.html", "Prime cost במסעדה"], ["guides/inventory-count.html", "ספירת מלאי במסעדה"], ["guides/central-kitchen.html", "מטבח מרכזי והזמנות בין סניפים"], ["guides/recipe-scaling.html", "הכפלת מתכון לכמויות של מטבח"], ["guides/kitchen-app.html", "אפליקציה לניהול מטבח: מה לבדוק"], ["guides/smart-kitchen.html", "מטבח חכם למסעדה"]];
+/* יכולות שקיימות היום במוצר (נבדק מול הקוד). לא לכתוב שמחיר מתעדכן לבד מחשבונית */
+const LP_HAS = [["שעת סגירה להזמנות.", "קובעים שעה, והמסך מראה לליין כמה זמן נשאר."], ["אישור של מטבח ההכנות.", "כל הזמנה נבדקת, מאושרת או מתוקנת, ורק אז מכינים."], ["ימי תוקף לכל הכנה.", "מופיעים ליד ההכנה ברגע שמזמינים."], ["עלות לכל מנה.", "מעדכנים מחיר הכנה פעם אחת, וכל מנה שמשתמשת בה מחושבת מחדש."], ["הצעת הזמנה מספקים.", "לפי הקבלות וקצב הצריכה, מיזו מציעה כמה להזמין מכל ספק עד המשלוח הבא."]];
 const LP_FCW = [["4.9", 31.6], ["11.9", 29.8], ["18.9", 31.8], ["25.9", 31.1], ["2.10", 30.6], ["9.10", 26.7], ["16.10", 31.5], ["23.10", 26.1]];
 function viewLanding() {
   const me = !!S.user, wa = LP_WA ? esc(LP_WA) : "", demo = esc(demoUrl()), I = LPIC;
   const waA = (cls, t, arr) => wa ? `<a class="${cls}" href="${wa}" target="_blank" rel="noopener">${esc(t)}${arr ? LP_ARR : ""}</a>` : "";
   const enter = me ? `<button class="lp-enter" type="button" id="lpBack">חזרה לאפליקציה</button>` : `<button class="lp-enter" type="button" id="lpEnter">כניסה</button>`;
   /* מסך אמיתי מהדמו בתוך הטלפון של הגלילה הקולנועית: כהה ובהיר לפי המראה, נטען רק כשמגיעים */
-  const shot = (k) => `<img class="lpn-d" src="site/lp-${esc(k)}.webp" alt="" loading="lazy" decoding="async" width="520" height="1040"><img class="lpn-l" src="site/lp-${esc(k)}-light.webp" alt="" loading="lazy" decoding="async" width="520" height="1040">`;
+  const shot = (k) => `<img class="lpn-d" src="site/lp-${esc(k)}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="520" height="1040"><img class="lpn-l" src="site/lp-${esc(k)}-light.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="520" height="1040">`;
   const cmp = (ic, b, off, on) => `<div class="srow ic"><span class="ib">${SVG(ic)}</span><span class="st"><b>${b}</b><span class="lpn-vals"><span class="off">${off}</span><span class="on">${on}</span></span></span></div>`;
   const daySl = (hr, inner, p) => `<div class="lpn-slot"><span class="lpn-hr"><i></i><bdi dir="ltr">${hr}</bdi></span><div class="lpn-mini">${inner}</div><p>${p}</p></div>`;
   const sw = !!S.lpSw, fq = S.lpFaq == null ? 0 : S.lpFaq, kind = S.lpKind || "מסעדה";
-  return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}">
+  return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}" data-key="lp">
   <div class="lp-fx" aria-hidden="true"><i class="lp-au a1"></i><i class="lp-au a2"></i><i class="lp-au a3"></i><i class="lp-au a4"></i><i class="lp-au a5"></i><i class="lp-grain"></i></div>
   <div class="lp-prog" aria-hidden="true"></div>
   <nav class="lpn-nav" aria-label="מיזו"><span class="lp-logo">${MIZO}</span><span class="lpn-navr">${enter}<a class="lpn-go" href="${demo}">לראות דמו</a></span></nav>
@@ -4782,7 +4816,7 @@ function viewLanding() {
     <div class="lp-htx">
       <span class="lp-ecl" aria-hidden="true"><b class="lp-ec-up"><i class="lp-ec-r"></i><i class="lp-ec-h"></i></b><i class="lp-ec-d"></i></span>
       <span class="lp-eyebrow">ניהול המטבח מהטלפון. בלי אקסל.</span>
-      <h1>הטבחים עובדים פשוט. המספרים מסתדרים לבד.</h1>
+      <h1>אפליקציה לניהול מטבח. המספרים מסתדרים לבד.</h1>
       <p class="lp-lead">מתכונים. הזמנות. קבלות שנקראות לבד. ועלות מדויקת לכל מנה. הכול בעברית ומהטלפון.</p>
       <div class="lp-btns">
         <a class="lp-btn pri" href="${demo}">לראות דמו חי${LP_ARR}</a>
@@ -4854,6 +4888,14 @@ function viewLanding() {
     </div>
   </section>
 
+  <section class="lpn-fit lp-wrap" aria-labelledby="lpFitH">
+    <h2 id="lpFitH">מיזו מתאימה את עצמה למטבח שלכם</h2>
+    <p class="lp-lead">כל מטבח עובד אחרת. אנחנו עובדים איתכם יחד, והכול ניתן להתאמה: התפריט, ההכנות, התפקידים ושעת הסגירה.</p>
+    <p class="lpn-fcap">כבר במיזו</p>
+    <div class="grp">${LP_HAS.map(([h, s]) => `<div class="srow tall"><span class="st"><b>${h}</b> ${s}</span></div>`).join("")}</div>
+    <p class="lpn-fine">צריכים משהו שעוד אין כאן, כמו יומן טמפרטורות למקררים, תוויות עם תאריך הכנה ותוקף או הנדסת תפריט? ספרו לנו. בונים את זה יחד איתכם, סביב המטבח שלכם.</p>
+  </section>
+
   <section class="lp-sec lp-wrap lpn-faq" id="lp-faq">
     <div class="lp-stop"><span class="lp-eyebrow">שאלות ותשובות</span><h2>קצר וברור.</h2></div>
     <div class="grp">${LP_FAQ.map(([q, a], i) => `<div class="lpn-qi"><button class="lpn-q" data-lpq="${i}" aria-expanded="${fq === i}" aria-controls="lpa${i}"><span>${q}</span>${I.chev}</button><p class="lpn-a" id="lpa${i}"${fq === i ? "" : " hidden"}>${a}</p></div>`).join("")}</div>
@@ -4879,6 +4921,7 @@ function viewLanding() {
       <a href="guides/">מדריכים<span class="schev" aria-hidden="true"></span></a>${wa ? `<a href="${wa}" target="_blank" rel="noopener">וואטסאפ<span class="schev" aria-hidden="true"></span></a>` : ""}
       <a href="https://instagram.com/mizo.il" target="_blank" rel="noopener">אינסטגרם<span class="schev" aria-hidden="true"></span></a>${me ? `<button type="button" id="lpBack2">חזרה לאפליקציה<span class="schev" aria-hidden="true"></span></button>` : `<button type="button" id="lpEnter3">כניסה<span class="schev" aria-hidden="true"></span></button>`}
     </nav>
+    ${LP_LINKS.length ? `<nav class="lpn-more" aria-label="מדריכים וכלים"><h2>מדריכים וכלים</h2><ul>${LP_LINKS.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>` : ""}
     <div class="lp-legal"><a href="legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a><a href="legal/accessibility.html" target="_blank" rel="noopener">נגישות</a></div>
     <span class="lpn-mark">${MIZO}</span>
   </footer>
@@ -6103,7 +6146,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.11.0";
+const APP_VER = "2.12.0";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */

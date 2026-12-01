@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מחשבון עלות מנה ו־Food cost, עם פחת ומע״מ | מיזו</title>
+<meta name="description" content="מחשבון חינמי לעלות מנה במסעדה: רכיבים במשקל, מחיר לק״ג, אחוז ניצולת, Food cost של המנה ומחיר רצפה לפי יעד. בלי הרשמה ובלי שליחת נתונים.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mizoik.co.il/tools/dish-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מיזו">
+<meta property="og:title" content="מחשבון עלות מנה ו־Food cost, עם פחת ומע״מ | מיזו">
+<meta property="og:description" content="מחשבון חינמי לעלות מנה במסעדה: רכיבים במשקל, מחיר לק״ג, אחוז ניצולת, Food cost של המנה ומחיר רצפה לפי יעד. בלי הרשמה ובלי שליחת נתונים.">
+<meta property="og:url" content="https://mizoik.co.il/tools/dish-cost.html">
+<meta property="og:image" content="https://mizoik.co.il/guides/og/tool-dish-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מחשבון עלות מנה ו־Food cost">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מחשבון עלות מנה ו־Food cost, עם פחת ומע״מ | מיזו">
+<meta name="twitter:description" content="מחשבון חינמי לעלות מנה במסעדה: רכיבים במשקל, מחיר לק״ג, אחוז ניצולת, Food cost של המנה ומחיר רצפה לפי יעד. בלי הרשמה ובלי שליחת נתונים.">
+<meta name="twitter:image" content="https://mizoik.co.il/guides/og/tool-dish-cost.png">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../guides/guides.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://mizoik.co.il/tools/dish-cost.html#app", "name": "מחשבון עלות מנה ו־Food cost", "description": "מחשבון חינמי לעלות מנה במסעדה: רכיבים במשקל, מחיר לק״ג, אחוז ניצולת, Food cost של המנה ומחיר רצפה לפי יעד. בלי הרשמה ובלי שליחת נתונים.", "url": "https://mizoik.co.il/tools/dish-cost.html", "inLanguage": "he", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "JavaScript", "isAccessibleForFree": true, "dateModified": "2026-11-29", "image": "https://mizoik.co.il/guides/og/tool-dish-cost.png", "publisher": {"@id": "https://mizoik.co.il/#org"}}, {"@type": "Organization", "@id": "https://mizoik.co.il/#org", "name": "מיזו", "alternateName": "mizo", "url": "https://mizoik.co.il/", "logo": "https://mizoik.co.il/icon-512.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "מיזו", "item": "https://mizoik.co.il/"}, {"@type": "ListItem", "position": 2, "name": "כתבות", "item": "https://mizoik.co.il/guides/"}, {"@type": "ListItem", "position": 3, "name": "מחשבון עלות מנה ו־Food cost", "item": "https://mizoik.co.il/tools/dish-cost.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap"><a class="mzw" href="../" aria-label="מיזו, לדף הבית">m<span class="i">ı</span>zo</a><nav aria-label="ראשי"><a href="../guides/">כתבות</a><a class="demo" href="../demo/">דמו</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumbs" aria-label="מיקום"><a href="../">מיזו</a> › <a href="../guides/">כתבות</a> › <span>מחשבון עלות מנה ו־Food cost</span></nav>
+<h1>מחשבון עלות מנה ו־Food cost</h1>
+<p class="lead">מכניסים רכיבים במשקל, מחיר לק״ג ואחוז ניצולת. מקבלים עלות מנה, Food cost ומחיר רצפה לפי יעד. החישוב קורה רק בטלפון שלכם, שום נתון לא נשלח.</p>
+
+<form id="calc" class="calc" novalidate>
+<h2>רכיבים</h2>
+<p class="note">כל המחירים בלי מע״מ. כמות במנה בגרם או במ״ל, נטו כמו שהיא על הצלחת.</p>
+<ul id="rows" class="rows" aria-live="off"></ul>
+<template id="row-tpl"><li class="row">
+<div class="name"><label>רכיב</label><input data-f="n" type="text" autocomplete="off"></div>
+<div><label>גרם במנה</label><input data-f="g" inputmode="decimal"></div>
+<div><label>₪ לק״ג</label><input data-f="p" inputmode="decimal"></div>
+<div><label>ניצולת %</label><input data-f="y" inputmode="decimal"></div>
+<div class="out"><span>עלות ברכיב: <b>-</b></span><button type="button" class="del" aria-label="הסרה של רכיב">הסרה</button></div>
+</li></template>
+<button type="button" id="add" class="add">+ רכיב</button>
+
+<div class="grid2">
+<div><label for="margin">מרווח ביטחון (%)</label><input id="margin" inputmode="decimal" value="0"></div>
+<div><label for="price">מחיר בתפריט כולל מע״מ (₪)</label><input id="price" inputmode="decimal" value="72"></div>
+<div><label for="target">יעד Food cost (%)</label><input id="target" inputmode="decimal" value="28"></div>
+</div>
+
+<div class="res" aria-live="polite">
+<div class="main"><span>עלות מנה</span><b id="o-cost">-</b></div>
+<div><span>Food cost של המנה</span><b id="o-fc">-</b></div>
+<div><span>מחיר בלי מע״מ</span><b id="o-net">-</b></div>
+<div><span>מחיר רצפה לפי היעד, כולל מע״מ</span><b id="o-floor">-</b></div>
+</div>
+<p id="o-missing" class="note warn" hidden></p>
+<div class="bar" aria-hidden="true"><span>עלות מנה <b id="b-cost">-</b></span><span>Food cost <b id="b-fc">-</b></span></div>
+<p class="note">מע״מ מחושב לפי 18%. ניצולת היא כמה מהקילו שקניתם מגיע בפועל לצלחת. רוטב או בסיס מבאץ׳: מחשבים את עלות הבאץ׳ לליטר ומכניסים כרכיב רגיל.</p>
+</form>
+
+<h2>איך המחשבון מחשב</h2>
+<div class="formula">
+<p><b>עלות רכיב</b> = כמות במנה ÷ ניצולת × מחיר לק״ג</p>
+<p><b>מחיר בלי מע״מ</b> = מחיר בתפריט ÷ 1.18</p>
+<p><b>Food cost</b> = עלות מנה ÷ מחיר בלי מע״מ × 100</p>
+<p><b>מחיר רצפה</b> = עלות מנה ÷ יעד Food cost × 1.18</p>
+</div>
+<p>הדוגמה שמופיעה מראש היא המנה מהמדריך <a href="../guides/dish-cost.html">חישוב עלות מנה עם דוגמה</a>, שם מוסבר כל שלב, כולל רטבים מבאץ׳ ומרווח ביטחון. כדי להשוות בין עלות המנות לבין מה שיצא בפועל בחודש, ראו <a href="../guides/food-cost.html">איך מחשבים Food cost במסעדה</a>.</p>
+<aside class="cta" aria-label="על מיזו"><h2>רוצים עלות לכל מנה בתפריט?</h2><p>במיזו מעדכנים מחיר הכנה פעם אחת, וכל מנה מחושבת מחדש. שתי דקות בוואטסאפ ותראו איך זה נראה אצלכם.</p><div class="btns"><a class="btn" href="https://wa.me/972585100411?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9E%D7%99%D7%96%D7%95" rel="noopener noreferrer">סיור 2 דקות בוואטסאפ</a><a class="btn ghost" href="../demo/">לראות דמו חי</a></div><p class="home"><a href="../">מה זה מיזו</a></p></aside>
+</main>
+<footer><div class="wrap"><a href="../">מיזו</a><a href="../guides/">כתבות</a><a href="../tools/dish-cost.html">מחשבון עלות מנה</a><a href="../demo/">דמו</a><a href="../legal/privacy.html">מדיניות פרטיות</a><a href="../legal/terms.html">תנאי שימוש</a><a href="../legal/accessibility.html">הצהרת נגישות</a></div></footer>
+<script src="calc.js"></script>
+</body>
+</html>

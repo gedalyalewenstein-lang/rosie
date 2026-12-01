@@ -1,16 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mizoik.co.il/</loc></url>
-  <url><loc>https://mizoik.co.il/guides/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://mizoik.co.il/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/kitchen-brigade.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/fernand-point.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/michelin.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/fire.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/france-techniques.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/italy-techniques.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/japan-fish.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/tempura.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/israel-young-cuisine.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/israel-chefs-world.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/israel-techniques.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/israel-food-innovation.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/mise-en-place.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/bottleneck.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/knife.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/central-kitchen.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/recipe-scaling.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/inventory-count.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/cold-chain.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/sous-vide.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/salt.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/fermentation.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/sourdough.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/menu-engineering.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/nose-to-tail.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/food-cost.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/dish-cost.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/prime-cost.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://mizoik.co.il/guides/inventory-count.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://mizoik.co.il/guides/central-kitchen.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://mizoik.co.il/guides/recipe-scaling.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://mizoik.co.il/guides/yes-chef.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/kitchen-app.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/smart-kitchen.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://mizoik.co.il/legal/privacy.html</loc></url>
-  <url><loc>https://mizoik.co.il/legal/terms.html</loc></url>
-  <url><loc>https://mizoik.co.il/legal/accessibility.html</loc></url>
+  <url><loc>https://mizoik.co.il/tools/dish-cost.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://mizoik.co.il/legal/privacy.html</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://mizoik.co.il/legal/terms.html</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://mizoik.co.il/legal/accessibility.html</loc><lastmod>2026-11-05</lastmod></url>
 </urlset>

@@ -1,0 +1,30 @@
+/* מיזו · כלים. נשען על guides.css ומוסיף רק את מה שמחשבון צריך */
+.calc{margin:20px 0;padding:16px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.calc h2{margin:0 0 12px;font-size:20px}
+.rows{display:grid;gap:12px;margin:0 0 12px;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px;border-radius:14px;background:var(--raise)}
+.row .name{grid-column:1/-1}
+.row .out{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--mute)}
+.row .out b{color:var(--ink);font-variant-numeric:tabular-nums}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+input{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+input[inputmode]{font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.del{min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.del:focus-visible,.add:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.add{width:100%;min-height:48px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:var(--acc-soft);color:var(--acc-ink);font:inherit;font-weight:700;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.res{margin:20px 0 0;display:grid;gap:10px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;border-radius:14px;background:var(--raise)}
+.res span{color:var(--mute);font-size:15px}
+.res b{font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .main{background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.res .main b{color:var(--acc-ink);font-size:28px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.warn{color:#FF9F0A}
+@media (prefers-color-scheme:light){.warn{color:#B25000}}
+@media (min-width:640px){.row{grid-template-columns:2fr 1fr 1fr 1fr}.row .name{grid-column:auto}}
+.bar{position:sticky;bottom:0;margin:16px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:0 0 20px 20px;font-size:14px;color:var(--mute)}
+.bar b{display:block;font-size:20px;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+/* הפס הדביק בתחתית לא מסתיר שדה שמקלידים בו: הדפדפן גולל את השדה מעליו */
+html{scroll-padding-bottom:110px}
