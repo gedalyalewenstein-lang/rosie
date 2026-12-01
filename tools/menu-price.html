@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מחשבון מחיר תפריט: מחיר מנה לפי יעד Food cost | מיזו</title>
+<meta name="description" content="מחשבון מחיר תפריט למסעדה: עלות מנה, יעד Food cost ומע״מ. מקבלים מחיר לפני מע״מ, מחיר בתפריט מעוגל ו-Food cost בפועל אחרי העיגול. בלי הרשמה.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mizoik.co.il/tools/menu-price.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="מיזו">
+<meta property="og:title" content="מחשבון מחיר תפריט: מחיר מנה לפי יעד Food cost | מיזו">
+<meta property="og:description" content="מחשבון מחיר תפריט למסעדה: עלות מנה, יעד Food cost ומע״מ. מקבלים מחיר לפני מע״מ, מחיר בתפריט מעוגל ו-Food cost בפועל אחרי העיגול. בלי הרשמה.">
+<meta property="og:url" content="https://mizoik.co.il/tools/menu-price.html">
+<meta property="og:image" content="https://mizoik.co.il/guides/og/tool-menu-price.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מחשבון מחיר תפריט">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מחשבון מחיר תפריט: מחיר מנה לפי יעד Food cost | מיזו">
+<meta name="twitter:description" content="מחשבון מחיר תפריט למסעדה: עלות מנה, יעד Food cost ומע״מ. מקבלים מחיר לפני מע״מ, מחיר בתפריט מעוגל ו-Food cost בפועל אחרי העיגול. בלי הרשמה.">
+<meta name="twitter:image" content="https://mizoik.co.il/guides/og/tool-menu-price.png">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F7">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../guides/guides.css">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://mizoik.co.il/tools/menu-price.html#app", "name": "מחשבון מחיר תפריט", "description": "מחשבון מחיר תפריט למסעדה: עלות מנה, יעד Food cost ומע״מ. מקבלים מחיר לפני מע״מ, מחיר בתפריט מעוגל ו-Food cost בפועל אחרי העיגול. בלי הרשמה.", "url": "https://mizoik.co.il/tools/menu-price.html", "inLanguage": "he", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "browserRequirements": "JavaScript", "isAccessibleForFree": true, "dateModified": "2026-12-01", "image": "https://mizoik.co.il/guides/og/tool-menu-price.png", "publisher": {"@id": "https://mizoik.co.il/#org"}}, {"@type": "Organization", "@id": "https://mizoik.co.il/#org", "name": "מיזו", "alternateName": "mizo", "url": "https://mizoik.co.il/", "logo": "https://mizoik.co.il/icon-512.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "מיזו", "item": "https://mizoik.co.il/"}, {"@type": "ListItem", "position": 2, "name": "הספרייה", "item": "https://mizoik.co.il/guides/"}, {"@type": "ListItem", "position": 3, "name": "כלים", "item": "https://mizoik.co.il/tools/"}, {"@type": "ListItem", "position": 4, "name": "מחשבון מחיר תפריט", "item": "https://mizoik.co.il/tools/menu-price.html"}]}, {"@type": "FAQPage", "@id": "https://mizoik.co.il/tools/menu-price.html#faq", "url": "https://mizoik.co.il/tools/menu-price.html", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "למה מחשבים Food cost בלי מע״מ?", "acceptedAnswer": {"@type": "Answer", "text": "כי המע״מ שגובים מהלקוח מועבר למדינה. ההכנסה של המסעדה היא המחיר בלי מע״מ, ומולה בודקים כמה עלו חומרי הגלם."}}, {"@type": "Question", "name": "מה זה עיגול ל-9 בסוף?", "acceptedAnswer": {"@type": "Answer", "text": "המחשבון מעלה את המחיר למספר השלם הקרוב שספרת האחדות שלו 9. מחיר של 57.03 ₪ יוצא 59 ₪."}}, {"@type": "Question", "name": "למה ה-Food cost בפועל נמוך מהיעד?", "acceptedAnswer": {"@type": "Answer", "text": "כי העיגול מעלה את המחיר, ואותה עלות מתחלקת במחיר גבוה יותר. ככל שהעיגול גדול יותר, ההפרש גדל."}}, {"@type": "Question", "name": "מה אם המע״מ ישתנה?", "acceptedAnswer": {"@type": "Answer", "text": "משנים את השדה מע״מ, והמחיר מתעדכן. ברירת המחדל היא 18%, השיעור שבתוקף מינואר 2025."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap"><a class="mzw" href="../" aria-label="מיזו, לדף הבית">m<span class="i">ı</span>zo</a><nav aria-label="ראשי"><a href="../guides/">הספרייה</a><a class="demo" href="../demo/">דמו</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1">
+<nav class="crumbs" aria-label="מיקום"><a href="../">מיזו</a> <span aria-hidden="true">›</span> <a href="../guides/">הספרייה</a> <span aria-hidden="true">›</span> <a href="./">כלים</a></nav>
+<h1>מחשבון מחיר תפריט</h1>
+<p class="lead">מכניסים כמה עולה המנה ואיזה Food cost רוצים, ומקבלים מחיר לתפריט, מעוגל כמו שרוצים לכתוב אותו. החישוב נשאר במכשיר שלכם, שום נתון לא נשלח.</p>
+
+<form id="calc" class="calc" novalidate>
+<fieldset class="grp"><legend>המנה</legend>
+<label for="cost">עלות מנה, בלי מע״מ (₪)</label><input id="cost" inputmode="decimal" autocomplete="off" aria-describedby="cost-h">
+<span class="hint" id="cost-h">אין עלות? מחשבים אותה ב<a href="dish-cost.html">מחשבון עלות מנה</a></span>
+</fieldset>
+<fieldset class="grp"><legend>יעד ומס</legend><div class="f2">
+<div><label for="target">יעד Food cost (%)</label><input id="target" inputmode="decimal" autocomplete="off" value="30"></div>
+<div><label for="vat">מע״מ (%)</label><input id="vat" inputmode="decimal" autocomplete="off" value="18" aria-describedby="vat-h"><span class="hint" id="vat-h">18% נכון לדצמבר 2026. כדאי לבדוק אם השתנה.</span></div>
+</div></fieldset>
+<div class="segw"><span class="lbl" id="round-l">עיגול המחיר בתפריט</span>
+<div class="seg" role="radiogroup" aria-labelledby="round-l">
+<label><input type="radio" name="round" value="none"><span>בלי</span></label>
+<label><input type="radio" name="round" value="one" checked><span>לשקל</span></label>
+<label><input type="radio" name="round" value="five"><span>ל-5</span></label>
+<label><input type="radio" name="round" value="nine"><span>9 בסוף</span></label>
+</div></div>
+<div class="res" aria-live="polite">
+<div class="main"><span>מחיר בתפריט, כולל מע״מ</span><b id="o-menu">-</b></div>
+<div><span>מחיר לפני מע״מ</span><b id="o-net">-</b></div>
+<div><span>Food cost בפועל</span><b id="o-fc">-</b></div>
+<p class="say" id="o-say"></p>
+<p class="note" id="h-price"></p>
+</div>
+</form>
+
+<h2>איך המחשבון מחשב</h2>
+<p>Food cost מחושב תמיד מול המחיר בלי מע״מ, כי המע״מ לא נשאר במסעדה. לכן מנה שעולה 14.5 ₪ ביעד של 30% צריכה מחיר של 48.33 ₪ לפני מע״מ, ו-57.03 ₪ כולל מע״מ ב-18%. עיגול לשקל, ל-5 או ל-9 תמיד כלפי מעלה, כך שהמחיר לא יורד מתחת למה שהיעד דורש. אחרי העיגול Food cost יוצא קצת נמוך מהיעד, והמחשבון מראה בכמה. עיגול ל-9 בסוף נותן את המחיר הקרוב שנגמר ב-9, למשל 59 או 69.</p>
+<div class="formula">
+<p><b>מחיר לפני מע״מ</b> = עלות מנה ÷ יעד Food cost × 100</p>
+<p><b>מחיר בתפריט</b> = מחיר לפני מע״מ × 1.18 (במע״מ של 18%), מעוגל כלפי מעלה</p>
+<p><b>Food cost בפועל</b> = עלות מנה ÷ מחיר בתפריט בלי מע״מ × 100</p>
+</div>
+<p>מחיר לפי Food cost הוא נקודת התחלה. כדאי להשוות גם למחירים סביב ולמקום של המנה בתפריט, כמו בכתבה <a href="../guides/menu-engineering.html">הנדסת תפריט</a>. את החשבון של כל החודש בודקים לפי הכתבה <a href="../guides/food-cost.html">איך מחשבים Food cost במסעדה</a>.</p>
+
+<section class="faq" aria-label="שאלות נפוצות"><details class="src"><summary><span class="t">שאלות נפוצות</span> <span class="c">(4)</span></summary><h3>למה מחשבים Food cost בלי מע״מ?</h3>
+<p>כי המע״מ שגובים מהלקוח מועבר למדינה. ההכנסה של המסעדה היא המחיר בלי מע״מ, ומולה בודקים כמה עלו חומרי הגלם.</p>
+<h3>מה זה עיגול ל-9 בסוף?</h3>
+<p>המחשבון מעלה את המחיר למספר השלם הקרוב שספרת האחדות שלו 9. מחיר של 57.03 ₪ יוצא 59 ₪.</p>
+<h3>למה ה-Food cost בפועל נמוך מהיעד?</h3>
+<p>כי העיגול מעלה את המחיר, ואותה עלות מתחלקת במחיר גבוה יותר. ככל שהעיגול גדול יותר, ההפרש גדל.</p>
+<h3>מה אם המע״מ ישתנה?</h3>
+<p>משנים את השדה מע״מ, והמחיר מתעדכן. ברירת המחדל היא 18%, השיעור שבתוקף מינואר 2025.</p></details></section>
+<section class="sources" aria-label="מקורות"><details class="src"><summary><span class="t">מקורות</span> <span class="c">(2)</span></summary><ol>
+<li id="s1"><a href="https://www.bizportal.co.il/additives/301/vat-calculator-2026-.html" rel="noopener noreferrer">ביזפורטל, מחשבון מע״מ 2026</a>. "שיעור המע״מ בישראל עומד על 18% החל מ-1 בינואר 2025".</li>
+<li id="s2"><a href="https://www.bizportal.co.il/general/news/article/20044738" rel="noopener noreferrer">ביזפורטל, 14 באוקטובר 2026</a>. בתחילת 2025 עלה המע״מ מ-17% ל-18%, ויש דיון על העלאה נוספת.</li>
+</ol></details></section>
+<aside class="cta" aria-label="על מיזו"><h2>רוצים לראות את זה על המטבח שלכם?</h2><p>מיזו מחברת מתכונים, הזמנות, קבלות ועלויות במקום אחד, בטלפון. שתי דקות בוואטסאפ ותראו איך זה נראה אצלכם.</p><div class="btns"><a class="btn" href="https://wa.me/972585100411?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%9E%D7%99%D7%96%D7%95" rel="noopener noreferrer">סיור 2 דקות בוואטסאפ</a><a class="btn ghost" href="../demo/">לראות דמו חי</a></div><p class="home"><a href="../">מה זה מיזו</a></p></aside>
+</main>
+<footer><div class="wrap"><a href="../">מיזו</a><a href="../guides/">הספרייה</a><a href="../tools/">כלים</a><a href="../demo/">דמו</a><a href="../legal/privacy.html">מדיניות פרטיות</a><a href="../legal/terms.html">תנאי שימוש</a><a href="../legal/accessibility.html">הצהרת נגישות</a></div></footer>
+<script src="calc.js"></script>
+<script src="menu-price.js"></script>
+</body>
+</html>

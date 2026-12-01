@@ -289,8 +289,8 @@ thead th{border-bottom:1px solid var(--line);vertical-align:bottom}
 /* פוטר: יעדי לחיצה נוחים */
 footer .wrap{display:flex;flex-wrap:wrap;gap:4px 18px}
 footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:0}
-/* פירורי לחם: יעד לחיצה של 24 פיקסלים לפחות */
-.crumbs a{display:inline-flex;align-items:center;min-height:28px;padding:0 2px}
+/* פירורי לחם: אזור לחיצה של 44 פיקסלים, והשוליים השליליים שומרים על אותו גובה שורה (המראה לא משתנה) */
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;padding:0 2px}
 /* משטח קריאה: הרקע החי נשאר בשוליים, ומאחורי עמודת הטקסט הוא מעומעם כך שהניגודיות נשמרת בכל נקודת גלילה */
 main.wrap{background:color-mix(in srgb,var(--bg) 66%,transparent);box-shadow:0 0 72px 44px color-mix(in srgb,var(--bg) 66%,transparent)}
 .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
@@ -308,3 +308,19 @@ main.wrap{background:color-mix(in srgb,var(--bg) 66%,transparent);box-shadow:0 0
 .next a{padding:16px 18px;padding-inline-end:44px;border-radius:16px;box-shadow:var(--shadow)}
 .next span{color:var(--warm);letter-spacing:.06em}
 .next b{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:19px;line-height:1.35;margin-top:4px}
+
+/* ---------- חלקי הספרייה (כתבות, כלים) ורשימת הכלים ב-/tools/ ---------- */
+.secnav{display:flex;gap:4px;width:fit-content;max-width:100%;margin:6px 0 18px;padding:4px;border-radius:14px;background:var(--raise);font-family:"Heebo",system-ui,sans-serif}
+.secnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:700}
+.secnav a[aria-current]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(80,56,30,.14)}
+.secnav a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tgroup h2{font-family:"Heebo",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--warm);margin:36px 0 4px}
+.tlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);font-family:"Heebo",system-ui,sans-serif}
+.tlist li{margin:0;border-bottom:1px solid var(--line)}
+.tlist a{display:block;padding:12px 0;min-height:44px;text-decoration:none;color:var(--ink);line-height:1.45}
+.tlist b{display:block;font-size:18px}
+.tlist span{display:block;font-size:15px;color:var(--mute)}
+.tlist a:hover b{color:var(--acc-ink)}
+/* שאלות מהמטבח: הערת המידע הכללי, ושורת "שאלות קצרות בנושא" בסוף כתבה */
+.disclaimer{font-family:"Heebo",system-ui,sans-serif;font-size:14px;line-height:1.55;color:var(--mute);margin:28px 0 0}
+.qlinks{font-family:"Heebo",system-ui,sans-serif;font-size:15px;color:var(--mute);margin:32px 0 0}

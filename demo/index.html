@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-Q6+J5MoG4hW+wnDOoZECyD1IYVhtyz7nGCtnoOAwlMY=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-q6CV1lofu+3ZWKEVeoQFeJ3/VD4zpBR+3Aa3bdmfamo=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3037,7 +3037,7 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 .lpn-picks li:first-child a{flex-direction:column;align-items:stretch;padding:0 0 16px}
 .lpn-picks li:first-child img{width:100%;border-radius:0}
 .lpn-picks li:first-child .tx{padding-inline:16px}
-.lpn-libs .lp-btn{justify-self:start;margin-top:12px}
+.lpn-libs .lp-btns{margin-top:12px}
 @media(min-width:920px){.lpn-libs .grp{max-width:760px}}
 @media(min-width:920px){.lpn-tiles{grid-template-columns:repeat(3,1fr)}}
 
@@ -4815,7 +4815,7 @@ const LP_FAQ = [
    חושב ב-28.11.2026 מ-app/demo/demo-data.js עם moneyRange של האפליקציה, שבוע אחרי שבוע, אותם ימים כמו rangeOf("8w") (55- עד היום, כמו demo/probe.mjs).
    ממוצע 8 העמודות 29.9. ה-30.2 בדף הוא Food cost של 8 השבועות יחד (כולל תיקון מלאי, שקיים רק לתקופה כולה), ולכן הוא ה-summary */
 /* קישורים סטטיים בתחתית הנחיתה (הספרייה, המחשבון וכל הכתבות המעשיות): נכתבים בבנייה מ-seo.py, כדי שגם אחרי ה-JS גוגל רואה אותם. בלי בנייה: ריק */
-const LP_LINKS = [["guides/", "הספרייה"], ["tools/dish-cost.html", "מחשבון עלות מנה"], ["guides/food-cost.html", "איך מחשבים Food cost במסעדה"], ["guides/dish-cost.html", "חישוב עלות מנה עם דוגמה"], ["guides/prime-cost.html", "Prime cost במסעדה"], ["guides/inventory-count.html", "ספירת מלאי במסעדה"], ["guides/central-kitchen.html", "מטבח מרכזי והזמנות בין סניפים"], ["guides/recipe-scaling.html", "הכפלת מתכון לכמויות של מטבח"], ["guides/kitchen-app.html", "אפליקציה לניהול מטבח: מה לבדוק"], ["guides/smart-kitchen.html", "מטבח חכם למסעדה"]];
+const LP_LINKS = [["guides/", "הספרייה"], ["tools/", "כלים"], ["guides/food-cost.html", "איך מחשבים Food cost במסעדה"], ["guides/dish-cost.html", "חישוב עלות מנה עם דוגמה"], ["guides/prime-cost.html", "Prime cost במסעדה"], ["guides/inventory-count.html", "ספירת מלאי במסעדה"], ["guides/central-kitchen.html", "מטבח מרכזי והזמנות בין סניפים"], ["guides/recipe-scaling.html", "הכפלת מתכון לכמויות של מטבח"], ["guides/kitchen-app.html", "אפליקציה לניהול מטבח: מה לבדוק"], ["guides/smart-kitchen.html", "מטבח חכם למסעדה"]];
 /* "מהספרייה" בנחיתה: [כתובת, כותרת, שורה, תמונת OG] לשלוש כתבות. נכתב בבנייה מ-HOME_PICKS ב-seo.py (אותה רשימה כמו ב-#seo). בלי בנייה: ריק והאזור לא מוצג */
 const LP_PICKS = [["guides/food-cost.html", "איך מחשבים Food cost במסעדה", "הנוסחה עם מלאי פתיחה וסגירה ודוגמה של חודש אחד", "guides/og/food-cost.png"], ["guides/bottleneck.html", "צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב", "גולדרט, הֶרְבִּי מטיול הצופים, והעמדה שקובעת את קצב הערב", "guides/og/bottleneck.png"], ["guides/mise-en-place.html", "מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס", "מה מכינים מראש, איך מסדרים עמדה, ושגרה של לפני סרוויס", "guides/og/mise-en-place.png"]];
 /* יכולות שקיימות היום במוצר (נבדק מול הקוד). לא לכתוב שמחיר מתעדכן לבד מחשבונית */
@@ -4923,7 +4923,7 @@ function viewLanding() {
     <h2 id="lpLibH">מהספרייה</h2>
     <p class="lp-lead">כתבות על המספרים, על העבודה ועל הסיפורים של המטבח המקצועי.</p>
     <ul class="grp lpn-picks">${LP_PICKS.map(([h, t, d, im]) => `<li><a href="${esc(h)}"><img src="${esc(im)}" alt="" aria-hidden="true" width="1200" height="630" loading="lazy" decoding="async"><span class="tx"><b>${esc(t)}</b><span>${esc(d)}</span></span></a></li>`).join("")}</ul>
-    <a class="lp-btn ghost" href="guides/">לכל הספרייה</a>
+    <div class="lp-btns"><a class="lp-btn ghost" href="guides/">לכל הספרייה</a><a class="lp-btn ghost" href="tools/">לכל הכלים</a></div>
   </section>` : ""}
 
   <section class="lp-sec lp-wrap lpn-faq" id="lp-faq">
@@ -6176,7 +6176,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.13.0";
+const APP_VER = "2.14.0";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */

@@ -27,4 +27,104 @@ input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .bar{position:sticky;bottom:0;margin:16px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);border-radius:0 0 20px 20px;font-size:14px;color:var(--mute)}
 .bar b{display:block;font-size:20px;color:var(--acc-ink);font-variant-numeric:tabular-nums}
 /* הפס הדביק בתחתית לא מסתיר שדה שמקלידים בו: הדפדפן גולל את השדה מעליו */
-html{scroll-padding-bottom:110px}
+html{scroll-padding-top:76px;scroll-padding-bottom:110px}  /* למעלה: הכותרת הדביקה (61px) + מרווח, כדי ששדה שחוזרים אליו ב-Shift+Tab לא יוסתר */
+/* ---------- ציר מלח, הגדלת מתכון, המרות ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.calc [hidden]{display:none}
+.calc fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+.calc legend{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px;padding:0}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--raise)}
+.seg label{flex:1;margin:0;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer;text-align:center}
+.seg input:checked+span{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:1px}
+.calc legend+label,.seg legend+label{margin:0}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3 .wide{grid-column:1/-1}
+@media (min-width:640px){.grid3{grid-template-columns:2fr 1fr 1fr}.grid3 .wide{grid-column:auto}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chips button{min-height:44px;min-width:56px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc-ink)}
+.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+select,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+textarea{line-height:1.6;resize:vertical}
+select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.opt{margin:16px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.opt summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:700;color:var(--acc-ink);list-style:none}
+.opt summary::-webkit-details-marker{display:none}
+.opt summary::after{content:"+";margin-inline-start:8px}
+.opt[open] summary::after{content:"−"}
+.opt summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.opt>*:not(summary){margin-top:8px}
+.res .sub{margin:0;padding:0 4px;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.res .sub,.res .sub span{display:block;background:none}
+.blk{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.blk h2{font-size:17px;margin:0 0 10px}
+.blk .sub{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.blk .sub b{font-size:22px;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.out-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.out-list li{display:block;padding:8px 12px;border-radius:12px;background:var(--raise);line-height:1.45}
+.out-list b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.out-list .was,.out-list .tip{display:block;font-size:13px;color:var(--mute)}
+.out-list .tip{color:var(--acc-ink)}
+.out-list .tip.warn{color:#FF9F0A}
+.caution{margin:16px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);line-height:1.6}
+.caution b{color:var(--ink)}
+/* מגירות (שאלות נפוצות, טבלת משקלים, מקורות): כמו המקורות בכתבות */
+/* ---- תוספת: רכיבים משותפים לכלי ניצולת, הזמנה מספק, יומן טמפרטורות ומחיר תפריט ---- */
+.grp{margin:0 0 16px;padding:0;border:0;min-width:0}
+.grp>legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2>div{min-width:0}
+.f2 .wide{grid-column:1/-1}
+.hint{display:block;margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pair{display:grid;grid-template-columns:1fr 104px;gap:8px}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--raise);min-width:0}
+.seg label{flex:1;position:relative;margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.seg input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.seg label span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:9px;text-align:center;line-height:1.2}
+.seg input:checked+span{background:var(--paper);color:var(--acc-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.segw{margin:0 0 16px}
+.opts{margin:0 0 16px;border-radius:14px;background:var(--raise)}
+.opts>summary{display:flex;align-items:center;min-height:48px;padding:0 14px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;color:var(--ink)}
+.opts>summary::-webkit-details-marker{display:none}
+.opts>summary::after{content:"+";margin-inline-start:auto;color:var(--acc-ink);font-size:20px}
+.opts[open]>summary::after{content:"−"}
+.opts>div{padding:0 14px 14px}
+.opts input,.opts select{background:var(--paper)}
+.res .say{display:block;padding:12px 14px;border-radius:14px;background:var(--raise);font-size:15px;line-height:1.5;color:var(--ink)}
+.res .say:empty{display:none}
+.res .main{flex-wrap:wrap}
+.res [hidden],.calc [hidden]{display:none}
+.res>.note{margin:0;padding:0 4px}  /* הודעות שגיאה והסבר בתוך אזור התוצאה (aria-live), כדי שיוקראו */
+.calc .note.warn:empty{display:none}
+.faq,.wtable,.sources{margin:24px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.src summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:var(--ink)}
+.src summary::-webkit-details-marker{display:none}
+.src summary .c{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.src summary::after{content:"+";color:var(--acc-ink);margin-inline-start:4px}
+.src[open] summary::after{content:"−"}
+.src summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.faq h3{font-size:17px;margin:16px 0 4px}
+.faq p{margin:0 0 8px}
+.sources ol{padding-inline-start:20px;font-size:14px;line-height:1.5;color:var(--mute)}
+.sources li{margin:0 0 8px}
+.wtable .tbl td:not(:first-child),.wtable .tbl th:not(:first-child){text-align:center;white-space:nowrap}
+.wtable td{font-variant-numeric:tabular-nums}
+.wtable td:last-child{white-space:nowrap}
+.wtable sup a{text-decoration:none;font-size:11px;padding:0 2px}
+.grid2.sug{margin-top:14px}
+.wtable .note{margin:0 0 8px}
+.wtable .tbl{overflow-x:auto;margin:0 0 12px}
+.sources li a{color:var(--acc-ink);overflow-wrap:anywhere}
+.calc .btn{width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
+.calc .btn.ghost{margin:10px 0 0}
+/* ± ליד שדה הטמפרטורה (מינוס בטלפון) */
+.neg{display:flex;gap:6px}
+.neg input{flex:1;min-width:0}
+.neg button{flex:0 0 44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.neg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

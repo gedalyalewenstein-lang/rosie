@@ -1,0 +1,24 @@
+/* יומן טמפרטורות: הגיליון (תצוגה מקדימה על המסך, ודף A4 בהדפסה). נטען רק בדף הזה */
+.sheet{margin:20px 0 0;padding:16px;border-radius:16px;background:#fff;color:#111;border:1px solid var(--line);overflow-x:auto}
+.sheet h2{margin:0 0 4px;font-size:22px;line-height:1.3;color:#111}
+.sheet p{margin:0 0 4px;font-size:13px;line-height:1.45;color:#333}
+.sheet .goal{font-weight:700;color:#111}
+.sheet table{width:100%;min-width:300px;margin:10px 0 0;border-collapse:collapse;font-size:13px;line-height:1.2;color:#111}
+.sheet th,.sheet td{height:26px;padding:0 6px;border:1px solid #8a8a8a;vertical-align:middle;white-space:nowrap;color:#111;font-size:13px;font-weight:400}
+.sheet thead th{background:#ececec;font-weight:700}
+.sheet tbody th{width:60px;font-variant-numeric:tabular-nums}
+.sheet thead th:nth-child(2),.sheet thead th:nth-child(3){width:52px}
+.sheet thead th:nth-child(4){width:84px}
+.sheet thead{display:table-header-group}
+.sheet tbody{break-inside:avoid}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff;color:#111}
+  body>.skip,body>.top,body>footer,body>*:not(main){display:none}
+  main.wrap{max-width:none;margin:0;padding:0}
+  main>*:not(.sheet){display:none}
+  .sheet,.sheet[hidden]{display:block;margin:0;padding:0;border:0;border-radius:0;overflow:visible}
+  .sheet th,.sheet td{height:7mm;font-size:10pt}
+  .sheet h2{font-size:16pt}
+  .sheet p{font-size:9.5pt}
+}

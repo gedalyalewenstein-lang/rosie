@@ -13,11 +13,11 @@
     ['ירק לקישוט', 20, 20, 100]
   ];
 
-  // "1,000" = אלף (פסיק ואחריו בדיוק 3 ספרות, בלי נקודה). "12,5" = 12.5. שלילי או לא חוקי = חסר (NaN)
+  // "1,000" = אלף (פסיק ואחריו בדיוק 3 ספרות, בלי נקודה, והספרה הראשונה 1-9). "0,500" = 0.5. "12,5" = 12.5. שלילי או לא חוקי = חסר (NaN)
   function parseNum(s) {
     s = String(s == null ? '' : s).trim();
     if (s.indexOf(',') >= 0) {
-      if (s.indexOf('.') < 0 && /^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');
+      if (s.indexOf('.') < 0 && /^[1-9]\d{0,2}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');
       else if ((s.match(/,/g) || []).length === 1) s = s.replace(',', '.');
       else return NaN;
     }
@@ -46,9 +46,12 @@
     return { costs: costs, missing: 0, total: total, fc: fc, net: net, floor: floor };
   }
   if (typeof module === 'object' && module.exports) module.exports = { parseNum: parseNum, compute: compute };
+  // אותה פונקציה לכל הכלים (ציר מלח, הגדלת מתכון, המרות): נטענים אחרי calc.js
+  if (typeof window === 'object' && window) window.mzParseNum = parseNum;
   if (typeof document === 'undefined') return;
   var list = document.getElementById('rows');
   var tpl = document.getElementById('row-tpl');
+  if (!list || !tpl) return;  // דף של כלי אחר
   var $ = function (id) { return document.getElementById(id); };
   function ils(v) {
     return isFinite(v) ? v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₪' : '-';
