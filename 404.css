@@ -66,4 +66,10 @@ main:focus{outline:0}
 /* קריאה לפעולה: קישור טקסט קטן לדף הבית מתחת לשני הכפתורים */
 .cta .home{margin:6px 0 0;text-align:center;font-size:15px}
 .cta .home a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--mute);text-underline-offset:3px}
+/* "הכתבה הבאה" בסוף כל כתבה, לפני הקריאה לפעולה (החלטת הבעלים 1.12). שורה אחת עם חץ, בלי תנועה */
+.next{margin:40px 0 0}
+.next a{position:relative;display:block;padding:14px 16px;padding-inline-end:44px;border-radius:14px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.next a::after{content:"←";content:"←" / "";position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);color:var(--acc-ink);font-weight:700}
+.next span{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.next b{display:block;font-size:17px;line-height:1.4;margin-top:2px}
 .nf{padding-block:48px 8px}.nf .lead{color:var(--mute)}.nf .btns{margin:24px 0 8px;gap:12px}footer a{min-width:44px;justify-content:center}.links{list-style:none;padding:0;margin:8px 0 0}.links li{margin:0}.links a{display:flex;align-items:center;min-height:44px;font-size:15px}

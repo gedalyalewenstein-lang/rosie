@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5g6k8jt0wwKV4kWXoRYAh/53h0KpTLUznvq+dF7YqDo=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-cmoL1l/6plSiULH1T0XbfoWqomB+S3E8YRr7DzaEpmo=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5g6k8jt0wwKV4kWXoRYAh/53h0KpTLUznvq+dF7YqDo=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-ZThBpIR/A8LklzHw3ZohyWUC7GX2d1d2ssBsT1TYtmQ=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3023,6 +3023,27 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 .lpn-more ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:16px}
 .lpn-more a{display:inline-flex;align-items:center;min-height:44px;font:var(--f-sub);color:var(--label2);text-decoration:none}
 .lpn-more a:hover{color:var(--label);text-decoration:underline}
+/* הספרייה בנחיתה (החלטת הבעלים 1.12): קישור טקסט בכמוסה ליד "כניסה", ואזור "מהספרייה" אחרי "מיזו מתאימה את עצמה". בלי אנימציה */
+.lp .lpn-lib{display:inline-flex;align-items:center;height:44px;padding-inline:8px;border-radius:var(--r-pill);color:#F2F2F7;font:var(--f-sub);white-space:nowrap;text-decoration:none}
+@media(max-width:380px){.lpn-nav{padding-inline-start:12px}.lpn-nav .lp-logo .mzw{font-size:26px}.lp .lpn-lib{padding-inline:4px}}
+@media(max-width:349px){.lp .lpn-lib{display:none}}
+@media(max-width:479px){.lp-me .lpn-lib{display:none}}
+.lpn-libs{display:grid;gap:12px;padding-block:96px 0}
+.lpn-libs h2{font:var(--f-large);letter-spacing:-.4px}
+.lpn-libs .lp-lead{margin:0}
+.lpn-picks{list-style:none;margin:12px 0 0;padding:0}
+.lpn-picks a{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 16px;color:var(--label);text-decoration:none}
+.lpn-picks li+li a::before{content:"";position:absolute;top:0;inset-inline:16px 0;height:.5px;background:var(--separator)}
+.lpn-picks img{display:block;flex:none;width:96px;height:auto;aspect-ratio:1200/630;border-radius:8px;background:#000}
+.lpn-picks .tx{display:grid;gap:4px;min-width:0}
+.lpn-picks b{font:var(--f-head);text-wrap:pretty}
+.lpn-picks .tx span{font:var(--f-sub);color:var(--label2);text-wrap:pretty}
+.lpn-picks a:hover b{text-decoration:underline}
+.lpn-picks li:first-child a{flex-direction:column;align-items:stretch;padding:0 0 16px}
+.lpn-picks li:first-child img{width:100%;border-radius:0}
+.lpn-picks li:first-child .tx{padding-inline:16px}
+.lpn-libs .lp-btn{justify-self:start;margin-top:12px}
+@media(min-width:920px){.lpn-libs .grp{max-width:760px}}
 @media(min-width:920px){.lpn-tiles{grid-template-columns:repeat(3,1fr)}}
 
 /* 6. התראת מחיר: שורה ב"שווה לדעת" וגיליון עם 4 המחירים האחרונים. אייקון אפור, רק האחוז בכתום */
@@ -3115,9 +3136,11 @@ el.addEventListener("click",done)})();
 <li><b>קבלות ודוחות Z שנקראים מצילום.</b> מצלמים חשבונית ספק או דוח Z ומיזו קוראת ומסדרת.</li>
 <li><b>Food cost ועלות למנה.</b> מספר לכל מסעדה עם טווח ודאות על כל מספר.</li>
 </ul>
-<h2>מדריכים לניהול מטבח</h2>
-<ul><li><a href="guides/kitchen-brigade.html">הבריגדה: איך שף אחד לימד את המטבח לעבוד כמו צבא</a></li><li><a href="guides/fernand-point.html">פרנאן פואן: השף שהמטבח שלו היה בית ספר</a></li><li><a href="guides/michelin.html">הכוכב: איך מדריך של חברת צמיגים נהיה השופט של השפים</a></li><li><a href="guides/fire.html">האש: מהאח הפתוחה ועד האינדוקציה, ולאן הולך החום במטבח</a></li><li><a href="guides/france-techniques.html">חמאה, ציר ושומן: ארבע טכניקות שבנו את המטבח הצרפתי</a></li><li><a href="guides/italy-techniques.html">מידת הזהב: איך איטליה מטפלת בחומרי הגלם שלה</a></li><li><a href="guides/japan-fish.html">המטבח היפני דרך הדג: הזמן, המלח והסכין</a></li><li><a href="guides/tempura.html">טמפורה: איך מיסיונרים פורטוגזים לימדו את יפן לטגן</a></li><li><a href="guides/israel-young-cuisine.html">המטבח הישראלי: איך מדינה של עולים בנתה מטבח בכמה עשורים</a></li><li><a href="guides/israel-chefs-world.html">ישראלים במטבחי העולם: השפים שלקחו את האוכל הישראלי החוצה</a></li><li><a href="guides/israel-techniques.html">טחינה, אש ופיתה: המלאכה שמאחורי המטבח הישראלי</a></li><li><a href="guides/israel-food-innovation.html">מבמבה ועד סטייק מתורבת: מה ישראל באמת המציאה למטבח</a></li><li><a href="guides/mise-en-place.html">מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס</a></li><li><a href="guides/bottleneck.html">צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב</a></li><li><a href="guides/knife.html">הסכין: מזולינגן ועד סאקאי</a></li><li><a href="guides/central-kitchen.html">מטבח מרכזי והזמנות בין סניפים</a></li><li><a href="guides/recipe-scaling.html">הכפלת מתכון לכמויות של מטבח</a></li><li><a href="guides/inventory-count.html">ספירת מלאי במסעדה</a></li><li><a href="guides/cold-chain.html">שרשרת הקור: איך דג קפוא בלברדור שינה את המטבח המקצועי</a></li><li><a href="guides/sous-vide.html">סו־ויד: הכבד שהפסיק להתכווץ ושינה את המטבח המקצועי</a></li><li><a href="guides/salt.html">מלח: המינרל הזול שבנה אימפריות, ומה הוא עושה לבשר ולדג</a></li><li><a href="guides/fermentation.html">תסיסה: מהגרום של פומפיי ועד הקוג׳י, ההכנות שעובדות בזמן שאתם ישנים</a></li><li><a href="guides/sourdough.html">מחמצת: הלחם שלוקח שלושה ימים</a></li><li><a href="guides/menu-engineering.html">הנדסת תפריט: למה המנה הכי נמכרת שלכם מרוויחה הכי פחות</a></li><li><a href="guides/nose-to-tail.html">מהאף עד הזנב: איך בישול של החיה כולה הפך מחיסכון לסגנון</a></li><li><a href="guides/food-cost.html">איך מחשבים Food cost במסעדה</a></li><li><a href="guides/dish-cost.html">חישוב עלות מנה עם דוגמה</a></li><li><a href="guides/prime-cost.html">Prime cost במסעדה</a></li><li><a href="guides/yes-chef.html">״כן שף״: השפה של המטבח, ממגדל הפיקוח ועד הפס</a></li><li><a href="guides/kitchen-app.html">אפליקציה לניהול מטבח: מה לבדוק</a></li><li><a href="guides/smart-kitchen.html">מטבח חכם למסעדה</a></li><li><a href="tools/dish-cost.html">מחשבון עלות מנה</a></li></ul>
-<p><a href="guides/">כל המדריכים</a></p>
+<h2>מהספרייה</h2>
+<ul><li><a href="guides/food-cost.html">איך מחשבים Food cost במסעדה</a> הנוסחה עם מלאי פתיחה וסגירה ודוגמה של חודש אחד</li><li><a href="guides/bottleneck.html">צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב</a> גולדרט, הֶרְבִּי מטיול הצופים, והעמדה שקובעת את קצב הערב</li><li><a href="guides/mise-en-place.html">מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס</a> מה מכינים מראש, איך מסדרים עמדה, ושגרה של לפני סרוויס</li></ul>
+<h2>כל הכתבות בספרייה</h2>
+<ul><li><a href="guides/kitchen-brigade.html">הבריגדה: איך שף אחד לימד את המטבח לעבוד כמו צבא</a></li><li><a href="guides/fernand-point.html">פרנאן פואן: השף שהמטבח שלו היה בית ספר</a></li><li><a href="guides/michelin.html">הכוכב: איך מדריך של חברת צמיגים נהיה השופט של השפים</a></li><li><a href="guides/fire.html">האש: מהאח הפתוחה ועד האינדוקציה, ולאן הולך החום במטבח</a></li><li><a href="guides/france-techniques.html">חמאה, ציר ושומן: ארבע טכניקות שבנו את המטבח הצרפתי</a></li><li><a href="guides/italy-techniques.html">מידת הזהב: איך איטליה מטפלת בחומרי הגלם שלה</a></li><li><a href="guides/japan-fish.html">המטבח היפני דרך הדג: הזמן, המלח והסכין</a></li><li><a href="guides/tempura.html">טמפורה: איך מיסיונרים פורטוגזים לימדו את יפן לטגן</a></li><li><a href="guides/japan-knives.html">הסכין היפנית: מהחרב והמגל ועד העמדה שלכם</a></li><li><a href="guides/israel-young-cuisine.html">המטבח הישראלי: איך מדינה של עולים בנתה מטבח בכמה עשורים</a></li><li><a href="guides/israel-chefs-world.html">ישראלים במטבחי העולם: השפים שלקחו את האוכל הישראלי החוצה</a></li><li><a href="guides/israel-techniques.html">טחינה, אש ופיתה: המלאכה שמאחורי המטבח הישראלי</a></li><li><a href="guides/israel-food-innovation.html">מבמבה ועד סטייק מתורבת: מה ישראל באמת המציאה למטבח</a></li><li><a href="guides/mise-en-place.html">מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס</a></li><li><a href="guides/bottleneck.html">צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב</a></li><li><a href="guides/knife.html">הסכין: מזולינגן ועד סאקאי</a></li><li><a href="guides/central-kitchen.html">מטבח מרכזי והזמנות בין סניפים</a></li><li><a href="guides/recipe-scaling.html">הכפלת מתכון לכמויות של מטבח</a></li><li><a href="guides/inventory-count.html">ספירת מלאי במסעדה</a></li><li><a href="guides/cold-chain.html">שרשרת הקור: איך דג קפוא בלברדור שינה את המטבח המקצועי</a></li><li><a href="guides/sous-vide.html">סו־ויד: הכבד שהפסיק להתכווץ ושינה את המטבח המקצועי</a></li><li><a href="guides/salt.html">מלח: המינרל הזול שבנה אימפריות, ומה הוא עושה לבשר ולדג</a></li><li><a href="guides/fermentation.html">תסיסה: מהגרום של פומפיי ועד הקוג׳י, ההכנות שעובדות בזמן שאתם ישנים</a></li><li><a href="guides/sourdough.html">מחמצת: הלחם שלוקח שלושה ימים</a></li><li><a href="guides/menu-engineering.html">הנדסת תפריט: למה המנה הכי נמכרת שלכם מרוויחה הכי פחות</a></li><li><a href="guides/nose-to-tail.html">מהאף עד הזנב: איך בישול של החיה כולה הפך מחיסכון לסגנון</a></li><li><a href="guides/food-cost.html">איך מחשבים Food cost במסעדה</a></li><li><a href="guides/dish-cost.html">חישוב עלות מנה עם דוגמה</a></li><li><a href="guides/prime-cost.html">Prime cost במסעדה</a></li><li><a href="guides/yes-chef.html">״כן שף״: השפה של המטבח, ממגדל הפיקוח ועד הפס</a></li><li><a href="guides/kitchen-app.html">אפליקציה לניהול מטבח: מה לבדוק</a></li><li><a href="guides/smart-kitchen.html">מטבח חכם למסעדה</a></li><li><a href="tools/dish-cost.html">מחשבון עלות מנה</a></li></ul>
+<p><a href="guides/">לכל הספרייה</a></p>
 <p><a href="legal/privacy.html">פרטיות</a> · <a href="legal/terms.html">תנאי שימוש</a> · <a href="legal/accessibility.html">נגישות</a></p>
 </section>
 </div>
@@ -5864,8 +5887,10 @@ const LP_FAQ = [
 /* גרף "Food cost לפי שבוע" בדף הבית: 8 השבועות של כרטיס הדמו (4.9 עד 29.10), נתוני דמו בלבד.
    חושב ב-28.11.2026 מ-app/demo/demo-data.js עם moneyRange של האפליקציה, שבוע אחרי שבוע, אותם ימים כמו rangeOf("8w") (55- עד היום, כמו demo/probe.mjs).
    ממוצע 8 העמודות 29.9. ה-30.2 בדף הוא Food cost של 8 השבועות יחד (כולל תיקון מלאי, שקיים רק לתקופה כולה), ולכן הוא ה-summary */
-/* קישורים סטטיים בתחתית הנחיתה (מדריכים, ספרייה, מחשבון): נכתבים בבנייה מ-seo.py, כדי שגם אחרי ה-JS גוגל רואה אותם. בלי בנייה: ריק */
-const LP_LINKS = [["guides/", "כתבות"], ["tools/dish-cost.html", "מחשבון עלות מנה"], ["guides/food-cost.html", "איך מחשבים Food cost במסעדה"], ["guides/dish-cost.html", "חישוב עלות מנה עם דוגמה"], ["guides/prime-cost.html", "Prime cost במסעדה"], ["guides/inventory-count.html", "ספירת מלאי במסעדה"], ["guides/central-kitchen.html", "מטבח מרכזי והזמנות בין סניפים"], ["guides/recipe-scaling.html", "הכפלת מתכון לכמויות של מטבח"], ["guides/kitchen-app.html", "אפליקציה לניהול מטבח: מה לבדוק"], ["guides/smart-kitchen.html", "מטבח חכם למסעדה"]];
+/* קישורים סטטיים בתחתית הנחיתה (הספרייה, המחשבון וכל הכתבות המעשיות): נכתבים בבנייה מ-seo.py, כדי שגם אחרי ה-JS גוגל רואה אותם. בלי בנייה: ריק */
+const LP_LINKS = [["guides/", "הספרייה"], ["tools/dish-cost.html", "מחשבון עלות מנה"], ["guides/food-cost.html", "איך מחשבים Food cost במסעדה"], ["guides/dish-cost.html", "חישוב עלות מנה עם דוגמה"], ["guides/prime-cost.html", "Prime cost במסעדה"], ["guides/inventory-count.html", "ספירת מלאי במסעדה"], ["guides/central-kitchen.html", "מטבח מרכזי והזמנות בין סניפים"], ["guides/recipe-scaling.html", "הכפלת מתכון לכמויות של מטבח"], ["guides/kitchen-app.html", "אפליקציה לניהול מטבח: מה לבדוק"], ["guides/smart-kitchen.html", "מטבח חכם למסעדה"]];
+/* "מהספרייה" בנחיתה: [כתובת, כותרת, שורה, תמונת OG] לשלוש כתבות. נכתב בבנייה מ-HOME_PICKS ב-seo.py (אותה רשימה כמו ב-#seo). בלי בנייה: ריק והאזור לא מוצג */
+const LP_PICKS = [["guides/food-cost.html", "איך מחשבים Food cost במסעדה", "הנוסחה עם מלאי פתיחה וסגירה ודוגמה של חודש אחד", "guides/og/food-cost.png"], ["guides/bottleneck.html", "צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב", "גולדרט, הֶרְבִּי מטיול הצופים, והעמדה שקובעת את קצב הערב", "guides/og/bottleneck.png"], ["guides/mise-en-place.html", "מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס", "מה מכינים מראש, איך מסדרים עמדה, ושגרה של לפני סרוויס", "guides/og/mise-en-place.png"]];
 /* יכולות שקיימות היום במוצר (נבדק מול הקוד). לא לכתוב שמחיר מתעדכן לבד מחשבונית */
 const LP_HAS = [["שעת סגירה להזמנות.", "קובעים שעה, והמסך מראה לליין כמה זמן נשאר."], ["אישור של מטבח ההכנות.", "כל הזמנה נבדקת, מאושרת או מתוקנת, ורק אז מכינים."], ["ימי תוקף לכל הכנה.", "מופיעים ליד ההכנה ברגע שמזמינים."], ["עלות לכל מנה.", "מעדכנים מחיר הכנה פעם אחת, וכל מנה שמשתמשת בה מחושבת מחדש."], ["הצעת הזמנה מספקים.", "לפי הקבלות וקצב הצריכה, מיזו מציעה כמה להזמין מכל ספק עד המשלוח הבא."]];
 const LP_FCW = [["4.9", 31.6], ["11.9", 29.8], ["18.9", 31.8], ["25.9", 31.1], ["2.10", 30.6], ["9.10", 26.7], ["16.10", 31.5], ["23.10", 26.1]];
@@ -5881,7 +5906,7 @@ function viewLanding() {
   return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}" data-key="lp">
   <div class="lp-fx" aria-hidden="true"><i class="lp-au a1"></i><i class="lp-au a2"></i><i class="lp-au a3"></i><i class="lp-au a4"></i><i class="lp-au a5"></i><i class="lp-grain"></i></div>
   <div class="lp-prog" aria-hidden="true"></div>
-  <nav class="lpn-nav" aria-label="מיזו"><span class="lp-logo">${MIZO}</span><span class="lpn-navr">${enter}<a class="lpn-go" href="${demo}">לראות דמו</a></span></nav>
+  <nav class="lpn-nav" aria-label="מיזו"><span class="lp-logo">${MIZO}</span><span class="lpn-navr"><a class="lpn-lib" href="guides/">הספרייה</a>${enter}<a class="lpn-go" href="${demo}">לראות דמו</a></span></nav>
 
   <header class="lp-hero lp-wrap"><div class="lp-hin">
     <div class="lp-htx">
@@ -5967,6 +5992,13 @@ function viewLanding() {
     <p class="lpn-fine">צריכים משהו שעוד אין כאן, כמו יומן טמפרטורות למקררים, תוויות עם תאריך הכנה ותוקף או הנדסת תפריט? ספרו לנו. בונים את זה יחד איתכם, סביב המטבח שלכם.</p>
   </section>
 
+  ${LP_PICKS.length ? `<section class="lpn-libs lp-wrap" aria-labelledby="lpLibH">
+    <h2 id="lpLibH">מהספרייה</h2>
+    <p class="lp-lead">כתבות על המספרים, על העבודה ועל הסיפורים של המטבח המקצועי.</p>
+    <ul class="grp lpn-picks">${LP_PICKS.map(([h, t, d, im]) => `<li><a href="${esc(h)}"><img src="${esc(im)}" alt="" aria-hidden="true" width="1200" height="630" loading="lazy" decoding="async"><span class="tx"><b>${esc(t)}</b><span>${esc(d)}</span></span></a></li>`).join("")}</ul>
+    <a class="lp-btn ghost" href="guides/">לכל הספרייה</a>
+  </section>` : ""}
+
   <section class="lp-sec lp-wrap lpn-faq" id="lp-faq">
     <div class="lp-stop"><span class="lp-eyebrow">שאלות ותשובות</span><h2>קצר וברור.</h2></div>
     <div class="grp">${LP_FAQ.map(([q, a], i) => `<div class="lpn-qi"><button class="lpn-q" data-lpq="${i}" aria-expanded="${fq === i}" aria-controls="lpa${i}"><span>${q}</span>${I.chev}</button><p class="lpn-a" id="lpa${i}"${fq === i ? "" : " hidden"}>${a}</p></div>`).join("")}</div>
@@ -5989,10 +6021,10 @@ function viewLanding() {
   <footer class="lpn-foot lp-wrap">
     <nav class="lpn-tiles" aria-label="ניווט באתר">
       <a href="${demo}">דמו חי<span class="schev" aria-hidden="true"></span></a><a href="#lp-faq">שאלות<span class="schev" aria-hidden="true"></span></a>
-      <a href="guides/">מדריכים<span class="schev" aria-hidden="true"></span></a>${wa ? `<a href="${wa}" target="_blank" rel="noopener">וואטסאפ<span class="schev" aria-hidden="true"></span></a>` : ""}
+      <a href="guides/">הספרייה<span class="schev" aria-hidden="true"></span></a>${wa ? `<a href="${wa}" target="_blank" rel="noopener">וואטסאפ<span class="schev" aria-hidden="true"></span></a>` : ""}
       <a href="https://instagram.com/mizo.il" target="_blank" rel="noopener">אינסטגרם<span class="schev" aria-hidden="true"></span></a>${me ? `<button type="button" id="lpBack2">חזרה לאפליקציה<span class="schev" aria-hidden="true"></span></button>` : `<button type="button" id="lpEnter3">כניסה<span class="schev" aria-hidden="true"></span></button>`}
     </nav>
-    ${LP_LINKS.length ? `<nav class="lpn-more" aria-label="מדריכים וכלים"><h2>מדריכים וכלים</h2><ul>${LP_LINKS.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>` : ""}
+    ${LP_LINKS.length ? `<nav class="lpn-more" aria-label="הספרייה והכלים"><h2>הספרייה והכלים</h2><ul>${LP_LINKS.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul></nav>` : ""}
     <div class="lp-legal"><a href="legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a><a href="legal/accessibility.html" target="_blank" rel="noopener">נגישות</a></div>
     <span class="lpn-mark">${MIZO}</span>
   </footer>
@@ -7217,7 +7249,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.12.0";
+const APP_VER = "2.13.0";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */

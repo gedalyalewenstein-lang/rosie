@@ -61,6 +61,25 @@
     pick();
   }
 
+  /* 1ב. מגירת המקורות: קפיצה להערה (לחיצה או כתובת עם #sN) פותחת אותה ומגיעה למקור */
+  var drawer = d.querySelector("details.src");
+  if (drawer) {
+    var reveal = function (id, scroll) {
+      var el = /^s\d+$/.test(id) && d.getElementById(id);
+      if (!el || !drawer.contains(el)) return;
+      var was = drawer.open;
+      drawer.open = true;
+      if (scroll || !was) el.scrollIntoView({ block: "center" });
+    };
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#s"]');
+      if (a) reveal(a.getAttribute("href").slice(1), false);
+    });
+    var fromHash = function () { reveal(location.hash.slice(1), true); };
+    addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
   if (still || sda) return;
 
   /* 2. דפדפן בלי scroll-driven animations: רקע ופס התקדמות לפי --sp */

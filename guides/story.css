@@ -101,11 +101,18 @@ td i{font-style:normal;color:var(--mute);direction:ltr;unicode-bidi:isolate;font
 /* הערות שוליים ומקורות */
 sup{line-height:0}
 sup a{display:inline-block;min-width:1.55em;padding:0 .35em;margin:0 1px;border-radius:999px;font-family:"Heebo",system-ui,sans-serif;font-size:11px;font-weight:700;line-height:1.6;text-align:center;text-decoration:none;color:var(--warm);background:var(--warm-soft);vertical-align:.55em}
-.sources{margin:64px 0 0;padding:22px 0 0;border-top:3px double var(--line);font-size:14px;line-height:1.65;color:var(--mute)}
-.sources h2{font-family:"Heebo",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;margin:0 0 14px;color:var(--warm)}
-.sources ol{list-style:none;counter-reset:src;padding:0;margin:0}
-.sources li{position:relative;counter-increment:src;padding:6px 34px 6px 8px;margin:0;border-radius:10px;overflow-wrap:anywhere}
-.sources li::before{content:counter(src);position:absolute;right:4px;top:8px;min-width:22px;font-size:11.5px;font-weight:700;color:var(--warm);font-variant-numeric:tabular-nums}
+.sources{margin:56px 0 0;padding:8px 0 0;border-top:3px double var(--line);color:var(--mute)}
+/* מגירת המקורות: סגורה כברירת מחדל, לחצן אחד של 44 פיקסלים לפחות */
+.sources summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;margin:0 -10px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--warm);border-radius:10px}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary:hover{background:var(--warm-soft)}
+.sources summary .c{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.sources summary::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s ease}
+.sources details[open] summary::after{transform:translate(0,4px) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){.sources summary::after{transition:none}}
+.sources ol{list-style:none;counter-reset:src;padding:0;margin:2px 0 0;font-size:12px;line-height:1.4}
+.sources li{position:relative;counter-increment:src;padding:2px 30px 2px 8px;margin:0;border-radius:6px;overflow-wrap:anywhere}
+.sources li::before{content:counter(src);position:absolute;right:4px;top:3px;min-width:20px;font-size:11.5px;line-height:1.4;font-weight:700;color:var(--warm);font-variant-numeric:tabular-nums}
 .sources li:target{background:var(--warm-soft)}
 .sources a{color:var(--mute);text-decoration-color:var(--line)}
 
@@ -271,9 +278,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 /* הערות שוליים: יעד לחיצה של 24 פיקסלים לפחות בלי לשבור את שורת הטקסט */
 sup a{position:relative;min-width:24px;font-size:12px;background:color-mix(in srgb,var(--warm) 11%,var(--paper))}
 sup a::after{content:"";position:absolute;inset:-7px -1px}
-.sources li{padding-left:44px}
-.sources .back{position:absolute;left:4px;top:2px;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:8px;
-  text-decoration:none;font-size:15px;color:var(--warm)}
+.sources li{padding-left:32px}
+.sources .back{position:absolute;left:2px;top:0;display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;border-radius:6px;
+  text-decoration:none;font-size:13px;color:var(--warm)}
 .sources .back:hover{background:var(--warm-soft)}
 sup a:target{outline:2px solid var(--warm);outline-offset:2px}
 /* טבלה: שורת הכותרות נשארת ברורה גם בגלילה אופקית */
@@ -291,3 +298,13 @@ main.wrap{background:color-mix(in srgb,var(--bg) 66%,transparent);box-shadow:0 0
 
 /* שילוב במאגר: .toc של המדריכים (details) לא חל על שבבי החלקים בספרייה */
 .lib .toc{border:0;border-radius:0;background:none}
+
+/* הספרייה: קפיצה למדפים בשורה אחת שנגללת בתוך עצמה (בלי גלילה אופקית של הדף), מתחת לשורת ההסבר */
+.lib .toc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 24px;padding:4px 16px;scroll-padding-inline:16px;scrollbar-width:none}
+.lib .toc::-webkit-scrollbar{display:none}
+.lib .toc li{flex:none}
+/* "הכתבה הבאה" במראה של הספרייה */
+.next{margin-top:56px;font-family:"Heebo",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.next a{padding:16px 18px;padding-inline-end:44px;border-radius:16px;box-shadow:var(--shadow)}
+.next span{color:var(--warm);letter-spacing:.06em}
+.next b{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:19px;line-height:1.35;margin-top:4px}
