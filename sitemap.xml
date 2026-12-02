@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mizoik.co.il/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://mizoik.co.il/product/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://mizoik.co.il/central-kitchen/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://mizoik.co.il/costs/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://mizoik.co.il/receipts/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/kitchen-brigade.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://mizoik.co.il/guides/fernand-point.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -51,7 +55,7 @@
   <url><loc>https://mizoik.co.il/tools/menu-price.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/tools/par-level.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/tools/fridge-log.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://mizoik.co.il/questions/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://mizoik.co.il/questions/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://mizoik.co.il/questions/fridge-temperature.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/questions/cooling-cooked-food.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/questions/food-out-of-fridge.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -61,6 +65,8 @@
   <url><loc>https://mizoik.co.il/questions/reheating-temperature.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/questions/thawing-meat.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://mizoik.co.il/questions/fifo.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://mizoik.co.il/questions/health-inspection.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://mizoik.co.il/questions/allergens.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://mizoik.co.il/legal/privacy.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://mizoik.co.il/legal/terms.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://mizoik.co.il/legal/accessibility.html</loc><lastmod>2026-11-05</lastmod></url>

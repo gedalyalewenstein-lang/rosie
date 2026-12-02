@@ -21,7 +21,7 @@
     r.need = r.par - onHand;
     if (r.need <= 1e-9) { r.need = 0; r.packs = 0; r.order = 0; return r; }
     if (pack === null) { r.order = r.need; return r; }  // packs נשאר NaN: אין אריזה
-    r.packs = Math.ceil(r.need / pack - 1e-9);
+    r.packs = Math.max(1, Math.ceil(r.need / pack - 1e-9));  // חסר משהו = לפחות אריזה אחת, גם כשהאריזה ענקית
     r.order = r.packs * pack;
     return r;
   }
@@ -60,7 +60,7 @@
     $('o-order').textContent = main;
     $('o-par').textContent = n(r.par);
     $('o-say').textContent = say;
-    $('h-par').textContent = r.err ? MSG[r.err] : '';
+    $('h-par').textContent = r.err ? (r.err === 'empty' ? MSG.empty : window.mzBigMsg(r.err, MSG[r.err])) : '';
     $('h-par').classList.toggle('warn', !!r.err && r.err !== 'empty');
   }
   var form = $('calc');

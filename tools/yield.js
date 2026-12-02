@@ -46,8 +46,9 @@
   function ils(v) { return isFinite(v) ? v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₪' : '-'; }
   function pct(v) { return isFinite(v) ? fmt(v, 1) + '%' : '-'; }
   function kg(v) { return isFinite(v) ? fmt(v, 2) + ' ק״ג' : '-'; }
+  var FIELD = { gross: 'gross', net: 'net', price: 'price', cooked: 'cooked', yield: 'b-y', need: 'b-need' };
   function help(id, err, neutral) {
-    $(id).textContent = err ? MSG[err] : '';
+    $(id).textContent = err ? (FIELD[err] ? window.mzBigMsg(FIELD[err], MSG[err]) : MSG[err]) : '';
     $(id).classList.toggle('warn', !!err && !neutral);
   }
 

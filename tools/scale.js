@@ -55,9 +55,11 @@
     return { raw: s, ok: true, qty: q, unit: u, name: name.trim() };
   }
 
-  // מקדם = הכמות שצריך ÷ הכמות שהמתכון מניב
+  // מקדם = הכמות שצריך ÷ הכמות שהמתכון מניב. מתחת ל-0.001 התוצאה מתעגלת ל"× 0": לא חוקי (MIN_F)
+  var MIN_F = 0.001;
   function factor(from, to) {
-    return isFinite(from) && isFinite(to) && from > 0 && to > 0 ? to / from : NaN;
+    var f = isFinite(from) && isFinite(to) && from > 0 && to > 0 ? to / from : NaN;
+    return f >= MIN_F ? f : NaN;
   }
 
   // יחידה סבירה: 1,500 גרם → 1.5 ק״ג, 0.4 ק״ג → 400 גרם, 1,200 מ״ל → 1.2 ליטר
@@ -119,17 +121,21 @@
     return [fmtQty(o.qty, o.unit), unitName(o.qty, o.unit), o.name].filter(Boolean).join(' ');
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { parseQty: parseQty, parseLine: parseLine, factor: factor, tidy: tidy, scale: scale, fmtQty: fmtQty, lineText: lineText, flag: flag };
+  if (typeof module === 'object' && module.exports) module.exports = { MIN_F: MIN_F, parseQty: parseQty, parseLine: parseLine, factor: factor, tidy: tidy, scale: scale, fmtQty: fmtQty, lineText: lineText, flag: flag };
   if (typeof document === 'undefined') return;
   var form = document.getElementById('scale');
   if (!form || !parseNum) return;
   var $ = function (id) { return document.getElementById(id); };
+  var HELP0 = $('o-help').textContent, big = window.mzIsBig || function () { return false; };
 
   function calc() {
     var byF = form.querySelector('input[name=by]:checked').value === 'f';
     $('by-q').hidden = byF; $('by-f').hidden = !byF;
     var f = byF ? parseNum($('fac').value) : factor(parseNum($('from').value), parseNum($('to').value));
-    if (!(f > 0) || !isFinite(f)) f = NaN;
+    if (!(f >= MIN_F) || !isFinite(f)) f = NaN;
+    var ids = byF ? ['fac'] : ['from', 'to'], a = parseNum($('from').value), b = parseNum($('to').value);
+    var tiny = byF ? parseNum($('fac').value) > 0 && parseNum($('fac').value) < MIN_F : a > 0 && b > 0 && b / a < MIN_F;
+    $('o-help').textContent = ids.some(function (i) { return big($(i).value); }) ? 'מספר גדול מדי.' : tiny ? 'המקדם קטן מדי. בדקו את הכמויות.' : HELP0;
     $('o-f').textContent = isFinite(f) ? '× ' + fmtNum(f, 3) : '-';
     var rows = scale($('ing').value, f), ul = $('o-list');
     ul.textContent = '';

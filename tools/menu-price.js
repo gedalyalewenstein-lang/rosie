@@ -49,7 +49,7 @@
     $('o-fc').textContent = pct(r.fc);
     $('o-say').textContent = isFinite(r.exact) && mode !== 'none'
       ? 'בלי עיגול המחיר הוא ' + ils(r.exact) + ' כולל מע״מ.' : '';
-    $('h-price').textContent = r.err ? MSG[r.err] : '';
+    $('h-price').textContent = r.err ? (r.err === 'empty' ? MSG.empty : window.mzBigMsg(r.err, MSG[r.err])) : '';
     $('h-price').classList.toggle('warn', !!r.err && r.err !== 'empty');
   }
   var form = $('calc');

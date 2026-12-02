@@ -12,10 +12,10 @@ a{color:var(--acc-ink);text-underline-offset:3px}
 .mzw .i{position:relative}.mzw .i::after{content:"";position:absolute;left:50%;top:-.02em;width:.2em;height:.2em;margin-left:-.1em;border-radius:50%;background:var(--acc)}
 /* סרגל עליון ופוטר: לחצני קפסולה. משטח אפור עדין (--raise), "דמו" הוא היחיד עם הגוון. 44 גובה, ריווח בכפולות של 4 */
 .top nav{display:flex;gap:8px;align-items:center;flex:none}
-.top nav a,footer nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;line-height:20px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.top nav a.demo,footer nav a.demo{background:var(--acc-soft);color:var(--acc-ink)}
-.top nav a:focus-visible,footer nav a:focus-visible,.mzw:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
-@media (max-width:380px){.top .wrap{gap:8px}.top nav{gap:4px}.top nav a{padding:0 12px}}
+.top nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;line-height:20px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.top nav a.demo{background:var(--acc-soft);color:var(--acc-ink)}
+.top nav a:focus-visible,footer a:focus-visible,.mzw:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+@media (max-width:419px){.top .wrap{gap:6px;padding-inline:12px}.top nav{gap:2px}.top nav a{padding:0 11px}.top nav a.demo{padding:0 14px}}
 .crumbs{font-size:14px;color:var(--mute);margin:8px 0 0}.crumbs a{color:var(--mute);display:inline-flex;align-items:center;min-height:44px}
 h1{font-size:32px;line-height:1.18;font-weight:800;letter-spacing:-.015em;margin:0 0 8px;text-wrap:balance}
 .meta{color:var(--mute);font-size:14px;margin:0 0 20px}
@@ -59,14 +59,17 @@ h2[id]{scroll-margin-top:76px}
 .cards b{display:block;font-size:17px}
 .cards span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute)}
-footer .wrap{display:grid;gap:8px}
-footer nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-footer nav.flegal{grid-template-columns:repeat(3,minmax(0,1fr))}
-footer nav a{padding:0 8px;text-align:center}
-footer .fmore{margin:0;text-align:center;font-size:12px;line-height:16px}
-footer .fmore a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--mute)}
-footer nav.flegal a{font-size:13px;font-weight:500;line-height:16px;color:var(--mute);white-space:normal}
-@media (prefers-reduced-motion:no-preference){.top nav a,footer nav a{transition:transform 120ms cubic-bezier(.32,.72,0,1)}.top nav a:active,footer nav a:active{transform:scale(.97)}}
+/* 2.15: פוטר ב-3 קבוצות (המוצר | ידע | מיזו), כמו בדף הבית ובדפי המוצר */
+footer .fcols{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px}
+footer .fcol h2{margin:0 0 4px;font-family:inherit;font-size:13px;line-height:18px;font-weight:600;letter-spacing:0;color:var(--mute)}
+footer .fcol ul{list-style:none;padding:0;margin:0}
+footer .fcol li{margin:0}
+footer .fcol a{display:flex;align-items:center;min-height:44px;font-size:15px;line-height:20px;color:var(--ink);text-decoration:none}
+footer .fcol a:active{opacity:.6}
+footer .fcol.wide{grid-column:1/-1}
+footer .fcol.wide ul{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+@media (min-width:720px){footer .fcols{grid-template-columns:repeat(3,1fr);gap:32px}footer .fcol.wide{grid-column:auto}footer .fcol.wide ul{display:block}}
+@media (prefers-reduced-motion:no-preference){.top nav a{transition:transform 120ms cubic-bezier(.32,.72,0,1)}.top nav a:active{transform:scale(.97)}}
 @media (min-width:640px){h1{font-size:40px}.btns{grid-template-columns:1fr 1fr}}
 /* טלפון: אות קטנה יותר וריווח צר כדי שכל טבלה תיכנס. טבלה רחבה (.stack) נפרסת לקוביות: שורה = קובייה, "תווית: ערך" */
 @media (max-width:600px){

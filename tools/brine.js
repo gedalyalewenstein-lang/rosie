@@ -78,7 +78,9 @@
     sub.push(wet ? (basis === 'total' ? 'אחוז מהמשקל הכולל' : 'אחוז ממשקל המים') : 'אחוז ממשקל המוצר');
     $('o-sub').textContent = sub.join(' · ');
     $('o-help').hidden = r.ok;
-    $('o-help').textContent = r.ok ? '' : HELP[r.why];
+    var fid = { liters: 'liters', kg: 'kg', salt: 'pct', sugar: 'sugar' }[r.why], fv = fid ? String($(fid).value).trim() : '';
+    var big = fid && (window.mzIsBig(fv) || (r.why === 'liters' || r.why === 'kg') && parseNum(fv) > 100000);
+    $('o-help').textContent = r.ok ? '' : big ? 'מספר גדול מדי.' : HELP[r.why];
     chips();
   }
 
