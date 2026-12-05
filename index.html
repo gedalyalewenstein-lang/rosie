@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-lrpqLiL3X2/QZ5bNqBAFQ0seMWseq8uiXd/6jJLQGVg=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-mtOuTu1wsCzylYMeqhjr7kclwT48frxhx+YKeG3Z+wk=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4644,6 +4644,10 @@ const fb = initializeApp(firebaseConfig);
 const auth = getAuth(fb);
 const DOMAIN = LOGIN_DOMAIN;
 const IS_DEMO = false;
+/* 2.17 ספירת כניסות (Cloudflare Web Analytics, בלי עוגיות): רק בדף הבית למבקר לא מחובר, לא במסכי העובדים. הטוקן נכנס בבנייה מ-seo/analytics.json. ריק = כבוי */
+const CF_TOKEN = "8f1e31eecdba4ff0959bedd62b19fb95";
+let cfOn = false;
+const cfBeacon = () => { if (cfOn || !CF_TOKEN || IS_DEMO) return; cfOn = true; try { const s = document.createElement("script"); s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_TOKEN, spa: false })); document.head.appendChild(s); } catch (e) {} }; /* spa: false = סופר רק את הכניסה לדף הבית, לא את המעבר לכניסה או לאפליקציה */
 /* App Check — הכנה, לא נאכף: נטען רק כשיש מפתח אתר ב-projects/*.js. בלי מפתח, בדמו, או אם הטעינה נכשלת — האפליקציה עובדת בדיוק כמו קודם.
    נטען לפני הקריאה הראשונה למסד (עד 3 שניות, ואז ממשיכים בלי). טוקן דיבאג רק ב-localhost: localStorage "appcheck-debug" = הטוקן שנרשם, אחרת true (ה-SDK מדפיס טוקן לרישום) */
 if (APP_CHECK_SITE_KEY && !IS_DEMO) {
@@ -7275,7 +7279,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.16.0";
+const APP_VER = "2.16.1";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -9252,6 +9256,7 @@ function renderInner() {
   try { sel = a && a.selectionStart; } catch (e) {}
   const sy = window.scrollY;
   let html;
+  if (!S.user && S.authReady && !IS_DEMO && S.landing && S.authMode !== "signup") cfBeacon(); /* רק הנחיתה של מבקר לא מחובר */
   if (!S.user) html = !S.authReady || IS_DEMO /* דמו: אין טופס כניסה בכלל. מתחת למסך הפתיחה רק הלוגו */ ? `<div class="auth grp"><div class="splash">${SIGN}</div></div>` : (S.landing && S.authMode !== "signup" ? viewLanding() : viewAuth());
   else if (S.landing && !IS_DEMO) html = viewLanding(); /* "על מיזו" מההגדרות: דף הבית, עם חזרה לאפליקציה */
   else if (!S.profile) html = `<div class="auth grp"><div class="splash">${SIGN}</div></div>`;
