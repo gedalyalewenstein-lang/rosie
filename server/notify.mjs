@@ -1466,6 +1466,39 @@ detail: מסודר. לכל מסעדה כותרת "## שם", ואחריה נקו�
     } catch (e) { console.log("group failed", e.message); const tries = (g.aiTries || 0) + 1; await d.ref.set({ status: tries >= 3 ? "error" : "pending", aiTries: tries }, { merge: true }); }
   }
 }
+// 2.17 כניסות לאתר (Cloudflare Web Analytics, GraphQL): פעם בשעה לכל היותר, רק בריצה של rosie, למסמך גלובלי settings/siteStats (רק הבעלים קורא).
+// בלי CF_API_TOKEN ו-CF_ACCOUNT_ID — לא עושים כלום. ה-token לא נרשם ביומן ולא נשמר. כשל = שורה ביומן ו-ok:false, שאר הריצה ממשיכה
+const CF_HOST = "mizoik.co.il", CF_EVERY = 60 * 60000;
+async function siteStats() {
+  const tok = process.env.CF_API_TOKEN, acc = String(process.env.CF_ACCOUNT_ID || "").trim();
+  if (!tok || !acc) return;
+  const ref = db.collection("settings").doc("siteStats"), now = Date.now();
+  let old = {};
+  try { old = (await ref.get()).data() || {}; } catch (e) { return; }
+  if (now - Math.max(+old.at || 0, +old.tryAt || 0) < CF_EVERY) return;
+  let err = "";
+  try {
+    if (!/^[a-f0-9]{32}$/i.test(acc)) throw new Error("bad account id");
+    // חצות של היום בירושלים (p = השעה בירושלים, מתחילת הקובץ)
+    const offs = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(now / 60000) * 60000, t0 = Date.UTC(+p.year, +p.month - 1, +p.day) - offs;
+    const iso = (t) => new Date(t).toISOString(), f = (from) => `{ AND: [{ datetime_geq: "${iso(from)}", datetime_leq: "${iso(now)}" }, { requestHost: "${CF_HOST}" }] }`;
+    const g = (a, from, top) => `${a}: rumPageloadEventsAdaptiveGroups(limit: ${top ? 5 : 1}, filter: ${f(from)}, orderBy: [count_DESC]) { count${top ? " dimensions { requestPath }" : ""} }`;
+    const query = `query ($a: string!) { viewer { accounts(filter: { accountTag: $a }) { ${g("today", t0)} ${g("d7", t0 - 6 * 864e5)} ${g("d30", t0 - 29 * 864e5)} ${g("top", t0 - 6 * 864e5, true)} } } }`;
+    const r = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", signal: AbortSignal.timeout(10000), headers: { "content-type": "application/json", authorization: `Bearer ${tok}` }, body: JSON.stringify({ query, variables: { a: acc } }) });
+    if (!r.ok) throw new Error("http " + r.status);
+    const j = await r.json(), A = j && j.data && j.data.viewer && Array.isArray(j.data.viewer.accounts) ? j.data.viewer.accounts[0] : null;
+    if (!A || (Array.isArray(j.errors) && j.errors.length)) throw new Error("query error");
+    const c = (k) => { const x = Array.isArray(A[k]) && A[k][0]; return x && +x.count >= 0 ? Math.round(+x.count) : 0; };
+    const top = (Array.isArray(A.top) ? A.top : []).slice(0, 5).map((x) => ({ p: String((x && x.dimensions && x.dimensions.requestPath) || "/").slice(0, 80), n: Math.round(+(x && x.count) || 0) }));
+    await ref.set({ today: c("today"), d7: c("d7"), d30: c("d30"), top, at: now, tryAt: now, ok: true, err: null });
+    console.log("site stats", c("today"), c("d7"), c("d30"));
+    return;
+  } catch (e) { err = String((e && e.name === "TimeoutError" ? "timeout" : e && e.message) || "error").replace(tok, "").slice(0, 40); }
+  /* "error" ולא "failed": כשל כאן לא מסמן את השרת כתקול ולא שולח התראה */
+  console.log("site stats error", err);
+  try { await ref.set({ ok: false, err, tryAt: now }, { merge: true }); } catch (e) {}
+}
+if (SITE === "rosie") { try { await siteStats(); } catch (e) {} }
 await saveAiUse();
 await runSummary(false);
 console.log("done", todayKey, hour);

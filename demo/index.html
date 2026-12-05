@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-7fc9XrQAKG9fMHOpYZbA30fYgsC04CIXyoZhwJsF1vw=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-pgigDwxW01HHmPQ4Hp1uYVk21xe3Jkt4IZtBGOr+G7s=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -6207,7 +6207,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.16.1";
+const APP_VER = "2.16.2";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -7063,7 +7063,7 @@ function viewControl() {
     ]) + (IS_DEMO || !can.owner() ? "" : namesGroup() + sitesGroup()) + (IS_DEMO ? "" : onbLines()) + (IS_DEMO ? "" :  grp([row({ data: 'data-ctl="bcast"', icon: ICB("#FF453A", IC.bell), t: "הודעה לצוות", s: "התראה לטלפון", chev: true })]));
   }
   if (A === "app" && perm("money") && !S.money) loadMoney();
-  if (A === "app") return h + (IS_DEMO ? "" : grp([row({ id: "demoShare", icon: ICB("#3DDC97", IC.spark || IC.ai), t: "דמו ללקוחות", s: "קישור לשיתוף · מסעדה בדויה עם חודש נתונים", chev: true }), ...srvRows()], "מיזו")) + grp([
+  if (A === "app") return h + (IS_DEMO ? "" : grp([row({ id: "demoShare", icon: ICB("#3DDC97", IC.spark || IC.ai), t: "דמו ללקוחות", s: "קישור לשיתוף · מסעדה בדויה עם חודש נתונים", chev: true }), ...srvRows(), ...statsRows()], "מיזו")) + grp([
       row({ id: "wdBtn", icon: ICB("#5E5CE6", IC.cal), t: "ימי עבודה", v: wdTxt(), chev: true }),
       ...(revList().length + aiProps().length ? [row({ id: "revGo", icon: ICB("#FF9F0A", IC.bell), t: "אישורים נדרשים", s: "צריך עין של שף", v: `<span class="pill warn">${revList().length + aiProps().length}</span>`, chev: true })] : []),
       ...(IS_DEMO ? [] : [row({ data: 'data-ctl="sugg"', icon: ICB("#BF5AF2", IC.spark || IC.ai), t: "מיזו מול ההזמנות", s: suggLine(C), chev: true }),
@@ -7109,6 +7109,31 @@ function srvRows() {
       s: st === "stale" ? `ריצה אחרונה ${esc(when(r.at))}` : st === "bad" ? [esc(String(r.lastErr || "").slice(0, 70)), o].filter(Boolean).join(" · ") : o,
       v: st === "none" ? "אין נתונים" : st === "stale" ? `<span class="pill bad">לא רץ</span>` : st === "bad" ? `<span class="pill warn">תקלה מאז ${esc(when(r.failSince || r.at))}</span>` : `ריצה אחרונה ${esc(when(r.at))} ✓` });
   });
+}
+/* 2.17 כניסות לאתר (בעלים בלבד, לא בדמו): settings/siteStats בשורש. השרת מעדכן מ-Cloudflare פעם בשעה; כאן נטען לכל היותר כל 5 דקות */
+const hasStats = (x) => !!x && typeof x.today === "number" && typeof x.d7 === "number";
+function statsRows() {
+  if (IS_DEMO || !can.owner()) return [];
+  if (S.stats === undefined || Date.now() - (S.statsAt || 0) > 5 * 60000) loadStats();
+  const x = S.stats, v = hasStats(x) ? `היום ${num(x.today)}, שבוע ${num(x.d7)}` : x === undefined ? "…" : "אין נתונים";
+  return [row({ id: "statsBtn", icon: ICB("#0A84FF", IC.globe), t: "כניסות לאתר", v, chev: true })];
+}
+async function loadStats() {
+  if (S.statsBusy || IS_DEMO) return; S.statsBusy = true;
+  try { const d = await getDoc(doc(db, "settings", "siteStats")); S.stats = d.exists() ? d.data() : null; } catch (e) { S.stats = null; }
+  S.statsAt = Date.now(); S.statsBusy = false; renderSoon();
+}
+function statsSheet() {
+  const x = S.stats, top = hasStats(x) && Array.isArray(x.top) ? x.top.filter((p) => p && typeof p.p === "string").slice(0, 5) : [];
+  let h = `<h3 class="sht">כניסות לאתר</h3>`;
+  if (!hasStats(x)) h += `<div class="bempty"><b>אין עדיין נתונים</b></div>`;
+  else {
+    h += grp([row({ t: "היום", v: num(x.today) }), row({ t: "7 ימים", v: num(x.d7) }), row({ t: "30 ימים", v: num(x.d30) })]);
+    if (top.length) h += grp(top.map((p) => row({ t: `<span dir="ltr">${esc(p.p)}</span>`, v: num(p.n) })), "דפים נצפים, 7 ימים");
+    const m = Math.max(0, Math.round((Date.now() - (+x.at || 0)) / 60000));
+    h += `<p class="gfoot">${m < 1 ? "עודכן עכשיו" : m < 120 ? `עודכן לפני ${num(m)} דק׳` : `עודכן לפני ${num(Math.round(m / 60))} שע׳`}${x.ok === false ? ". העדכון האחרון נכשל" : ""}</p>`;
+  }
+  return h + `<div class="sbtns"><button class="btn ghost" id="sClose">סגירה</button></div>`;
 }
 async function loadSrv() {
   if (S.srvBusy) return; S.srvBusy = true; const out = {};
@@ -7866,6 +7891,8 @@ function viewSheet() {
       <h2>${sh.queued ? (sh.change ? "בקשת השינוי נשמרה" : "ההזמנה נשמרה") : sh.change ? "בקשת השינוי נשלחה" : "ההזמנה נשלחה"}</h2><p>${plN(sh.n, "קופסאות")} ל${esc(dayName(sh.day))}<br>נודיע כשהייצור יאשר</p>
       <p class="sstat ${sh.queued ? "warn" : "ok"}" role="status">${sh.queued ? "נשמר בטלפון · יישלח כשיחזור חיבור" : sh.change ? "הבקשה התקבלה ✓" : "ההזמנה התקבלה ✓"}</p></div>
       <div class="sbtns one"><button class="btn" id="sClose">סיום</button></div>`;
+  } else if (sh.type === "stats") {
+    b = statsSheet();
   } else if (sh.type === "repNow") {
     b = `<h3 class="sht">דוח עכשיו</h3>${grp([["yesterday", "אתמול"], ["7d", "7 הימים האחרונים"], ["mtd", "החודש עד היום"], ["prevMonth", "החודש הקודם"]].map(([k, l]) => row({ data: `data-repk="${k}"`, t: l, chev: true })))}<div class="sbtns"><button class="btn ghost" id="sClose">ביטול</button></div>`;
   } else if (sh.type === "ask") {
@@ -8701,6 +8728,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "pwOk") changePassword();
   else if (t.id === "pwrBtn") openPwReset();
   else if (t.id === "aiCapBtn") editAiCap();
+  else if (t.id === "statsBtn" && can.owner() && !IS_DEMO) { S.sheet = { type: "stats" }; render(); S.statsAt = 0; loadStats(); }
   else if (t.id === "tgtBtn") editTargets();
   else if (t.id === "closeSw" && can.owner() && !IS_DEMO && uiOk(t, null, S.tab === "settings")) { const on = permRoles("close").includes("rosie"), cur = on ? permRoles("close").filter((r) => r !== "rosie") : [...new Set(permRoles("close").concat(["rosie", "admin"]))]; S.settings = Object.assign({}, S.settings, { perm: Object.assign({}, (S.settings || {}).perm, { close: cur }) }); render(); setDoc(doc(db, CP("settings"), "app"), { perm: { close: cur } }, { merge: true }).then(() => act("perm", `סגירת ערב ${on ? "כובתה" : "הודלקה"}`)).catch(() => toast("לא נשמר")); }
   else if (d.sitem && can.owner()) openSiteMan(d.sitem);
