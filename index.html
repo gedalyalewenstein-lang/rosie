@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-3Vvh9BUF3B2DznB7m8zWHGxxs8/K1K4xZnydaOhwQaM=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-Dk4snhMwWUDE0pjI84zLpCU7zwpAM/rLuBimTAGSR3Q=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -855,8 +855,8 @@ button.srow:active{background:var(--raise)}
 .brow .st b{font-weight:500}
 .brow .st small{font-size:13px}
 .navedit{border:0;background:transparent;color:var(--acc);font:inherit;font-size:17px;font-weight:500;padding:8px 4px;white-space:nowrap}
-.rscale{margin-bottom:24px}
-.rscale button{font-size:15px;padding-inline:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rbase .rin .fin{width:96px;font-size:17px;font-weight:700}
+.gfoot .rbr{display:inline-flex;align-items:center;margin:0;min-height:44px;padding-inline:4px;font-size:15px;opacity:1;color:var(--acc-ink)}
 .ring3 .st b{font-weight:500}
 .rq{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:var(--ink);white-space:nowrap}
 .ring3.done .st b,.ring3.done .rq{color:var(--mute);text-decoration:line-through}
@@ -4618,6 +4618,9 @@ Object.assign(I18N.en, {"אחרי {n}, עדיין אפשר לשלוח": "After {
 /* design-next סבב 2 */
 Object.assign(I18N.ar, {"קניות מאושרות": "مشتريات معتمدة", "התראות מחיר מושתקות": "تنبيهات أسعار مكتومة", "להתריע שוב": "نبّه مجدداً", "אין התראות מושתקות": "لا توجد تنبيهات مكتومة", "מושתק מתריע שוב לבד אם המחיר עולה עוד": "المكتوم ينبّه مجدداً إذا ارتفع السعر بنسبة", "נתריע שוב": "سننبّه مجدداً", "קורא…": "يقرأ…"});
 Object.assign(I18N.en, {"קניות מאושרות": "Approved purchases", "התראות מחיר מושתקות": "Muted price alerts", "להתריע שוב": "Alert again", "אין התראות מושתקות": "No muted alerts", "מושתק מתריע שוב לבד אם המחיר עולה עוד": "A muted item alerts again if the price rises another", "נתריע שוב": "We'll alert again", "קורא…": "reading…"});
+/* 2.16.3 חומר גלם */
+Object.assign(I18N.ar, {"כמה חומר גלם יש?": "كم مادة خام عندك؟", "חומר גלם": "مادة خام", "חומר גלם · יוצא": "مادة خام · الناتج", "במתכון": "في الوصفة", "לפי": "حسب", "חזרה למתכון": "رجوع للوصفة", "לסמן חומר גלם בעריכה": "حدّد المادة الخام في التعديل", "שאר הרכיבים יחושבו לפיו": "باقي المكوّنات تُحسب حسبها", "קודם לכתוב רכיבים": "اكتب المكوّنات أولًا", "לכל 1": "لكل 1"});
+Object.assign(I18N.en, {"כמה חומר גלם יש?": "How much raw material?", "חומר גלם": "Raw material", "חומר גלם · יוצא": "raw material · yields", "במתכון": "Recipe:", "לפי": "For", "חזרה למתכון": "Back to recipe", "לסמן חומר גלם בעריכה": "Mark raw material in edit", "שאר הרכיבים יחושבו לפיו": "Other ingredients scale by it", "קודם לכתוב רכיבים": "Write ingredients first", "לכל 1": "Per 1"});
 
 
 startI18n();
@@ -7279,7 +7282,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.16.2";
+const APP_VER = "2.16.3";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -7537,13 +7540,51 @@ function viewBook() {
   });
   return h;
 }
-const RX = [0.5, 1, 2, 3];
+/* 2.16.3 חומר גלם (גדי): במתכון מסמנים פעם אחת מה חומר הגלם (b: true, למשל הבשרים והשומן שנטחן איתם).
+   שאר הרכיבים יחסיים אליו ("לכל 1 ק״ג"). הטבח מקליד כמה חומר גלם יש, וכל הכמויות והתפוקה מוכפלות ב-k = מה שיש / חומר הגלם במתכון.
+   סך חומר הגלם: ק״ג וגרם יחד (ומתעלמים מחומר גלם ביחידה אחרת). אין משקל → ליטר ומ״ל. אין גם נפח → היחידה של הראשון.
+   מתכון ישן בלי סימון (ניחוש): רכיבים במשקל (ק״ג/גרם) שכל אחד מהם לפחות 10% מכל המשקל במתכון. אין משקל → אותו כלל בנפח */
+const uKind = (u) => ({ "ק״ג": ["w", 1], "גרם": ["w", 0.001], "ליטר": ["v", 1], "מ״ל": ["v", 0.001] }[normU(u)] || null);
+function rawBase(ings) {
+  const ok = (x) => x && +x.q > 0;
+  let idx = ings.map((x, i) => (x.b && ok(x) ? i : -1)).filter((i) => i >= 0), guess = !idx.length;
+  if (guess) for (const kd of ["w", "v"]) {
+    const m = ings.map((x, i) => [i, uKind(x.u)]).filter(([i, k]) => k && k[0] === kd && ok(ings[i])), tot = m.reduce((a, [i, k]) => a + ings[i].q * k[1], 0);
+    if (tot > 0) { idx = m.filter(([i, k]) => ings[i].q * k[1] >= tot * 0.1).map(([i]) => i); break; }
+  }
+  if (!idx.length) return null;
+  const kd = (idx.map((i) => uKind(ings[i].u)).find(Boolean) || [])[0];
+  if (kd) return { idx, guess, u: kd === "w" ? "ק״ג" : "ליטר", tot: idx.reduce((a, i) => { const k = uKind(ings[i].u); return a + (k && k[0] === kd ? ings[i].q * k[1] : 0); }, 0) };
+  const u0 = normU(ings[idx[0]].u); return { idx, guess, u: u0, tot: idx.reduce((a, i) => a + (normU(ings[i].u) === u0 ? +ings[i].q : 0), 0) };
+}
+/* כמות "יפה": מתחת ל-1 ק״ג → גרם, מתחת ל-1 ליטר → מ״ל. עד 10 גרם עם ספרה אחת אחרי הנקודה */
+function niceQ(q, u) {
+  const k = uKind(u), sig = (v) => (v > 0 && v < 0.1 ? String(+v.toPrecision(2)) : fmtQ(v));
+  if (!k) return [sig(q), normU(u) || String(u || "")];
+  const b = q * k[1], s = b * 1000;
+  if (b >= 1 || Math.round(s) >= 1000) return [fmtQ(b), k[0] === "w" ? "ק״ג" : "ליטר"];
+  return [String(s >= 10 ? Math.round(s) : Math.round(s * 10) / 10), k[0] === "w" ? "גרם" : "מ״ל"];
+}
+const rqHtml = (x, k) => { if (x.q == null) return ""; const [v, u] = k === 1 ? [fmtQ(x.q), x.u || ""] : niceQ(x.q * k, x.u); return `<bdi>${esc(v)}</bdi> ${esc(u)}`; };
+const rbK = (B) => { const v = toNum(S.rbv); return B && B.tot > 0 && v > 0 ? v / B.tot : 1; };
+function rbStat(r, B, k) {
+  const [bv, bu] = niceQ(B.tot * k, B.u), y = r.yq > 0 ? ` · יוצא <bdi>${esc(fmtQ(r.yq * k))}</bdi> <span>${esc(r.yu || "")}</span>` : "";
+  return `${k === 1 ? "במתכון" : "לפי"} <bdi>${esc(bv)}</bdi> <span>${esc(bu)}</span> חומר גלם${y}${k === 1 ? "" : ` <button class="linkbtn rbr" id="rbReset">חזרה למתכון</button>`}`;
+}
+/* הקלדה בשדה: מעדכנים את התאים במקום, בלי לבנות את הדף מחדש (המקלדת נשארת פתוחה) */
+function rbPaint() {
+  const r = S.book && S.book[S.rv]; if (!r) return; const ings = r.ings || [], B = rawBase(ings), k = rbK(B);
+  ings.forEach((x, i) => { const c = document.querySelector(`[data-xf="rq${i}"]`); if (c) c.innerHTML = rqHtml(x, k); });
+  const st = $("rbSt"); if (st && B) st.innerHTML = rbStat(r, B, k);
+}
 function recipePage(id) {
-  const r = S.book[id], k = S.rx || 1, sc = (q) => (q == null ? "" : fmtQ(q * k)), steps = stepsOf(r), ck = S.rck || {}, sd = S.rsd || {}, ings = r.ings || [];
+  const r = S.book[id], steps = stepsOf(r), ck = S.rck || {}, sd = S.rsd || {}, ings = r.ings || [];
   if (r.ai === "review" && r.prop) return recipeReview(id, r);
   if (r.ai === "pending" || r.ai === "error" || r.ai === "rejected") return r.ai === "rejected" ? `<div class="aistate bad">ההצעה של Claude נדחתה. אפשר ללחוץ "עריכה" ולמלא</div>` : `${r.ai === "pending" ? `<div class="aistate"><span class="spin"></span>${aiCap().capped ? aiWait() : "Claude קורא את המתכון"}${S.settings && S.settings.ai || aiCap().capped ? "" : " ברגע שיחובר"}</div>` : `<div class="aistate bad">Claude לא הצליח לקרוא. אפשר ללחוץ "עריכה" ולמלא</div>`}${imgSrc(r.photo) ? `<div class="pview"><img src="${imgSrc(r.photo)}" alt=""></div>` : ""}`;
-  let h = !ings.some((x) => x.q != null) ? "" : `<h4 class="gh">כמה מכינים</h4><div class="seg wide rscale" role="group" aria-label="כמה מכינים">${RX.map((v) => `<button data-rx="${v}" aria-pressed="${k === v}">${r.yq ? `${fmtQ(r.yq * v)} ${esc(r.yu || "")}` : v === 0.5 ? "חצי" : v === 1 ? "רגיל" : "פי " + v}</button>`).join("")}</div>`;
-  if (ings.length) h += grp(ings.map((x, i) => `<button class="srow ring3 ${ck[i] ? "done" : ""}" data-rck="${i}" aria-pressed="${!!ck[i]}"><span class="st"><b>${esc(x.n)}</b></span><span class="sv rq" data-xf="rq${i}">${x.q != null ? `<bdi>${sc(x.q)}</bdi> ${esc(x.u || "")}` : ""}</span></button>`), "רכיבים");
+  const B = rawBase(ings), k = rbK(B), base = new Set(B ? B.idx : []);
+  let h = !B ? "" : grp([`<label class="srow rbase"><span class="st"><b>חומר גלם</b></span><span class="rin"><input class="fin" id="rbIn" inputmode="decimal" dir="ltr" enterkeyhint="done" placeholder="${esc(fmtQ(B.tot))}" value="${esc(S.rbv || "")}" aria-label="כמה חומר גלם יש"><em>${esc(B.u)}</em></span></label>`], "כמה חומר גלם יש?", `<span id="rbSt">${rbStat(r, B, k)}</span>${B.guess ? `<br>לסמן חומר גלם בעריכה` : ""}`);
+  const per = (x) => { if (!B || base.has(ings.indexOf(x)) || x.q == null || !(B.tot > 0)) return ""; const [v, u] = niceQ(x.q / B.tot, x.u); return `לכל 1 <span>${esc(B.u)}</span>: <bdi>${esc(v)}</bdi> ${esc(u)}`; };
+  if (ings.length) h += grp(ings.map((x, i) => { const sm = base.has(i) ? "חומר גלם" : per(x); return `<button class="srow ring3 ${ck[i] ? "done" : ""}" data-rck="${i}" aria-pressed="${!!ck[i]}"><span class="st"><b>${esc(x.n)}</b>${sm ? `<small>${sm}</small>` : ""}</span><span class="sv rq" data-xf="rq${i}">${rqHtml(x, k)}</span></button>`; }), "רכיבים");
   if (steps.length) h += grp(steps.map((x, i) => `<button class="srow rst ${sd[i] ? "done" : ""}" data-rsd="${i}" aria-pressed="${!!sd[i]}"><i>${i + 1}</i><span class="st"><b>${esc(x)}</b></span></button>`), "הכנה");
   if (r.notes) h += grp([`<div class="rnotes">${esc(r.notes)}</div>`], "הערות");
   if (r.updatedBy) h += `<p class="gfoot rfoot">עודכן ע״י ${esc(whoN(r.updatedBy))} · ${ddmm(new Date(r.updatedAt))}</p>`;
@@ -7579,14 +7620,20 @@ function recipeEdit() {
   h += `<div class="grp rmeta2"><label class="srow"><span class="st"><b>יוצא</b></span><span class="rin"><input class="fin" data-re="yq" inputmode="decimal" placeholder="0" value="${esc(r.yq ?? "")}" aria-label="כמות שיוצאת"><select class="fin" data-re="yu" aria-label="יחידה">${YU.map((u) => `<option ${r.yu === u ? "selected" : ""}>${u}</option>`).join("")}</select></span></label>
     <label class="srow"><span class="st"><b>זמן עבודה</b></span><span class="rin"><input class="fin" data-re="min" inputmode="numeric" placeholder="0" value="${esc(r.min ?? "")}" aria-label="זמן עבודה בדקות"><em>דק׳</em></span></label></div>`;
   h += grp([`<textarea class="fin rta grow" data-re="ingTx" rows="${growRows(r.ingTx, 5)}" placeholder="עגבניות מרוסקות 4 ק״ג&#10;שום 120 גרם&#10;שמן זית 200 מ״ל" aria-label="רכיבים">${esc(r.ingTx || "")}</textarea>`], "רכיבים", "שורה לכל רכיב");
+  h += `<h4 class="gh">חומר גלם</h4><div class="grp" id="rbList">${rbRows(r)}</div><p class="gfoot">שאר הרכיבים יחושבו לפיו</p>`;
   h += grp([`<textarea class="fin rta grow" data-re="stepTx" rows="${growRows(r.stepTx, 4)}" placeholder="לחמם שמן ולטגן שום&#10;להוסיף עגבניות ולבשל 30 דקות" aria-label="אופן הכנה">${esc(r.stepTx || "")}</textarea>`], "הכנה", "שורה לכל שלב");
   h += grp([`<textarea class="fin rta grow" data-re="notes" rows="${growRows(r.notes, 2)}" placeholder="אחסון, תוקף, אלרגנים" aria-label="הערות">${esc(r.notes || "")}</textarea>`], "הערות");
   if (S.re.id && can.admin()) h += `<button class="linkbtn badt rdel" id="reDel">מחיקת המתכון</button>`;
   return h;
 }
+/* עריכה: מתג "חומר גלם" לכל שורת רכיב. נשמר לפי שם הרכיב (bn), כי השורות נכתבות בטקסט חופשי */
+function rbRows(r) {
+  const L = parseIngs(r.ingTx).filter((x) => x.n), bn = r.bn || [];
+  return L.length ? L.map((x, i) => { const on = bn.includes(x.n); return `<button type="button" class="srow" data-rb="${i}" role="switch" aria-checked="${on}"><span class="st"><b>${esc(x.n)}</b></span><span class="sw ${on ? "on" : ""}" aria-hidden="true"></span></button>`; }).join("") : `<div class="srow"><span class="st"><small>קודם לכתוב רכיבים</small></span></div>`;
+}
 function openRecipeEdit(id) {
   const src = id ? JSON.parse(JSON.stringify(S.book[id].ai === "review" && S.book[id].prop ? Object.assign({}, S.book[id], S.book[id].prop) : S.book[id])) : { n: "", cat: S.bcf && BCATS.includes(S.bcf) ? S.bcf : "רטבים", yu: "ק״ג", ings: [] };
-  const r = Object.assign(src, { ingTx: (src.ings || []).map(ingLine).join("\n"), stepTx: stepsOf(src).join("\n") });
+  const r = Object.assign(src, { ingTx: (src.ings || []).map(ingLine).join("\n"), stepTx: stepsOf(src).join("\n"), bn: (src.ings || []).filter((x) => x.b).map((x) => x.n) });
   delete r.ings; delete r.steps;
   S.re = { id, r, o: JSON.stringify(r) }; S.enter = true; render(); jumpTo(0);
   if (!id) { const n = document.querySelector('[data-re="n"]'); if (n) n.focus(); }
@@ -7598,10 +7645,10 @@ function focusLast(sel) { const l = document.querySelectorAll(sel); if (l.length
 async function saveRecipe() {
   const e = S.re, r = e.r, n = String(r.n || "").trim().slice(0, 60);
   if (!n) { toast("חסר שם למתכון"); const x = document.querySelector('[data-re="n"]'); if (x) x.focus(); return; }
-  const ings = parseIngs(r.ingTx).map((x) => ({ n: String(x.n || "").trim().slice(0, 60), q: toNum(x.q), u: normU(x.u) })).filter((x) => x.n).slice(0, 80);
+  const bn = r.bn || [], ings = parseIngs(r.ingTx).map((x) => Object.assign({ n: String(x.n || "").trim().slice(0, 60), q: toNum(x.q), u: normU(x.u) }, bn.includes(x.n) ? { b: true } : {})).filter((x) => x.n).slice(0, 80);
   const clean = { n, cat: BCATS.includes(r.cat) ? r.cat : "אחר", yq: toNum(r.yq), yu: YU.includes(r.yu) ? r.yu : "ק״ג", min: toNum(r.min), ings, steps: String(r.stepTx || "").split("\n").map((x) => x.replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean).join("\n").slice(0, 4000), notes: String(r.notes || "").slice(0, 1000), updatedAt: Date.now(), updatedBy: myName() };
   const id = e.id || "r" + Date.now().toString(36), b = $("reSave"); if (b) { b.disabled = true; b.textContent = "שומר…"; }
-  try { await setDoc(doc(db, CP("recipes"), id), clean); S.book[id] = clean; S.re = null; S.rv = id; S.rx = 1; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); toast("המתכון נשמר"); act("recipe", `${e.id ? "עדכון מתכון" : "מתכון חדש"}: ${clean.n}`); }
+  try { await setDoc(doc(db, CP("recipes"), id), clean); S.book[id] = clean; S.re = null; S.rv = id; S.rbv = ""; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); toast("המתכון נשמר"); act("recipe", `${e.id ? "עדכון מתכון" : "מתכון חדש"}: ${clean.n}`); }
   catch (er) { toast("לא נשמר"); if (b) { b.disabled = false; b.textContent = "שמור"; } }
 }
 let wakeLock = null;
@@ -9919,11 +9966,12 @@ app.addEventListener("click", (e) => {
   else if (d.lab) { S.lab = d.lab; render(); }
   else if (t.id === "bNew") openRecipeEdit(null);
   else if (d.bcf != null) { S.bcf = d.bcf; render(); }
-  else if (d.book) { S.rv = d.book; S.rx = 1; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); keepAwake(true); }
-  else if (d.rx) { S.rx = +d.rx; render(); }
+  else if (d.book) { S.rv = d.book; S.rbv = ""; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); keepAwake(true); }
+  else if (d.rb != null && S.re) { const x = parseIngs(S.re.r.ingTx).filter((v) => v.n)[+d.rb]; if (x) { const bn = (S.re.r.bn || []).filter((v) => v !== x.n); if (bn.length === (S.re.r.bn || []).length) bn.push(x.n); S.re.r.bn = bn; const l = $("rbList"); if (l) l.innerHTML = rbRows(S.re.r); } }
   else if (d.rck != null) { S.rck = Object.assign({}, S.rck, { [d.rck]: !(S.rck || {})[d.rck] }); render(); }
   else if (d.rsd != null) { const k = d.rsd; S.rsd = Object.assign({}, S.rsd, { [k]: !(S.rsd || {})[k] }); render(); }
   else if (t.id === "rvEdit") openRecipeEdit(S.rv);
+  else if (t.id === "rbReset") { S.rbv = ""; const i = $("rbIn"); if (i) i.value = ""; rbPaint(); }
   else if (t.id === "rpOk" || t.id === "rpNo") recipeDecide(t.id === "rpOk");
   else if (t.id === "apOk" || t.id === "apNo") apDecide(t.id === "apOk");
   else if (d.apopen) { const [k, id] = d.apopen.split(":"); S.sheet = { type: "aiprop", k, id }; render(); }
@@ -9957,7 +10005,8 @@ app.addEventListener("input", (e) => {
   if (S.sheet && S.sheet.type === "creditNew" && t.dataset.crf) S.sheet.f[t.dataset.crf] = t.value;
 
   if (t.classList && t.classList.contains("grow")) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
-  if (S.re && t.dataset.re) { S.re.r[t.dataset.re] = t.value; return; }
+  if (S.re && t.dataset.re) { S.re.r[t.dataset.re] = t.value; if (t.dataset.re === "ingTx") { const l = $("rbList"); if (l) l.innerHTML = rbRows(S.re.r); } return; }
+  if (t.id === "rbIn") { S.rbv = t.value; rbPaint(); return; }
 
   if (t.id === "bq") { S.bq = t.value; const pos = t.selectionStart; render(); const n = $("bq"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } return; }
   if (S.sheet && S.sheet.type === "dish") {
