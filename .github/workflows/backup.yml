@@ -30,6 +30,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MIZO }}
           BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+          READS_HARD: ${{ vars.READS_HARD }}  # 2.16.5: ריק = 45000. הגיבוי לא מתחיל אם יעבור את תקרת הקריאות היומית
         run: node backup.mjs "mizo-backup-$(date -u +%F).enc"
       - name: Save for 30 days
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

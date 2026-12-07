@@ -27,16 +27,25 @@ export function dec(v, T = {}) {
 }
 
 // ייצוא: כל האוספים, כולל תת-אוספים ומסמכים "ריקים" שיש להם תת-אוספים (כמו sites/jaco)
-export async function exportAll(db) {
-  const docs = {};
+// stat (לא חובה): stat.reads = כמה קריאות Firestore הגיבוי עלה (מסמכים + רשימות מסמכים + רשימות תת-אוספים) — למונה היומי
+export async function exportAll(db, stat) {
+  const docs = {}, cnt = (n) => { if (stat) stat.reads = (stat.reads || 0) + n; };
   async function walk(col) {
-    const snap = await col.get(), seen = new Set();
+    const snap = await col.get(), seen = new Set(); cnt(Math.max(1, snap.docs.length));
     for (const d of snap.docs) { docs[d.ref.path] = enc(d.data()); seen.add(d.ref.path); }
-    const refs = typeof col.listDocuments === "function" ? await col.listDocuments() : snap.docs.map((d) => d.ref);
-    for (const r of refs) for (const sub of await r.listCollections()) await walk(sub);
+    const hasList = typeof col.listDocuments === "function", refs = hasList ? await col.listDocuments() : snap.docs.map((d) => d.ref); if (hasList) cnt(Math.max(1, refs.length));
+    for (const r of refs) { cnt(1); for (const sub of await r.listCollections()) await walk(sub); }
   }
+  cnt(1);
   for (const col of await db.listCollections()) await walk(col);
   return { v: 1, at: new Date().toISOString(), n: Object.keys(docs).length, docs };
+}
+// המונה היומי של קריאות Firestore (meta/srv, גם ב-notify.mjs וב-sites.mjs): שדה לכל יום בשעון האוקיינוס השקט — שם המכסה החינמית מתאפסת
+export const usageKey = (ms = Date.now()) => "r" + new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms)).replace(/-/g, "");
+/* לפני הגיבוי: כמה קריאות כבר נעשו היום + כמה הגיבוי צפוי לעלות (לפי הגיבוי הקודם; בלי מידע = 0, לא חוסמים). מעל התקרה = לא מתחילים */
+export function budgetCheck(srv, last, hard = 45000, now = Date.now()) {
+  const used = +((srv || {})[usageKey(now)]) || 0, est = +((last || {}).reads) > 0 ? Math.round(+last.reads * 1.1) : +((last || {}).n) > 0 ? +last.n * 3 : 0;
+  return { ok: used + est <= hard, used, est, hard };
 }
 
 // סיכום לפי אוסף (למסך ולבדיקה) — רק מספרים, בלי תוכן
@@ -133,7 +142,7 @@ export class MemDB {
     const self = this;
     return { path, id: path.split("/").pop(), firestore: self, collection: (n) => self._colRef(path + "/" + n),
       async get() { return { exists: self.m.has(path), data: () => self.m.get(path) }; },
-      async set(d) { self.m.set(path, JSON.parse(JSON.stringify(d))); },
+      async set(d, o) { self.m.set(path, JSON.parse(JSON.stringify(o && o.merge ? { ...(self.m.get(path) || {}), ...d } : d))); },
       async listCollections() { return self._subs(path + "/").map((n) => self._colRef(path + "/" + n)); } };
   }
   _subs(prefix) { const s = new Set(); for (const p of this.m.keys()) if (p.startsWith(prefix)) { const r = p.slice(prefix.length).split("/"); if (r.length >= 2) s.add(r[0]); } return [...s]; }
