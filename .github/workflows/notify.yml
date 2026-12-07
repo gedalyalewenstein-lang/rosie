@@ -61,6 +61,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MIZO }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          AI_MODEL: ${{ vars.AI_MODEL }}  # 2.16.6: מזהה המודל של Claude. ריק = ברירת המחדל שבקוד
           SITE: ${{ matrix.site }}
           APP_URL: ${{ vars.APP_URL }}  # בפרויקט של מיזו: https://mizoik.co.il/ (ריק = הכתובת הנוכחית)
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}  # 2.17 כניסות לאתר: Cloudflare, הרשאה Account Analytics Read בלבד. ריק = כבוי (docs/site-stats.md)

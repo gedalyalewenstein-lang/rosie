@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-ski+SZ7OiV/aicZmAxiKW2RGqXsa+EtMrBY+/gtWESs=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-EN2q/UZfUnFIt13h5ap84TQvnsU+TskDCZgCNKHIoo4=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4621,6 +4621,9 @@ Object.assign(I18N.en, {"קניות מאושרות": "Approved purchases", "הת
 /* 2.16.3 חומר גלם */
 Object.assign(I18N.ar, {"כמה חומר גלם יש?": "كم مادة خام عندك؟", "חומר גלם": "مادة خام", "חומר גלם · יוצא": "مادة خام · الناتج", "במתכון": "في الوصفة", "לפי": "حسب", "חזרה למתכון": "رجوع للوصفة", "לסמן חומר גלם בעריכה": "حدّد المادة الخام في التعديل", "שאר הרכיבים יחושבו לפיו": "باقي المكوّنات تُحسب حسبها", "קודם לכתוב רכיבים": "اكتب المكوّنات أولًا", "לכל 1": "لكل 1", "לכל 1000": "لكل 1000"});
 Object.assign(I18N.en, {"כמה חומר גלם יש?": "How much raw material?", "חומר גלם": "Raw material", "חומר גלם · יוצא": "raw material · yields", "במתכון": "Recipe:", "לפי": "For", "חזרה למתכון": "Back to recipe", "לסמן חומר גלם בעריכה": "Mark raw material in edit", "שאר הרכיבים יחושבו לפיו": "Other ingredients scale by it", "קודם לכתוב רכיבים": "Write ingredients first", "לכל 1": "Per 1", "לכל 1000": "Per 1000"});
+/* 2.16.6 */
+Object.assign(I18N.ar, {"תקלה בשרת. נשמר בטלפון ויישלח לבד": "خلل في الخادم. حُفظ في الهاتف وسيُرسل تلقائيًا", "תקלה בשרת. מנסים שוב לבד": "خلل في الخادم. نحاول مجددًا تلقائيًا", "ישנות יותר": "أقدم"});
+Object.assign(I18N.en, {"תקלה בשרת. נשמר בטלפון ויישלח לבד": "Server problem. Saved on phone, will send by itself", "תקלה בשרת. מנסים שוב לבד": "Server problem. Retrying by itself", "ישנות יותר": "Older"});
 
 
 startI18n();
@@ -4630,6 +4633,7 @@ function reportErr(kind, msg, stack) {
   try {
     if (IS_DEMO || !S.user || !S.profile || needConsent() || errN >= 5) return;
     const m = String(msg || "").replace(/\s+/g, " ").trim().slice(0, 300), key = kind + "|" + m;
+    if (/(^|[ ·])(resource-exhausted|unavailable)$|quota exceeded/i.test(m)) return; /* 2.16.6: קוד השגיאה (בסוף ההודעה) אומר שהשרת לא זמין או שהמכסה נגמרה. לא כותבים עוד (גם הדיווח היה נדחה) */
     if (!m || ERR_SEEN.has(key)) return;
     ERR_SEEN.add(key); errN++;
     _setDoc(doc(db, "errors", "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), { kind: String(kind).slice(0, 20), message: m, stack: String(stack || "").slice(0, 1000),
@@ -4885,7 +4889,7 @@ function sessionSafe(k, v) { try { if (v === undefined) return sessionStorage.ge
 async function ensureProfile(user) {
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
-  if (snap.exists()) return;
+  if (snap.exists() || (snap.metadata && snap.metadata.fromCache)) return; /* 2.16.6: פרופיל נוצר רק כשהשרת עצמו אמר שאין (לא המטמון), כדי שכתיבה מהתור לא תדרוס פרופיל קיים */
   const username = user.email.replace(DOMAIN, "");
   const isAdmin = username === cleanUser(ADMIN_USERNAME);
   const ss = sessionSafe("rosie-signup-site") || "", site = /^[a-z][a-z0-9-]{1,19}$/.test(ss) ? ss : "rosie";
@@ -4914,7 +4918,7 @@ async function ownerMigrate() {
     const reg = await getDocs(collection(db, "siteRegistry")).catch(() => null);
     if (reg) reg.docs.forEach((d) => { if ("by" in d.data() && n < 450) { b.update(d.ref, { by: deleteField() }); n++; } });
     const pub = await getDoc(doc(db, "config", "public")).catch(() => null), old = (await getDoc(doc(db, "settings", "app"))).data() || {};
-    if (pub && (!pub.exists() || (!pub.data().vapid && old.vapid))) { b.set(doc(db, "config", "public"), Object.assign({}, old.vapid ? { vapid: old.vapid } : {}, old.ai != null ? { ai: !!old.ai } : {}), { merge: true }); n++; }
+    if (pub && !(pub.metadata && pub.metadata.fromCache) && (!pub.exists() || (!pub.data().vapid && old.vapid))) { /* 2.16.6: רק לפי תשובה מהשרת, לא מהמטמון */ b.set(doc(db, "config", "public"), Object.assign({}, old.vapid ? { vapid: old.vapid } : {}, old.ai != null ? { ai: !!old.ai } : {}), { merge: true }); n++; }
     if (n) await b.commit();
     if (!reg || !pub) migDone = false; /* השלבים שדולגו ירוצו בפתיחה הבאה, אחרי החוקים החדשים */
   } catch (e) { migDone = false; }
@@ -5033,9 +5037,15 @@ function startData() {
 
   if (S.tab === "data" && !S.data) setTimeout(loadData, 0);
   if (S.tab === "control" && can.group()) setTimeout(() => loadGroup(true), 0);
-  unsub.catalog = onSnapshot(doc(db, CP("catalog"), "items"), async (s) => {
-    if (!s.exists() && can.admin()) {
-      try { await setDoc(doc(db, CP("catalog"), "items"), { items: S.site === "jaco" ? DEFAULT_CATALOG_JACO : S.site === "rosie" ? DEFAULT_CATALOG : {} }); toast("רשימת ההכנות נטענה"); } catch (e) {}
+  /* 2.16.6: רשימת ברירת המחדל נוצרת רק כשהשרת עצמו אמר שהמסמך לא קיים (לא המטמון: בלי קליטה או בטלפון חדש "לא קיים" מהמטמון היה נכנס לתור ודורס את הרשימה האמיתית כשהחיבור חוזר).
+     היצירה בטרנזקציה (קריאה טרייה מהשרת, לא נכנסת לתור בלי קליטה): מסמך קיים לא נדרס אף פעם. includeMetadataChanges: כדי לקבל את תשובת השרת גם כשהיא זהה למטמון */
+  let catInit = false;
+  unsub.catalog = onSnapshot(doc(db, CP("catalog"), "items"), { includeMetadataChanges: true }, async (s) => {
+    if (!s.exists() && can.admin() && !(s.metadata && s.metadata.fromCache)) {
+      if (catInit) return; catInit = true;
+      const ref = doc(db, CP("catalog"), "items"), items = S.site === "jaco" ? DEFAULT_CATALOG_JACO : S.site === "rosie" ? DEFAULT_CATALOG : {};
+      try { if (await runTransaction(db, async (tx) => { const x = await tx.get(ref); if (x.exists()) return false; tx.set(ref, { items }); return true; })) toast("רשימת ההכנות נטענה"); } catch (e) {}
+      catInit = false;
       return;
     }
     S.catalog = s.exists() ? s.data() : { items: {} }; renderSoon();
@@ -5186,8 +5196,11 @@ function patchRow(k) {
   swapEl(document.querySelector(".bar"), barHtml()); swapEl(document.querySelector(".jump"), jumpHtml());
   const nb = document.querySelector(".bar .sum b"); if (nb && was != null && +nb.textContent !== was) tick(nb, +nb.textContent - was); /* הסכום גולש יחד עם המספר בשורה */
 }
+/* 2.16.6: השרת לא זמין או שהמכסה שלו נגמרה (לא בעיית קליטה בטלפון): מה שנכתב נשאר בטלפון ונשלח לבד, כמו בלי קליטה */
+const srvDown = (e) => /unavailable|offline|resource-exhausted/i.test(String(e && (e.code || e.message)));
+const SRV_SAVED = "תקלה בשרת. נשמר בטלפון ויישלח לבד";
 /* שמירת כמויות. מי שמחכה ל-flush מחכה באמת עד שהכתיבה הקודמת הסתיימה */
-let flushing = null;
+let flushing = null, flushWait = 400, flushQuiet = false;
 async function flush() {
   /* היום והכמויות נתפסים מיד, לפני כל await: החלפת יום (אוטומטית או ביד) בזמן כתיבה איטית לא מזיזה עריכות ליום אחר ולא מאבדת אותן */
   const day = S.day, batch = Object.assign({}, pending);
@@ -5198,16 +5211,20 @@ async function flush() {
     try {
       await setDoc(doc(db, CP("orders"), day), { date: day, items: batch, updatedAt: Date.now(), updatedBy: myName() }, { merge: true });
       if (S.day === day) Object.keys(batch).forEach((k) => { if (pending[k] === batch[k]) delete pending[k]; });
+      flushWait = 400;
     } catch (e) {
       /* החוק דחה (ההזמנה התקבלה בינתיים): לא מנסים שוב בלולאה */
       if (e && e.code === "permission-denied") { if (S.day === day) pending = {}; toast("ההזמנה כבר התקבלה. השינוי לא נשמר"); }
+      else if (srvDown(e) && navigator.onLine !== false) { if (flushWait === 400 && !flushQuiet) toast("תקלה בשרת. מנסים שוב לבד"); flushWait = 60000; } /* הכמויות נשארות על המסך, ניסיון חוזר פעם בדקה (לא כל 0.4 שניות), הודעה אחת */
       else toast("לא נשמר, בדוק חיבור");
     }
   })();
   try { await flushing; } finally { flushing = null; writing = false; }
   render();
-  if (Object.keys(pending).length) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, 400); }
+  if (Object.keys(pending).length) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, flushWait); }
 }
+/* 2.16.6: מחכים לשמירת הכמויות 3 שניות לכל היותר. בלי קליטה או כשהשרת לא זמין Firestore לא מחזיר שגיאה, הכתיבה פשוט ממתינה; מה שלא נשמר נשאר ב-pending */
+const flushSoon = () => Promise.race([flush(), new Promise((r) => setTimeout(r, 3000))]);
 /* הזמנה ליום שהוא לא המשלוח הקרוב → לשאול לפני שליחה */
 function okOrderDays() { if (!hasCut()) return [dkey(new Date()), dkey(addDays(new Date(), 1)), nextDelivery()]; let t = addDays(new Date(), 1); for (let i = 0; i < 7 && isOff(t); i++) t = addDays(t, 1); return [dkey(t), nextDelivery()]; }
 /* אחרי 16:00 האפליקציה עוברת לבד ליום שאחרי מחר. אם למחר עוד אין הזמנה — לשאול */
@@ -5227,7 +5244,7 @@ async function openDayCheck(target) {
 }
 async function moveOrderTo(next) {
   const from = S.day, wasSent = !!O().sentAt; S.sheet = null;
-  clearTimeout(flushTimer); await flush();
+  clearTimeout(flushTimer); await flushSoon();
   const cur = Object.assign({}, O().items || {}, pending), moved = {}, zero = {};
   Object.keys(cur).forEach((k) => { if (+cur[k] > 0) { moved[k] = +cur[k]; zero[k] = 0; } });
   /* פעולה אחת: או ששני הימים מתעדכנים יחד, או ששום דבר לא משתנה (גם בלי קליטה) */
@@ -5254,56 +5271,74 @@ let sendingNow = false;
 async function sendOrder(auto, dayArg) {
   if (sendingNow) return;
   sendingNow = true;
-  try { await sendOrderOnce(auto, dayArg); } finally { sendingNow = false; }
+  /* 2.16.6: שליחה שנמשכת (מחכים לשרת): אחרי 0.3 שניות הכפתור מושבת עד שהיא נגמרת, כדי שיהיה ברור שהלחיצה נקלטה. שליחה רגילה מהירה מזה ולא משתנה */
+  const w = setTimeout(() => { S.sendWait = true; renderSoon(); }, 300);
+  try { await sendOrderOnce(auto, dayArg); } finally { clearTimeout(w); sendingNow = false; if (S.sendWait) { S.sendWait = false; renderSoon(); } }
 }
 async function sendOrderOnce(auto, dayArg) {
   if (!auto) { clearTimeout(autoTimer); autoTimer = null; }
   const day = dayArg || S.day;
-  clearTimeout(flushTimer); await flush();
-  const local = day === S.day ? Object.assign({}, pending) : {}; let sentMap = null, rev = 0;
+  /* 2.16.6: לא מחכים לשמירת הכמויות בלי סוף. בלי קליטה או כשהשרת לא זמין, Firestore לא מחזיר שגיאה: הכתיבה פשוט ממתינה, והשליחה הייתה נתקעת בשקט.
+     אחרי 3 שניות ממשיכים; הכמויות שעוד לא נשמרו (pending) נכנסות ל-local ונשלחות עם ההזמנה. בזמן השליחה flush לא מציג הודעה משלו (הגיליון הוא ההודעה) */
+  clearTimeout(flushTimer); flushQuiet = true;
+  try { await flushSoon(); } finally { flushQuiet = false; }
+  const local = day === S.day ? Object.assign({}, pending) : {}, at0 = Date.now(); let sentMap = null, rev = 0; /* at0: שעה אחת לכל הניסיונות של השליחה הזו, כדי שכתיבה מהתור וטרנזקציה שמצליחה מאוחר יהיו אותה כתיבה בדיוק */
   /* מה נשלח: אותו חישוב לשליחה רגילה ולשליחה בלי קליטה */
   const build = (o) => {
     const cur = Object.assign({}, o.items || {}, local), change = hasApproved(o); sentMap = cur;
     if (auto && (!o.sentAt || !(o.status === "pending" || o.status === "approved") || sameMap(cur, o.sent))) return null;
     /* כבר נשלח בדיוק אותו דבר וממתין לאישור — אין מה לשלוח שוב */
     if (!auto && o.sentAt && o.status === "pending" && sameMap(cur, o.sent)) return null;
-    const logEv = !o.sentAt || o.status === "rejected" || o.status === "cancelled" ? ev(o.sentAt ? "resent" : "sent", { n: sum(cur) }) : change ? ev("change", { d: diffOf(o.approved, cur) }) : ev("update", { d: diffOf(o.sent, cur) });
+    const logEv = !o.sentAt || o.status === "rejected" || o.status === "cancelled" ? ev(o.sentAt ? "resent" : "sent", { n: sum(cur), at: at0 }) : change ? ev("change", { d: diffOf(o.approved, cur), at: at0 }) : ev("update", { d: diffOf(o.sent, cur), at: at0 });
     rev = (o.rev || 0) + 1;
     return { change, body: {
       date: day, items: cur, sent: cur, status: "pending", rev, isChange: change,
       changeCount: (o.changeCount || 0) + (change ? 1 : 0),
-      sentAt: Date.now(), firstSentAt: o.firstSentAt || Date.now(), sentBy: myName(),
-      late: o.late || Date.now() > cutoffFor(day).getTime(), log: logEv } };
+      sentAt: at0, firstSentAt: o.firstSentAt || at0, sentBy: myName(),
+      late: o.late || at0 > cutoffFor(day).getTime(), log: logEv } };
   };
   const done = (isChange, queued) => {
     Object.keys(local).forEach((k) => { if (pending[k] === local[k]) delete pending[k]; });
     if (isChange === null) return;
     if (S.onb) S.onb[S.site] = "sent"; /* ההזמנה הראשונה נשלחה: כרטיס "מתחילים" נעלם */
-    if (auto) toast(queued ? "נשמר בטלפון · יישלח כשיחזור חיבור" : isChange ? "השינוי נשלח למטבח לאישור" : "ההזמנה עודכנה אצל המטבח");
+    if (auto) toast(queued === "srv" ? SRV_SAVED : queued ? "נשמר בטלפון · יישלח כשיחזור חיבור" : isChange ? "השינוי נשלח למטבח לאישור" : "ההזמנה עודכנה אצל המטבח");
     else {
       /* תנועה 3: השרת אישר → הכפתור עובר בהצלבה ל"נשלחה" עם ✓ מצויר, רטט אחד (10). בלי קליטה: רק הרטט */
       tourTick(0); /* דמו: צעד ראשון בסיור, רק כשהמבקר לחץ "שלח" */ buzz(10); if (!queued) { S.sentFx = { day, at: Date.now() }; setTimeout(() => { if (S.sentFx && Date.now() - S.sentFx.at >= 2400) { S.sentFx = null; renderSoon(); } }, 2500); }
-      S.sheet = { type: "sent", change: isChange, n: sum(sentMap || {}), c: count(sentMap || {}), day, queued: !!queued, rev }; render();
+      S.sheet = { type: "sent", change: isChange, n: sum(sentMap || {}), c: count(sentMap || {}), day, queued: queued === "srv" ? "srv" : !!queued, rev }; render();
     }
   };
   /* בלי קליטה: נשמר בטלפון (Firestore שולח לבד כשהחיבור חוזר), ומסמנים בבירור שזה עוד לא הגיע */
-  const queue = () => {
+  const queue = (srv) => { /* srv: יש קליטה, אבל השרת לא זמין או שהמכסה שלו נגמרה. אותו תור, הודעה אחרת */
     if (day !== S.day || !S.order) return false;
     const r = build(S.order); if (!r) { done(null); return true; }
-    setDoc(doc(db, CP("orders"), day), r.body, { merge: true }).catch(() => toast("ההזמנה לא נשלחה, פתחו אותה ונסו שוב"));
-    done(r.change, true); return true;
+    /* הכתיבה נכנסת לתור של Firestore ונשלחת לבד. נדחתה בגלל השרת (לא אמור לקרות, שם היא ממתינה): אותה כתיבה בדיוק שוב פעם בדקה, עד שעה, בלי הודעה שסותרת את "נשמר".
+       נדחתה מסיבה אחרת, או שבינתיים נשלחה גרסה חדשה יותר: לא מנסים שוב */
+    const ref = doc(db, CP("orders"), day), myRev = r.body.rev, put = (n) => setDoc(ref, r.body, { merge: true }).catch((e) => {
+      if (S.day === day && S.order && (S.order.rev || 0) >= myRev) return; /* הגרסה הזו (או חדשה ממנה) כבר אצל השרת, למשל מטרנזקציה שהצליחה מאוחר: אין מה לומר */
+      if (!srvDown(e) || n >= 60) return toast("ההזמנה לא נשלחה, פתחו אותה ונסו שוב");
+      setTimeout(() => { if (!(S.day === day && S.order && (S.order.rev || 0) >= myRev)) put(n + 1); }, 60000);
+    });
+    put(0);
+    done(r.change, srv ? "srv" : true); return true;
   };
   if (navigator.onLine === false && queue()) return;
+  /* 2.16.6: הטרנזקציה מחכה לשרת 10 שניות לכל היותר, ואז ההזמנה נכנסת לתור ("נשמר בטלפון"), כמו כשהשרת מחזיר שגיאה.
+     טרנזקציה שמצליחה אחר כך לא יוצרת גרסה נוספת: אם הכתיבה מהתור הגיעה קודם, היא רואה שכבר נשלח אותו דבר ולא כותבת; אם היא הגיעה קודם, הכתיבה מהתור זהה לה (אותו rev, אותה שעה, אותה שורת יומן).
+     התוצאה המאוחרת לא מציגה הודעה שנייה. אם אי אפשר לשים בתור (המסך עבר ליום אחר), ממשיכים לחכות לטרנזקציה כרגיל */
+  const TMO = {};
   try {
-    const isChange = await runTransaction(db, async (tx) => {
+    const txp = runTransaction(db, async (tx) => {
       const ref = doc(db, CP("orders"), day), snap = await tx.get(ref), r = build(snap.exists() ? snap.data() : {});
       if (!r) return null;
       tx.set(ref, r.body, { merge: true });
       return r.change;
     });
+    let isChange = await Promise.race([txp, new Promise((r) => setTimeout(() => r(TMO), 10000))]);
+    if (isChange === TMO) { if (queue(navigator.onLine !== false)) { txp.catch(() => {}); return; } isChange = await txp; }
     done(isChange, false);
   } catch (e) {
-    if ((navigator.onLine === false || /unavailable|offline/i.test(String(e && (e.code || e.message)))) && queue()) return;
+    if ((navigator.onLine === false || srvDown(e)) && queue(navigator.onLine !== false)) return;
     reportErr("write", "sendOrder · " + ((e && (e.code || e.message)) || e)); toast("השליחה נכשלה, בדוק חיבור ונסה שוב");
   }
 }
@@ -5491,10 +5526,10 @@ async function markAll() {
     try {
       mine = await runTransaction(db, async (tx) => { const snap = await tx.get(ref), r = put(snap.exists() ? snap.data() : {}); if (r.mine.length) tx.set(ref, r.body, { merge: true }); return r.mine; });
     } catch (e) {
-      if (navigator.onLine === false || /unavailable|offline/i.test(String(e && (e.code || e.message)))) { /* בלי חיבור: כתיבה רגילה מהעותק המקומי (נשמרת וממתינה לחיבור) */
+      if (navigator.onLine === false || srvDown(e)) { /* בלי חיבור (או שהשרת לא זמין / המכסה נגמרה): כתיבה רגילה מהעותק המקומי (נשמרת וממתינה) */
         const r = put(S.prod || {}); mine = r.mine;
         if (mine.length) setDoc(ref, r.body, { merge: true }).then(() => mine.forEach((it) => act("prod", `הוכן: ${it.n} · ${prodQty(it.k)} קופסאות`))).catch(() => toast("לא נשמר. לא סומן כלום"));
-        mine.forEach((it) => prodHold(it.k)); prodBusy--; render(); toast(mine.length ? `${mine.length} הכנות סומנו כמוכנות` : "ההכנות כבר עודכנו"); return;
+        mine.forEach((it) => prodHold(it.k)); prodBusy--; render(); toast(!mine.length ? "ההכנות כבר עודכנו" : navigator.onLine !== false ? SRV_SAVED : `${mine.length} הכנות סומנו כמוכנות`); return; /* 2.16.6: יש קליטה והשרת לא זמין: אומרים שזה עוד לא הגיע */
       }
       prodBusy--; reportErr("write", "markAll · " + ((e && (e.code || e.message)) || e)); return toast("לא נשמר. לא סומן כלום");
     }
@@ -5889,6 +5924,7 @@ function exportText(inc) {
 }
 async function copyText() {
   if (can.admin() && !S.dishes) await loadDishes();
+  if (S.photos && !S.pAll) { await loadPhotos(true); if (!S.pAll) return; } /* 2.16.6: הסיכום כולל את כל הקבלות שנטענו, כמו תמיד (לא רק 60 יום). הטעינה נכשלה: עוצרים (ההודעה כבר הוצגה), לא מעתיקים סיכום חלקי */
   const t = exportText();
   try { await navigator.clipboard.writeText(t); toast("הועתק. הדבק בצ׳אט ובקש ניתוח"); }
   catch (e) { download(`rosie-summary-${S.data.today}.txt`, t, "text/plain;charset=utf-8"); toast("הקובץ ירד. צרף אותו לצ׳אט"); }
@@ -7282,7 +7318,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.16.5";
+const APP_VER = "2.16.6";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -7673,16 +7709,21 @@ const revList = () => ((S.money && S.money.revs) || []).filter((p) => !p.reviewO
 /* 2.9 (א): "נקרא ע״י Claude" = הסיבה היחידה → אפשר לאשר יחד. חשוד, זיכוי (סכום שלילי) או snap — רק אחד-אחד */
 const AI_RV = "נקרא ע״י Claude";
 const revAiOnly = (p) => !!p && !p.reviewOk && !zProp(p) && p.ai !== "rejected" && Array.isArray(p.review) && p.review.length === 1 && p.review[0] === AI_RV && !(+p.amt < 0);
-const revAllIds = () => { const m = {}; ((S.money && S.money.revs) || []).concat(Object.entries(S.photos || {}).map(([id, p]) => Object.assign({ id }, p))).forEach((p) => { if (p.id && revAiOnly(p)) m[p.id] = 1; }); return Object.keys(m).slice(0, 400); };
+const revAllIds = () => { const m = {}; ((S.money && S.money.revs) || []).concat(Object.entries(S.photos || {}).map(([id, p]) => Object.assign({ id }, p))).forEach((p) => { if (p.id && revAiOnly(p)) m[p.id] = 1; }); return Object.keys(m); };
 const revAllBtn = () => { const n = canReview() ? revAllIds().length : 0; return n ? `<button class="btn small" id="revAll">לאשר הכול (${num(n)})</button>` : ""; };
 async function revAll() {
   if (!canReview()) return;
   const ids = revAllIds(); if (!ids.length) return;
-  const ok = { by: myName(), at: Date.now() }, b = writeBatch(db), bt = $("revAll"); if (bt) bt.disabled = true;
-  ids.forEach((id) => b.set(doc(db, CP("photos"), id), { reviewOk: ok }, { merge: true }));
-  try { await b.commit(); ids.forEach((id) => { if (S.photos && S.photos[id]) S.photos[id].reviewOk = ok; }); moneyDirty();
+  const ok = { by: myName(), at: Date.now() }, bt = $("revAll"); if (bt) bt.disabled = true;
+  let done = 0; /* 2.16.6: קבוצות של 400 (batch אחד מוגבל ל-500 כתיבות). קבוצה שנכשלה: מה שכבר אושר נשאר מאושר */
+  try {
+    for (let i = 0; i < ids.length; i += 400) { const b = writeBatch(db), part = ids.slice(i, i + 400); part.forEach((id) => b.set(doc(db, CP("photos"), id), { reviewOk: ok }, { merge: true })); await b.commit(); done += part.length; }
+    ids.forEach((id) => { if (S.photos && S.photos[id]) S.photos[id].reviewOk = ok; }); moneyDirty();
     act("review", `אושרו ${ids.length}: נתונים שClaude קרא`); toast(`אושרו ${num(ids.length)} ✓`); render(); }
-  catch (e) { toast("לא נשמר"); if (bt) bt.disabled = false; }
+  catch (e) {
+    if (!done) { toast("לא נשמר"); if (bt) bt.disabled = false; return; }
+    ids.slice(0, done).forEach((id) => { if (S.photos && S.photos[id]) S.photos[id].reviewOk = ok; }); moneyDirty();
+    act("review", `אושרו ${done}: נתונים שClaude קרא`); toast(`נשמרו ${done} מתוך ${ids.length}`); render(); }
 }
 /* 2.16 (ג): Claude רק מציע, מנהל מאשר. קובץ מכירות (טאביט) והתאמת חומרי גלם (מאזן) נכנסים לחישובים רק אחרי "אישור" */
 function aiProps() {
@@ -7790,24 +7831,41 @@ async function saveCredit() {
 }
 /* ---------- קבלות ספקים ותמונות (מנהל בלבד) ---------- */
 /* design-next 1: קבלה שעוד נקראת: מאזינים למסמך שלה עד שהקריאה נגמרת (קריאה בלבד, בלי כתיבה), כדי שהשורה תעבור ל"סיים" עם וי שמצויר פעם אחת. עד 10 דקות */
-/* המאזינים נרשמים ב-unsub (ai_<מזהה>), אז יציאה ו-stopAll סוגרים אותם. מעל 12 קבלות בקריאה: במקום מאזין, טעינה אחת של התמונות אחרי 30 שניות */
-let aiPoll = 0;
+/* המאזינים נרשמים ב-unsub (ai_<מזהה>), אז יציאה ו-stopAll סוגרים אותם. מעל 12 קבלות בקריאה: במקום מאזין, בדיקה זולה פעם ב-2 דקות, עד 10 דקות (כמו המאזינים) */
+/* 2.16.6: הבדיקה לא טוענת שוב את כל התמונות (זה שרף את מכסת הקריאות). שאילתה אחת על מה שעוד ממתין (עד 40) + קריאה אחת לכל קבלה שסיימה (עד 10 בסבב) */
+let aiPoll = 0, aiPollEnd = 0;
+const AI_POLL_MS = 120000, aiWaitIds = () => Object.entries(S.photos || {}).filter(([id, p]) => p.kind === "r" && p.ai === "pending" && Date.now() - (+p.at || 0) < 864e5 && !unsub["ai_" + id]).map(([id]) => id);
+function aiPollArm() { if (!aiPoll && Date.now() < aiPollEnd) aiPoll = setTimeout(aiPollTick, AI_POLL_MS); }
+async function aiPollTick() {
+  aiPoll = 0; if (!S.user || !S.photos) return;
+  const ids = aiWaitIds(); if (!ids.length) return;
+  try {
+    const qs = await getDocs(query(collection(db, CP("photos")), where("ai", "==", "pending"), limit(40))), pend = new Set(qs.docs.map((d) => d.id));
+    /* 40 חזרו = אולי יש עוד שלא חזרו: לא יודעים מי סיים, מחכים לסבב הבא */
+    const fin = qs.docs.length >= 40 ? [] : ids.filter((id) => !pend.has(id)).slice(0, 10); let ch = false;
+    for (const id of fin) { const d = await getDoc(doc(db, CP("photos"), id)); if (!S.photos || !S.photos[id]) continue; if (!d.exists()) { delete S.photos[id]; ch = true; } else if (d.data().ai !== "pending") { S.photos[id] = Object.assign({}, S.photos[id], d.data()); ch = true; } }
+    if (ch) { moneyDirty(); renderSoon(); }
+  } catch (e) {}
+  if (aiWaitIds().length) aiPollArm();
+}
 function watchAi(id) {
   const key = "ai_" + id; if (unsub[key]) return;
-  if (Object.keys(unsub).filter((k) => k.startsWith("ai_") && unsub[k]).length >= 12) { if (!aiPoll) aiPoll = setTimeout(() => { aiPoll = 0; if (S.user) loadPhotos(); }, 30000); return; }
+  if (Object.keys(unsub).filter((k) => k.startsWith("ai_") && unsub[k]).length >= 12) { aiPollEnd = Date.now() + 600000; aiPollArm(); return; }
   let done = false; const off = () => { done = true; clearTimeout(t); stop(key); }, t = setTimeout(off, 600000);
   try { const u = onSnapshot(doc(db, CP("photos"), id), (d) => { const v = d.exists() ? d.data() : null; if (!v) return off(); if (v.ai === "pending") return; off(); if (S.photos && S.photos[id]) { S.photos[id] = Object.assign({}, S.photos[id], v); moneyDirty(); renderSoon(); } }, off);
     unsub[key] = () => { clearTimeout(t); u(); }; if (done) stop(key); } catch (e) { clearTimeout(t); }
 }
-async function loadPhotos() {
+/* 2.16.6: נטענים רק 60 הימים האחרונים (לפי day, כמו מסך הכסף). all = הכול: "ישנות יותר" במסך, וייצוא. תמונה ישנה שנפתחת ממסך אחר נקראת לבד (openPhoto) */
+const PH_DAYS = 60;
+async function loadPhotos(all) {
   if (!perm("photos")) return;
   try {
-    const none = { docs: [] }, [qs, qc] = await Promise.all([getDocs(collection(db, CP("photos"))), perm("credits") ? getDocs(collection(db, CP("credits"))) : none]);
-    S.photos = {}; qs.docs.forEach((d) => (S.photos[d.id] = d.data()));
+    const none = { docs: [] }, col = collection(db, CP("photos")), [qs, qc] = await Promise.all([getDocs(all ? col : query(col, where("day", ">=", dkey(addDays(new Date(), -PH_DAYS))))), perm("credits") ? getDocs(collection(db, CP("credits"))) : none]);
+    S.photos = {}; qs.docs.forEach((d) => (S.photos[d.id] = d.data())); S.pAll = !!all;
     Object.entries(S.photos).forEach(([id, p]) => { if (p.kind === "r" && p.ai === "pending" && Date.now() - (+p.at || 0) < 864e5) watchAi(id); });
     S.credits = {}; qc.docs.forEach((d) => (S.credits[d.id] = d.data()));
   }
-  catch (e) { S.photos = S.photos || {}; S.credits = S.credits || {}; toast("טעינת התמונות נכשלה"); }
+  catch (e) { if (!S.photos) S.pAll = false; S.photos = S.photos || {}; S.credits = S.credits || {}; toast("טעינת התמונות נכשלה"); }
   render();
 }
 function shrink(file, max, maxLen) {
@@ -7944,7 +8002,9 @@ async function zClear(day, id, A) {
   if (S.money && S.money.days && S.money.days[day]) { if (p.salesTotal) delete S.money.days[day].salesTotal; if (p.covers) delete S.money.days[day].covers; }
 }
 async function openPhoto(id) {
-  const p = S.photos[id]; if (!p) return;
+  let p = S.photos[id];
+  if (!p && !S.pAll) { try { const d = await getDoc(doc(db, CP("photos"), id)); if (d.exists() && S.photos) p = S.photos[id] = d.data(); } catch (e) {} } /* ישנה מ-60 יום (למשל "לתקן" ממסך הכסף): קריאה אחת */
+  if (!p) return;
   S.sheet = { type: "photo", id, f: { cat: p.cat || "", sup: p.sup || "", amt: p.kind === "z" ? ((p.aiData || {}).total ?? "") : p.amt ?? "", covers: (p.aiData || {}).covers ?? "", day: p.day || "" } }; render();
   try { const d = await getDoc(doc(db, CP("photoData"), id)); if (S.sheet && S.sheet.id === id && d.exists()) { S.sheet.full = d.data().img; render(); } } catch (e) {}
 }
@@ -7963,15 +8023,16 @@ function viewPhotos() {
   }
   const rv = all.filter(([, p]) => p.review && p.review.length && !p.reviewOk);
   if (rv.length) h += revAllBtn() + grp(rv.map(([id, p]) => `<button class="srow" data-photo="${esc(id)}"><span class="st"><b>${p.kind === "z" ? "דו״ח קופה" : esc(supN(p.sup) || "קבלה")}</b><small>${esc(p.review[0])}</small></span>${+p.amt > 0 && perm("money") ? `<span class="sv">${ils(p.amt)}</span>` : ""}<span class="schev">‹</span></button>`), "לבדיקה");
-  const flt = S.pf || "all", shown = all.filter(([, p]) => flt === "all" || p.kind === flt);
+  const flt = S.pf || "all", shown = all.filter(([, p]) => flt === "all" || p.kind === flt), oldBtn = () => (S.pAll ? "" : `<button class="addmore ghosty" id="pOld"${S.pOldBusy ? " disabled" : ""}>${S.pOldBusy ? "טוען…" : "ישנות יותר"}</button>`);
   if (all.length) h += `<div class="tools"><div class="seg" role="group">${[["all", "הכל"], ["r", "קבלות"], ["z", "קופה"], ["p", "תהליך"]].map(([k, l]) => `<button data-pflt="${k}" aria-pressed="${flt === k}">${l}</button>`).join("")}</div></div>`;
-  if (!shown.length) return h;
+  if (!shown.length) return h + oldBtn();
   h += `<div class="pgal">`;
   shown.slice(0, S.pMore ? 999 : 60).forEach(([id, p]) => {
     h += `<button class="pthumb" data-photo="${esc(id)}"><img src="${imgSrc(p.thumb)}" alt="" loading="lazy">${S.phQ && S.phQ[id] ? `<i class="pill ${S.phQ[id] === "bad" ? "bad" : "warn"} prev">${S.phQ[id] === "bad" ? "לא נשמר · לצלם שוב" : "בטלפון · יישלח"}</i>` : p.review && p.review.length && !p.reviewOk && p.kind !== "r" ? `<i class="pill warn prev">לבדיקה</i>` : ""}<span><b class="pt">${p.ai === "pending" && p.kind !== "r" ? `<i class="spin"></i>` : ""}${p.kind === "r" ? esc(supN(p.sup) || (p.ai === "pending" ? "קבלה חדשה" : "קבלה")) : p.kind === "z" ? "דו״ח קופה" : esc(p.note || "")}</b>${p.kind === "r" ? aiDoneLine(id, p) : ""}<small>${p.kind === "r" && p.amt && perm("money") ? `<bdi dir="ltr">${ils(p.amt)}</bdi> · ` : p.kind === "z" && p.aiData && p.aiData.covers ? `${num(p.aiData.covers)} סועדים · ` : ""}${p.day ? `<bdi dir="ltr">${ddmm(parse(p.day))}</bdi>` : ""}</small></span></button>`;
   });
   h += `</div>`;
   if (shown.length > 60 && !S.pMore) h += `<button class="addmore ghosty" id="pMore">עוד ${shown.length - 60}</button>`;
+  else h += oldBtn();
   return h;
 }
 /* ---------- ייצוא: בחירה מה לכלול ---------- */
@@ -7995,7 +8056,7 @@ async function runExport() {
   if (inc.dishes && !S.dishes) await loadDishes();
   if (inc.book && !S.book) await loadBook();
   try { const qs = await getDocs(collection(db, CP("days"))); S.days = {}; qs.docs.forEach((d) => (S.days[d.id] = d.data())); } catch (e) {}
-  if ((inc.receipts || inc.photos) && !S.photos) await loadPhotos();
+  if ((inc.receipts || inc.photos) && perm("photos") && (!S.photos || !S.pAll)) { await loadPhotos(true); if (!S.pAll) return; } /* ייצוא = הכול, לא רק 60 יום. הטעינה נכשלה: עוצרים עם ההודעה שלה, לא מייצאים חלקי */
   const t = exportText(inc);
   let copied = false; try { await navigator.clipboard.writeText(t); copied = true; } catch (e) {}
   if (inc.photos) {
@@ -9008,7 +9069,7 @@ function viewSheet() {
   } else if (sh.type === "sent") {
     b = `<div class="success"><div class="sring"><svg viewBox="0 0 132 132" class="rg"><circle cx="66" cy="66" r="56" class="r0"/><circle cx="66" cy="66" r="56" class="r1"/></svg><svg viewBox="0 0 24 24" class="ck"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>${sh.queued ? (sh.change ? "בקשת השינוי נשמרה" : "ההזמנה נשמרה") : sh.change ? "בקשת השינוי נשלחה" : "ההזמנה נשלחה"}</h2><p>${plN(sh.n, "קופסאות")} ל${esc(dayName(sh.day))}<br>נודיע כשהייצור יאשר</p>
-      <p class="sstat ${sh.queued ? "warn" : "ok"}" role="status">${sh.queued ? "נשמר בטלפון · יישלח כשיחזור חיבור" : sh.change ? "הבקשה התקבלה ✓" : "ההזמנה התקבלה ✓"}</p></div>
+      <p class="sstat ${sh.queued ? "warn" : "ok"}" role="status">${sh.queued === "srv" ? SRV_SAVED : sh.queued ? "נשמר בטלפון · יישלח כשיחזור חיבור" : sh.change ? "הבקשה התקבלה ✓" : "ההזמנה התקבלה ✓"}</p></div>
       <div class="sbtns one"><button class="btn" id="sClose">סיום</button></div>`;
   } else if (sh.type === "stats") {
     b = statsSheet();
@@ -9191,6 +9252,7 @@ function barHtml() {
   else if (o.status === "cancelled" && !dirty) { label = "בוטלה"; dis = true; }
   else if (o.sentAt && dirty && (o.status === "approved" || o.status === "pending")) { label = "שולח עדכון…"; dis = true; }
   else if (o.sentAt && !dirty) { label = o.status === "approved" ? "אושרה" : "ממתינה לאישור"; dis = true; st = o.status === "approved" ? "ok" : "wait"; } /* סטטוס: שורה שקטה ולא כפתור אפור */
+  if (S.sendWait) dis = true; /* שליחה בדרך */
   const shN = o.sentAt && !dirty && hasApproved(o) ? shortTot(S.prod) : 0;
   /* ריק: בלי "0 קופסאות" (כרטיס המצב כבר אומר "עוד לא נשלחה") */
   return `<div class="bar"><div class="barin"><div class="sum">${!b && !shN ? "" : `<b>${b}</b><span>${shN ? "הוזמנו" : "קופסאות"}</span>${shN ? `<small class="shw">${num(Math.max(0, b - shN))} יישלחו · חסר ${num(shN)}</small>` : `<small>${plN(n, "הכנות")}</small>`}`}</div>${S.sentFx && S.sentFx.day === S.day && o.sentAt && !dirty && Date.now() - S.sentFx.at < 2400
@@ -9981,6 +10043,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "reDel" && S.re && S.re.id) { const id = S.re.id; ask({ t: `למחוק את "${(S.book[id] || {}).n}"?`, ok: "מחיקה", danger: true }).then((ok) => { if (ok) deleteDoc(doc(db, CP("recipes"), id)).then(() => { delete S.book[id]; S.re = null; S.rv = null; render(); toast("נמחק"); }).catch(() => toast("לא נמחק")); }); }
   else if (d.pflt) { S.pf = d.pflt; render(); }
   else if (t.id === "pMore") { S.pMore = true; render(); }
+  else if (t.id === "pOld") { if (!S.pOldBusy) { S.pOldBusy = true; render(); loadPhotos(true).finally(() => { S.pOldBusy = false; render(); }); } }
   else if (d.photo) openPhoto(d.photo);
   else if (d.revok) { if (uiOk(t, "photo", true) || uiOk(t, "rev", true)) revOk(d.revok); }
   else if (d.revno) { if (uiOk(t, "photo", true) || uiOk(t, "rev", true)) revNo(d.revno); }
