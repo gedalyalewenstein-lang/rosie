@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-eTZw3EJ1pQEfgaqLxbKU+n4YsGDRb+J5iaQmARdG+nY=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-2sIMj/UpWR8w5g2v5lf+6FeBcoelVypLsxDL79kjvrA=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3298,7 +3298,7 @@ body.has-tmini main::after{content:"";display:block;height:32px}
 import { initializeApp } from "./fb-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword }
   from "./fb-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc as _setDoc, getDoc, getDocs, updateDoc as _updateDoc, deleteDoc as _deleteDoc, query, where, orderBy, limit, documentId, serverTimestamp, runTransaction as _runTransaction, writeBatch, arrayUnion, increment, deleteField, waitForPendingWrites }
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc as _setDoc, getDoc, getDocs, getDocsFromCache, updateDoc as _updateDoc, deleteDoc as _deleteDoc, query, where, orderBy, limit, documentId, serverTimestamp, runTransaction as _runTransaction, writeBatch, arrayUnion, increment, deleteField, waitForPendingWrites }
   from "./fb-firestore.js";
 import { getMessaging, getToken, onMessage, isSupported }
   from "./fb-messaging.js";
@@ -3553,6 +3553,9 @@ Object.assign(I18N.en, {"כמה חומר גלם יש?": "How much raw material?"
 /* 2.16.6 */
 Object.assign(I18N.ar, {"תקלה בשרת. נשמר בטלפון ויישלח לבד": "خلل في الخادم. حُفظ في الهاتف وسيُرسل تلقائيًا", "תקלה בשרת. מנסים שוב לבד": "خلل في الخادم. نحاول مجددًا تلقائيًا", "ישנות יותר": "أقدم"});
 Object.assign(I18N.en, {"תקלה בשרת. נשמר בטלפון ויישלח לבד": "Server problem. Saved on phone, will send by itself", "תקלה בשרת. מנסים שוב לבד": "Server problem. Retrying by itself", "ישנות יותר": "Older"});
+/* 2.17 */
+Object.assign(I18N.ar, {"כל התקופה": "كل الفترة", "מקסימום {n} הכנות": "الحد الأقصى {n} تحضير", "מקסימום {n} הכנות. אפשר להוסיף עוד {n}": "الحد الأقصى {n} تحضير. يمكن إضافة {n} أخرى", "נשמר בטלפון · יישלח": "حُفظ في الهاتف · سيُرسل"});
+Object.assign(I18N.en, {"כל התקופה": "All time", "מקסימום {n} הכנות": "Maximum {n} preps", "מקסימום {n} הכנות. אפשר להוסיף עוד {n}": "Maximum {n} preps. You can add {n} more", "נשמר בטלפון · יישלח": "Saved on phone · will send"});
 
 
 startI18n();
@@ -3850,7 +3853,24 @@ async function ownerMigrate() {
     if (n) await b.commit();
     if (!reg || !pub) migDone = false; /* השלבים שדולגו ירוצו בפתיחה הבאה, אחרי החוקים החדשים */
   } catch (e) { migDone = false; }
+  wlPurge();
   setTimeout(migNames, 1500); /* אחרי שהמסך הראשון התייצב (גיליון שנפתח מוקדם נסגר בטעינה) */
+}
+/* 2.17: רשימת ההמתנה בוטלה (איתן, 8.12). מחיקה חד-פעמית של הנרשמים הישנים מהטלפון של הבעלים: רק האוסף waitlist בשורש,
+   רק לפי תשובה מהשרת (לא מהמטמון), בקבוצות של עד 400, ובסוף דגל settings/app.wlPurged כדי שלא ירוץ שוב. שום אוסף אחר לא נמחק */
+let wlBusy = false;
+async function wlPurge() {
+  if (wlBusy || IS_DEMO || !can.owner()) return; wlBusy = true;
+  try {
+    const sref = doc(db, "settings", "app"), s = await getDoc(sref);
+    if (!s.metadata || s.metadata.fromCache !== false || (s.exists() && s.data().wlPurged === true)) return;
+    for (let i = 0; i < 25; i++) {
+      const q = await getDocs(query(collection(db, "waitlist"), limit(400)));
+      if (!q.metadata || q.metadata.fromCache !== false) return; /* בלי קליטה: מנסים בפתיחה הבאה */
+      if (!q.docs.length) { await setDoc(sref, { wlPurged: true }, { merge: true }); return; }
+      const b = writeBatch(db); q.docs.forEach((d) => b.delete(doc(db, "waitlist", d.id))); await b.commit();
+    }
+  } catch (e) {} finally { wlBusy = false; }
 }
 /* מעבר חד-פעמי לשמות rosie/jaco (לא בקוד): בכניסת הבעלים, אם חסר שם ב-siteRegistry — נפתח גיליון אחד לכל מסעדה. ביטול = נשאר בחדר הבקרה */
 let namesAsked = false;
@@ -3877,7 +3897,7 @@ async function redeemInvite() {
   } catch (e) { toast("הקישור לא תקף, פג או כבר נוצל"); }
   try { sessionStorage.removeItem("mz-inv"); } catch (e) {}
 }
-/* קישור הצטרפות לצוות: ?j=<32 תווים אקראיים>. הקוד נשמר לסשן והכתובת מתנקה. במסד רק joinCodes/<sha256 של הקוד> (site, name, at, by) */
+/* קישור הצטרפות לצוות: ?j=<32 תווים אקראיים>. הקוד נשמר לסשן והכתובת מתנקה. במסד רק joinCodes/<sha256 של הקוד> (site, name, at) */
 const JOIN_RE = /^[A-Za-z0-9_-]{32}$/;
 let JOIN = null, autoSign = true; /* JOIN: { code, st: "load" | "ok" | "bad", site, name } */
 const JOIN_NEW = (() => { let v = null, fresh = false; try { const q = new URLSearchParams(location.search); if (q.has("j")) { fresh = true; v = q.get("j") || "-"; q.delete("j"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); if (JOIN_RE.test(v)) sessionStorage.setItem("mz-join", v); else sessionStorage.removeItem("mz-join"); } else v = sessionStorage.getItem("mz-join"); } catch (e) {} if (v) JOIN = { code: v, st: JOIN_RE.test(v) ? "load" : "bad" }; return fresh; })();
@@ -4151,6 +4171,19 @@ async function flush() {
   render();
   if (Object.keys(pending).length) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, flushWait); }
 }
+/* 2.17: יציאה בזמן תקלה (בלי קליטה / שרת לא זמין) לא נתקעת. הכמויות שעוד לא נשמרו נכתבות מיד לתור של Firestore בטלפון (אותה כתיבה כמו flush),
+   מחכים לשרת עד 4 שניות (ולשליחה אוטומטית עד 12), ואז יוצאים. מה שלא הגיע: "נשמר בטלפון · יישלח" — נשאר בתור של המשתמש בטלפון הזה ונשלח כשהוא נכנס שוב */
+const within = (p, ms) => Promise.race([Promise.resolve(p).then(() => "ok", () => "err"), new Promise((r) => setTimeout(() => r("wait"), ms))]);
+async function logout() {
+  const day = S.day, b = Object.assign({}, pending), q = [];
+  if (Object.keys(b).length && day) { q.push(setDoc(doc(db, CP("orders"), day), { date: day, items: b, updatedAt: Date.now(), updatedBy: myName() }, { merge: true })); Object.keys(b).forEach((k) => { if (pending[k] === b[k]) delete pending[k]; }); }
+  if (flushing) q.push(flushing);
+  const r = q.length ? await within(Promise.all(q), 4000) : "ok";
+  if (r === "wait") toast("נשמר בטלפון · יישלח"); else if (r === "err") toast("לא נשמר, בדוק חיבור"); /* כתיבה שנדחתה לא יוצאת בשקט */
+  /* עדכון להזמנה שכבר נשלחה (שליחה אוטומטית שממתינה): מנסים עכשיו, גם אם הכמויות עוד בתור. sendOrder מציג את ההודעה שלו ("נשמר בטלפון" / תקלה) ומשאיר בתור הקיים */
+  await within(runAutoNow(), 14000);
+  pending = {}; signOut(auth);
+}
 /* 2.16.6: מחכים לשמירת הכמויות 3 שניות לכל היותר. בלי קליטה או כשהשרת לא זמין Firestore לא מחזיר שגיאה, הכתיבה פשוט ממתינה; מה שלא נשמר נשאר ב-pending */
 const flushSoon = () => Promise.race([flush(), new Promise((r) => setTimeout(r, 3000))]);
 /* הזמנה ליום שהוא לא המשלוח הקרוב → לשאול לפני שליחה */
@@ -4280,20 +4313,26 @@ function saveNote(v) {
 /* שורת מצב קטנה מתחת להערה ("שומר…" / "נשמר ✓"): נכתבת ישר לשורה, בלי render באמצע הקלדה */
 const noteStTx = () => (S.noteSt && S.noteSt.day === S.day ? (S.noteSt.ok ? "נשמר ✓" : "שומר…") : "");
 function noteStUpd() { const el = document.querySelector(".notebox .notest"); if (el) el.textContent = noteStTx(); }
+/* 2.17: ההצעה נשמרת בטלפון עד סוף היום (לכל מסעדה ויום). פתיחה חוזרת של האפליקציה באותו יום = 0 קריאות. רישום/מחיקת פחת או איפוס = מחושב מחדש */
+const SUGG_K = "mz-sugg|";
+function suggClear() { S.sugg = {}; try { Object.keys(localStorage).filter((k) => k.startsWith(SUGG_K)).forEach((k) => localStorage.removeItem(k)); } catch (e) {} }
 async function loadSuggestion(day) {
   if (S.sugg[day] !== undefined) return;
   S.sugg[day] = null;
+  const lk = SUGG_K + (S.site || "rosie") + "|" + day;
+  try { const c = JSON.parse(localStorage.getItem(lk) || "null"); if (c && c.d === todayKey() && c.v !== undefined) { S.sugg[day] = c.v; return render(); } } catch (e) {}
   try {
     const from = dkey(addDays(parse(day), -28)), to = dkey(addDays(parse(day), -1));
-    const rng = (c) => query(collection(db, CP(c)), where(documentId(), ">=", from), where(documentId(), "<=", to));
-    const [qs, dq] = await Promise.all([getDocs(rng("orders")), getDocs(rng("days")).catch(() => ({ docs: [] }))]);
-    const all = {}; qs.docs.forEach((d) => (all[d.id] = d.data()));
     const keys = [7, 14, 21, 28].map((n) => dkey(addDays(parse(day), -n)));
+    /* ימים סגורים: רק 4 הימים של הבסיס (4 קריאות במקום כל 28) */
+    const [qs, dd] = await Promise.all([getDocs(query(collection(db, CP("orders")), where(documentId(), ">=", from), where(documentId(), "<=", to))),
+      Promise.all(keys.map((k) => getDoc(doc(db, CP("days"), k)).catch(() => null)))]);
+    const all = {}; qs.docs.forEach((d) => (all[d.id] = d.data()));
     /* חג או יום סגור לא נכנסים לבסיס */
-    const off = keys.filter((k) => isOff(parse(k))); dq.docs.forEach((d) => { const x = d.data() || {}; if (x.holiday || x.closed) off.push(d.id); });
+    const off = keys.filter((k) => isOff(parse(k))); dd.forEach((d, i) => { const x = (d && d.exists() && d.data()) || {}; if (x.holiday || x.closed) off.push(keys[i]); });
     const base = suggestBase(keys.map((k) => ({ k, m: qtySource(all[k]) })), off);
     const lastW = qtySource(all[keys[0]]);
-    if (!base.n) { S.sugg[day] = false; return render(); }
+    if (!base.n) { S.sugg[day] = false; try { localStorage.setItem(lk, JSON.stringify({ d: todayKey(), v: false })); } catch (e) {} return render(); }
     /* פחת ב-4 השבועות האחרונים מול מה שהוזמן: הכנה שנזרקת 10% ומעלה יורדת בהצעה */
     const ord = {}, wst = {};
     Object.values(all).forEach((o) => { const q = qtySource(o); Object.keys(q).forEach((k) => (ord[k] = (ord[k] || 0) + (+q[k] || 0))); Object.keys(o.waste || {}).forEach((k) => (wst[k] = (wst[k] || 0) + (+o.waste[k] || 0))); });
@@ -4305,6 +4344,7 @@ async function loadSuggestion(day) {
       if (v > 0) out[k] = v;
     });
     S.sugg[day] = count(out) ? { items: out, weeks: base.n, last: sum(lastW) ? lastW : null, cut } : false;
+    try { localStorage.setItem(lk, JSON.stringify({ d: todayKey(), v: S.sugg[day] })); } catch (e) {}
   } catch (e) { S.sugg[day] = false; }
   render();
 }
@@ -4493,7 +4533,7 @@ async function saveWaste() {
     setDoc(doc(db, CP("orders"), dkey(new Date())), { waste: { [sh.k]: increment(sh.qty) } }, { merge: true }).catch(() => {});
     act("waste", `פחת: ${it.n} · ${fmt(sh.qty)} (${sh.reason})`);
     if (q) { toast("נשמר בטלפון · יישלח"); pw.then(() => toast("התקבל ✓"), () => toast("לא נשמר")); } else toast(`נרשם: ${it.n} ${fmt(sh.qty)}. ההצעה הבאה להזמנה תתחשב בזה`);
-    S.sheet = null; S.sugg = {}; render();
+    S.sheet = null; suggClear(); render();
   } catch (e) { toast("לא נשמר"); }
 }
 
@@ -4501,9 +4541,13 @@ async function saveWaste() {
 /* שומר את מה שהוקלד בכרטיס ההכנה לפני רינדור */
 function icKeep() { const sh = S.sheet; if (!sh || sh.type !== "icard") return; const kg = $("icKg"), pp = $("icPpk"); if (kg) sh.f.kg = toNum(kg.value); if (pp) sh.f.ppk = toNum(pp.value); }
 function catWrite(k, patch) { return setDoc(doc(db, CP("catalog"), "items"), { items: { [k]: patch } }, { merge: true }).catch(() => toast("לא נשמר")); }
+/* 2.17: עד 400 הכנות ברשימה (כולל מוסתרות — הן נשארות במסמך). החוקים אוכפים את אותו מספר */
+const CAT_MAX = 400, catN = () => Object.keys((S.catalog && S.catalog.items) || {}).length;
 function addItem(n, c, d) {
+  if (catN() >= CAT_MAX) { toast("מקסימום 400 הכנות"); return false; }
   const all = items(true); const pos = all.length ? Math.max(...all.map((x) => x.pos ?? 0)) + 1 : 0;
   catWrite("x" + Date.now().toString(36), { n, c, d, pos, active: true }).then(() => { toast("נוסף: " + n); act("catalog", `הכנה חדשה: ${n}`); });
+  return true;
 }
 async function deleteUser(uid) {
   const u = (S.staff || []).find((x) => x.uid === uid); if (!u || !can.owner() || (S.user && uid === S.user.uid)) return;
@@ -4773,7 +4817,7 @@ async function doReset(pw) {
       names.slice(i, i + 400).forEach(([n, id]) => b.delete(doc(db, CP(n), id)));
       await b.commit();
     }
-    S.sheet = null; S.data = null; S.sugg = {}; render(); loadData(); toast(`נמחקו ${names.length} רשומות. מתחילים נקי`);
+    S.sheet = null; S.data = null; suggClear(); render(); loadData(); toast(`נמחקו ${names.length} רשומות. מתחילים נקי`);
   } catch (e) { sh.busy = false; sh.err = "המחיקה נכשלה, נסה שוב"; render(); }
 }
 function weekStats(from, to) {
@@ -4820,15 +4864,15 @@ function exportCSV(kind) {
 }
 function exportText(inc) {
   inc = inc || { dishes: true, receipts: true };
-  const D = S.data, st = stats();
-  let t = `נתוני הזמנות ${siteOf(S.site).f} ממטבח הייצור\nתקופה: ${D.from} עד ${D.today} (${st.days.length} ימי משלוח)\nיחידה: קופסת 4 ליטר\n\n`;
+  const D = S.data, st = stats(), inYm = (d) => !inc.ym || String(d || "").startsWith(inc.ym); /* 2.17: ייצוא של חודש אחד */
+  let t = `נתוני הזמנות ${siteOf(S.site).f} ממטבח הייצור\nתקופה: ${D.from} עד ${D.today} (${st.days.length} ימי משלוח)\nיחידה: קופסת 4 ליטר\n${inc.ym ? `קבלות, ימי שירות וזיכויים: רק ${inc.ym}\n` : ""}\n`;
   t += `סיכום: ${st.boxes} קופסאות · ממוצע ${fmt(st.boxes / (st.days.length || 1))} ליום משלוח · פחת ${st.wasteBoxes} קופסאות · ${st.late} הזמנות אחרי הסגירה · ${st.changes} בקשות שינוי · ${st.missing} משלוחים עם חוסר\n\n`;
   t += `ייצור: ${st.onTimeOk} מתוך ${st.onTimeN} ימים הושלמו עד 16:30 · ${st.shortDays} ימים עם חוסר מהייצור\n\n`;
   t += `לפי הכנה (סה״כ | ממוצע כשהוזמן | פעמים | פחת | חסר מהייצור | חסר בקבלה | תוקף בימים):\n`;
   st.perItem.forEach((p) => { const it = itemBy(p.k); t += `${it.n} | ${p.tot} | ${fmt(p.tot / (p.n || 1))} | ${p.n} | ${p.waste} | ${p.short || 0} | ${p.missing} | ${it.d}\n`; });
   t += `\nלפי יום (תאריך, יום, הכנה=כמות מאושרת):\n`;
   st.days.forEach(({ k, q, o }) => { t += `${k} ${DN[parse(k).getDay()]}: ` + Object.keys(q).filter((i) => +q[i] > 0).map((i) => `${itemBy(i).n}=${q[i]}`).join(", ") + (o.note ? ` [הערה: ${o.note}]` : "") + "\n"; });
-  const DY = Object.entries(S.days || {}).sort((a, b) => a[0].localeCompare(b[0]));
+  const DY = Object.entries(S.days || {}).filter(([k]) => inYm(k)).sort((a, b) => a[0].localeCompare(b[0]));
   if (DY.length) {
     const avg = {}; DY.forEach(([k, D]) => { if (D.covers > 0) { const w = parse(k).getDay(); (avg[w] = avg[w] || []).push(+D.covers); } });
     const flag = (k, c) => { const a = avg[parse(k).getDay()] || []; if (!(c > 0) || a.length < 3) return ""; const m = a.reduce((x, y) => x + y, 0) / a.length, d = Math.round(((c - m) / m) * 100); return Math.abs(d) >= 30 ? `חריג ${d > 0 ? "+" : ""}${d}%` : ""; };
@@ -4839,12 +4883,12 @@ function exportText(inc) {
   if (YI.length) { t += `\nתפוקה ומחיר להכנות (הכנה | ק״ג בקופסה | ₪ לק״ג):\n`; YI.forEach((it) => (t += `${it.n} | ${kgOf(it.k) || ""} | ${it.ppk ?? ""}\n`)); }
   if (S.money) { const R8 = rangeOf("8w"); t += `\nעלויות 8 שבועות אחרונים (אותו מספר כמו במסכים), בלי מע״מ: מכירות ₪${R8.sales} · רכש מזון ₪${R8.buy}${R8.capture ? ` (צולמו ${R8.capture.pct}% מהרכש לפי הנהלת חשבונות)` : ""} · food cost ${rngLine(R8.food)} · prime cost ${rngLine(R8.prime)}${R8.reasons.length ? ` · מה חסר: ${R8.reasons.map((x) => whyTxt(withCap(x, R8))).join("; ")}` : ""}\n`; }
   if (S.money) { const now = new Date(); [ymOf(now), ymOf(new Date(now.getFullYear(), now.getMonth() - 1, 1))].forEach((ym) => { const x = moneyStats(ym), R = rangeOf(ym); if (x.sales || x.food) t += `\nעלויות ${ym}${x.cur ? " (חלקי)" : ""}, בלי מע״מ: מכירות ₪${Math.round(x.salesN)} (${x.salesDays} ימים) · רכש מזון ₪${Math.round(x.food)} · אחר ₪${Math.round(x.other)} · עובדים ₪${Math.round(x.laborM)} · food cost ${rngLine(R.food)} · prime cost ${rngLine(R.prime)}${R.reasons.length ? ` · מה חסר: ${R.reasons.map(whyTxt).join("; ")}` : ""}\n`; }); }
-  const CR = Object.values((inc.receipts && S.credits) || {});
+  const CR = Object.values((inc.receipts && S.credits) || {}).filter((c) => inYm(c.day));
   if (CR.length) { t += `\nזיכויים מספקים (תאריך | ספק | מה | סכום | סיבה | סטטוס):\n`; CR.sort((a, b) => a.at - b.at).forEach((c) => (t += `${c.day} | ${supN(c.sup)} | ${c.what || ""} | ${c.amt ?? ""} | ${c.reason || ""} | ${c.status === "done" ? "התקבל" : "פתוח"}${c.auto ? " (אוטומטי)" : ""}\n`)); }
   const DS = (inc.dishes && S.dishes) || {}, dk = Object.keys(DS).filter((id) => dishLevel(DS[id]));
   const BK = Object.values((inc.book && S.book) || {});
   if (BK.length) { t += `\nמתכונים:\n`; BK.forEach((r) => { t += `# ${[`${r.n} (${r.cat || ""})`, r.yq ? `תפוקה ${r.yq} ${r.yu || ""}` : "", r.min ? `${r.min} דק׳ עבודה` : ""].filter(Boolean).join(" · ")}\nרכיבים: ${(r.ings || []).map(ingLine).join(", ")}\n${r.steps ? "הכנה: " + r.steps.replace(/\n/g, " / ") + "\n" : ""}${r.notes ? "הערות: " + r.notes.replace(/\n/g, " ") + "\n" : ""}`; }); }
-  const PR = Object.values((inc.receipts && S.photos) || {}).filter((p) => p.kind === "r").sort((a, b) => (a.day || "").localeCompare(b.day || ""));
+  const PR = Object.values((inc.receipts && S.photos) || {}).filter((p) => p.kind === "r" && inYm(p.day)).sort((a, b) => (a.day || "").localeCompare(b.day || ""));
   if (PR.length) { t += `\nקבלות ספקים (תאריך | ספק | סוג | סכום ₪ | הערה):\n`; PR.forEach((p) => (t += `${p.day} | ${supN(p.sup)} | ${p.cat || ""} | ${p.amt ?? ""} | ${p.note || ""}${p.aiData && (p.aiData.items || []).length ? ` | שורות: ${p.aiData.items.map((x) => `${x.name} ${x.qty ?? ""}${x.unit || ""} ₪${x.unitPrice ?? ""}`).join("; ")}` : ""}\n`)); }
   if (dk.length) { t += `\nכרטיסיות מנה (מנה | משקל ממוצע בסרוויס גר׳ | מספר שקילות | טווח | משקל לפי מתכון | רכיבים):\n`; dk.forEach((id) => { const d = DS[id], w = wStats(d); t += `${d.n} | ${w ? w.avg : ""} | ${w ? w.n : 0} | ${w ? w.min + "-" + w.max : ""} | ${recipeGrams(d) || ""} | ${(d.comps || []).map((x) => `${x.n} ${x.q ?? ""}${x.u || ""}`).join(", ")}${d.notes ? ` [${d.notes.replace(/\n/g, " ")}]` : ""}\n`; }); }
   if (st.waste.length) { t += `\nפחת:\n`; st.waste.forEach((w) => (t += `${w.day} ${w.n || itemBy(w.k).n} ${w.qty} (${w.reason})\n`)); }
@@ -5162,7 +5206,7 @@ async function newJoin(k) {
   const code = b64u(crypto.getRandomValues(new Uint8Array(24))), h = await sha256hex(code), cur = doc(db, "joinCur", k);
   const old = await getDoc(cur).then((d) => (d.exists() ? String(d.data().h || "") : "")).catch(() => "");
   const b = writeBatch(db);
-  b.set(doc(db, "joinCodes", h), { site: k, name: siteOf(k).f, at: serverTimestamp(), by: S.user.uid });
+  b.set(doc(db, "joinCodes", h), { site: k, name: siteOf(k).f, at: serverTimestamp() }); /* 2.17: בלי by — המסמך נקרא בלי כניסה */
   b.set(cur, { h, at: serverTimestamp() });
   if (/^[0-9a-f]{64}$/.test(old) && old !== h) b.delete(doc(db, "joinCodes", old));
   await b.commit();
@@ -5387,6 +5431,8 @@ const SCP = (k, n) => (k !== "rosie" ? `sites/${k}/${n}` : n);
 /* זיכרון לכל מסעדה: נטען לכל היותר כל 10 דקות (או בפתיחת הנתונים / אחרי העלאה), ולא פעמיים במקביל — הכרטיס, הסקירה וחדר הבקרה חולקים */
 const MCACHE = {}, MTTL = 10 * 60000;
 /* נכתב מהמכשיר הזה משהו שמשנה את הכסף (קבלה, דו״ח קופה, מלאי, הנהלת חשבונות, עובדים, יעדים) — הכרטיס נטען מחדש */
+/* סבב 1: רענון ידני (משיכה למטה בסקירה / בנתונים, "רענון" בדוחות) = קריאה מלאה מהשרת, בלי העותק שבטלפון */
+function moneyFull(ks) { (ks || []).forEach((k) => { delete MCACHE[k]; try { localStorage.removeItem(MLS + k); } catch (e) {} }); }
 function moneyDirty() { delete MCACHE[S.site]; if (S.money) { S.money = null; renderSoon(); } }
 function moneyOf(k, force) {
   const c = MCACHE[k];
@@ -5395,34 +5441,67 @@ function moneyOf(k, force) {
   const p = fetchMoney(k).then((d) => { MCACHE[k] = { at: Date.now(), d }; return d; }, (e) => { if (c && c.d) MCACHE[k] = c; else delete MCACHE[k]; throw e; });
   MCACHE[k] = Object.assign({}, c || {}, { p }); return p;
 }
+/* 2.17 חיסכון בקריאות: הקריאה המלאה (קבלות וימים מ-111 יום ומעלה, חודשים) פעם ביום לכל מסעדה בכל טלפון. אחריה, עד סוף היום:
+   קבלות וימים של 14 הימים האחרונים, קבצים, הגדרות ומאזן מהשרת, והשאר מהעותק שבטלפון (המטמון של Firestore, בלי קריאות).
+   עותק שחסרים בו מסמכים (פחות ממה שנספר בקריאה המלאה) = קריאה מלאה שוב. כתיבה מהטלפון הזה כבר נמצאת בעותק */
+const MLS = "mz-money|", MLS_TTL = 12 * 3600000, MLS_RECENT = 14;
+const mlsGet = (k) => { try { return JSON.parse(localStorage.getItem(MLS + k) || "null"); } catch (e) { return null; } };
+const mlsSet = (k, v) => { try { localStorage.setItem(MLS + k, JSON.stringify(v)); } catch (e) {} };
+const mlsWarm = (L, hist) => !!(L && L.n && L.d === todayKey() && L.h === hist && Date.now() >= +L.at && Date.now() - +L.at < MLS_TTL);
 async function fetchMoney(k) {
   const now = new Date(), start = dkey(new Date(now.getFullYear(), now.getMonth() - 1, 1));
   /* לטווח (moneyRange): 8 שבועות היסטוריה לפני התקופה — לפני החודש הקודם, ולפני תצוגת 8 השבועות */
   const hist = dkey(new Date(Math.min(addDays(new Date(now.getFullYear(), now.getMonth() - 1, 1), -56).getTime(), addDays(now, -111).getTime())));
-  const [qd, qp, qm, qu] = await Promise.all([
-    getDocs(query(collection(db, SCP(k, "days")), where("date", ">=", hist))),
-    getDocs(query(collection(db, SCP(k, "photos")), where("day", ">=", hist))).catch(() => ({ docs: [] })),
-    getDocs(collection(db, SCP(k, "months"))),
-    getDocs(query(collection(db, SCP(k, "uploads")), where("ym", ">=", start.slice(0, 7)))).catch(() => ({ docs: [] }))
-  ]);
-  const days = {}, rec = [], months = {}, up = {};
+  const Qd = query(collection(db, SCP(k, "days")), where("date", ">=", hist)), Qp = query(collection(db, SCP(k, "photos")), where("day", ">=", hist)), Qm = collection(db, SCP(k, "months"));
+  const pu = getDocs(query(collection(db, SCP(k, "uploads")), where("ym", ">=", start.slice(0, 7)))).catch(() => ({ docs: [] }));
+  let L = mlsGet(k), qd = null, qp = null, qm = null;
+  if (mlsWarm(L, hist)) {
+    try {
+      const fr = dkey(addDays(now, -MLS_RECENT));
+      /* סבב 1: חודשים (עובדים, מלאי, הנהלת חשבונות) תמיד מהשרת. העותק נבדק: לא פחות מסמכים מבקריאה המלאה, וכל מה שהגיע עכשיו מהשרת נמצא בו */
+      const [rd, rp, rm] = await Promise.all([getDocs(query(collection(db, SCP(k, "days")), where("date", ">=", fr))), getDocs(query(collection(db, SCP(k, "photos")), where("day", ">=", fr))), getDocs(Qm)]);
+      [qd, qp] = await Promise.all([getDocsFromCache(Qd), getDocsFromCache(Qp)]); qm = rm;
+      const has = (q, r) => { const s = new Set(q.docs.map((d) => d.id)); return r.docs.every((d) => s.has(d.id)); };
+      if (qd.docs.length < L.n.d || qp.docs.length < L.n.p || !has(qd, rd) || !has(qp, rp)) qd = null;
+    } catch (e) { qd = null; }
+  }
+  if (!qd) {
+    [qd, qp, qm] = await Promise.all([getDocs(Qd), getDocs(Qp).catch(() => null), getDocs(Qm)]);
+    L = qp ? { d: todayKey(), h: hist, at: Date.now(), n: { d: qd.docs.length, p: qp.docs.length, m: qm.docs.length } } : null;
+    if (L) mlsSet(k, L); qp = qp || { docs: [] };
+  }
+  const days = {}, rec = [], months = {}, up = {}, qu = await pu;
   qu.docs.forEach((d) => { const u = d.data(); if (u.kind === "tabit" && (!up[u.ym] || u.at > up[u.ym].at)) up[u.ym] = Object.assign({ id: d.id }, u); });
   qd.docs.forEach((d) => (days[d.id] = d.data()));
   const revs = []; qp.docs.forEach((d) => { const p = Object.assign({ id: d.id }, d.data()); if (p.kind === "r" && !heldR(p)) rec.push(p); if (p.review && p.review.length && !p.reviewOk) revs.push(p); });
   qm.docs.forEach((d) => (months[d.id] = d.data()));
   const set = await getDoc(doc(db, SCP(k, "settings"), "app")).then((d) => (d.exists() ? (({ foodTarget, primeTarget, offDays, priceMute }) => ({ foodTarget, primeTarget, offDays, priceMute }))(d.data()) : null)).catch(() => null);
   const bal = await getDoc(doc(db, SCP(k, "insights"), "balance")).then((d) => (d.exists() ? d.data() : null)).catch(() => null);
-  /* מאזן חומרי גלם: תמיד 30 יום, בלי קשר לבחירת 14/30/90 בעמוד */
-  const bo = {}; if (bal) { const f30 = dkey(addDays(new Date(), -29)); try { (await getDocs(query(collection(db, SCP(k, "orders")), where(documentId(), ">=", f30), where(documentId(), "<=", dkey(addDays(new Date(), 4)))))).docs.forEach((d) => (bo[d.id] = d.data())); } catch (e) {} }
-  /* מתכונים: לחלוקת חומר הגלם לפי המשקלים (רק שם ורכיבים) */
-  const recipes = {}; if (bal) { try { (await getDocs(collection(db, SCP(k, "recipes")))).docs.forEach((d) => { const r = d.data(); if (r && r.n && Array.isArray(r.ings)) recipes[String(r.n).trim()] = r.ings; }); } catch (e) {} }
-  return { days, rec, months, up, bal, bo, revs, set, recipes };
+  /* מאזן חומרי גלם (הזמנות 30 יום ומתכונים): רק למסעדה שפתוחה במסך (balExtra), לא לכל מסעדה בסקירה */
+  return { days, rec, months, up, bal, revs, set };
+}
+/* מאזן חומרי גלם: תמיד 30 יום, בלי קשר לבחירת 14/30/90 בעמוד. מתכונים: לחלוקת חומר הגלם לפי המשקלים (רק שם ורכיבים).
+   המתכונים מהעותק שבטלפון אחרי הקריאה המלאה של היום (אותו כלל כמו fetchMoney) */
+function balExtra(k, M) {
+  if (!M || !M.bal || M.bo) return Promise.resolve(false);
+  return M.bp || (M.bp = balLoad(k, M));
+}
+async function balLoad(k, M) {
+  const bo = {}, recipes = {};
+  try { (await getDocs(query(collection(db, SCP(k, "orders")), where(documentId(), ">=", dkey(addDays(new Date(), -29))), where(documentId(), "<=", dkey(addDays(new Date(), 4)))))).docs.forEach((d) => (bo[d.id] = d.data())); } catch (e) {}
+  try {
+    const Qr = collection(db, SCP(k, "recipes")), L = mlsGet(k); let qr = null;
+    if (L && L.n && L.n.r != null && L.d === todayKey()) { try { qr = await getDocsFromCache(Qr); if (qr.docs.length < L.n.r) qr = null; } catch (e) { qr = null; } }
+    if (!qr) { qr = await getDocs(Qr); if (L && L.n && L.d === todayKey()) { L.n.r = qr.docs.length; mlsSet(k, L); } }
+    qr.docs.forEach((d) => { const r = d.data(); if (r && r.n && Array.isArray(r.ings)) recipes[String(r.n).trim()] = r.ings; });
+  } catch (e) {}
+  M.bo = bo; M.recipes = recipes; return true;
 }
 async function loadMoney() {
   if (!perm("money") || S.moneyBusy) return;
   S.moneyBusy = true;
   const c = MCACHE[S.site], force = !!S.moneyForce && !(c && c.d && Date.now() - c.at < 60000); S.moneyForce = false;
-  try { S.money = await moneyOf(S.site, force); } catch (e) { S.money = { days: {}, rec: [], months: {}, up: {} }; }
+  try { const k = S.site, M = await moneyOf(k, force); await balExtra(k, M); S.money = M; } catch (e) { S.money = { days: {}, rec: [], months: {}, up: {} }; }
   S.moneyBusy = false; renderSoon();
 }
 /* סקריפט מ-CDN עם בדיקת שלמות (SRI): קובץ ששונה בדרך לא נטען */
@@ -6246,7 +6325,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.16.6";
+const APP_VER = "2.17.0";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -6478,7 +6557,9 @@ async function recipeFromPhoto(file) {
   let img; try { img = await shrink(file, 1800, 850000); } catch (e) { return toast("התמונה גדולה מדי"); }
   const id = "r" + Date.now().toString(36), cat = (S.re && S.re.r.cat) || "אחר";
   try {
-    await setDoc(doc(db, CP("recipes"), id), { n: "מתכון מצילום", cat, ings: [], steps: "", notes: "", ai: "pending", photo: img, at: Date.now(), updatedAt: Date.now(), updatedBy: myName() });
+    /* 2.17: התמונה במסמך נפרד (recipePhotos), כדי שרשימת המתכונים לא תוריד תמונות. נטענת רק כשפותחים את המתכון */
+    const b = writeBatch(db); b.set(doc(db, CP("recipes"), id), { n: "מתכון מצילום", cat, ings: [], steps: "", notes: "", ai: "pending", hasPhoto: true, at: Date.now(), updatedAt: Date.now(), updatedBy: myName() });
+    b.set(doc(db, CP("recipePhotos"), id), { img }); await b.commit();
     S.re = null; S.rv = null; S.enter = true; render(); jumpTo(0); act("recipe", "מתכון מצילום");
     toast(S.settings && S.settings.ai ? "נשמר ✓ מיזו קורא את המתכון" : "נשמר ✓ ייקרא כשמיזו יחובר");
   } catch (e) { toast("לא נשמר"); }
@@ -6541,10 +6622,19 @@ function rbPaint() {
   ings.forEach((x, i) => { const c = document.querySelector(`[data-xf="rq${i}"]`); if (c) c.innerHTML = rqHtml(x, k); });
   const st = $("rbSt"); if (st && B) st.innerHTML = rbStat(r, B, k);
 }
+/* תמונת מתכון מצילום: ישן = בתוך המתכון (photo), חדש = recipePhotos/<id> (נקרא פעם אחת כשנפתח) */
+const RPH = {};
+function recPhoto(id, r) {
+  if (r.photo) return r.photo;
+  if (!r.hasPhoto) return "";
+  const k = CP("recipePhotos") + "/" + id;
+  if (!(k in RPH)) { RPH[k] = null; getDoc(doc(db, CP("recipePhotos"), id)).then((d) => { RPH[k] = (d.exists() && d.data().img) || ""; renderSoon(); }).catch(() => { RPH[k] = ""; renderSoon(); setTimeout(() => { if (RPH[k] === "") delete RPH[k]; }, 15000); }); }
+  return RPH[k]; /* null = עוד נטען (ספינר), "" = אין / לא נטען */
+}
 function recipePage(id) {
   const r = S.book[id], steps = stepsOf(r), ck = S.rck || {}, sd = S.rsd || {}, ings = r.ings || [];
   if (r.ai === "review" && r.prop) return recipeReview(id, r);
-  if (r.ai === "pending" || r.ai === "error" || r.ai === "rejected") return r.ai === "rejected" ? `<div class="aistate bad">ההצעה של מיזו נדחתה. אפשר ללחוץ "עריכה" ולמלא</div>` : `${r.ai === "pending" ? `<div class="aistate"><span class="spin"></span>${aiCap().capped ? aiWait() : "מיזו קורא את המתכון"}${S.settings && S.settings.ai || aiCap().capped ? "" : " ברגע שיחובר"}</div>` : `<div class="aistate bad">מיזו לא הצליח לקרוא. אפשר ללחוץ "עריכה" ולמלא</div>`}${imgSrc(r.photo) ? `<div class="pview"><img src="${imgSrc(r.photo)}" alt=""></div>` : ""}`;
+  if (r.ai === "pending" || r.ai === "error" || r.ai === "rejected") return r.ai === "rejected" ? `<div class="aistate bad">ההצעה של מיזו נדחתה. אפשר ללחוץ "עריכה" ולמלא</div>` : `${r.ai === "pending" ? `<div class="aistate"><span class="spin"></span>${aiCap().capped ? aiWait() : "מיזו קורא את המתכון"}${S.settings && S.settings.ai || aiCap().capped ? "" : " ברגע שיחובר"}</div>` : `<div class="aistate bad">מיזו לא הצליח לקרוא. אפשר ללחוץ "עריכה" ולמלא</div>`}${imgSrc(recPhoto(id, r)) ? `<div class="pview"><img src="${imgSrc(recPhoto(id, r))}" alt=""></div>` : recPhoto(id, r) === null ? `<div class="pview"><span class="spin"></span></div>` : ""}`;
   const B = rawBase(ings), k = rbK(B), base = new Set(B ? B.idx : []);
   let h = !B ? "" : grp([`<label class="srow rbase"><span class="st"><b>חומר גלם</b></span><span class="rin"><input class="fin" id="rbIn" inputmode="decimal" dir="ltr" enterkeyhint="done" placeholder="${esc(fmtQ(B.tot))}" value="${esc(S.rbv || "")}" aria-label="כמה חומר גלם יש"><em>${esc(B.u)}</em></span></label>`], "כמה חומר גלם יש?", `<span id="rbSt">${rbStat(r, B, k)}</span>${B.guess ? `<br>לסמן חומר גלם בעריכה` : ""}`);
   const per = (x) => { if (!B || base.has(ings.indexOf(x)) || x.q == null || !(B.tot > 0)) return ""; const m = uKind(B.u) ? 1000 : 1, [v, u] = niceQ(x.q / B.tot * m, x.u); return `לכל ${m} <span>${esc(B.u)}</span>: <bdi>${esc(v)}</bdi> ${esc(u)}`; };
@@ -6612,7 +6702,8 @@ async function saveRecipe() {
   const bn = r.bn || [], ings = parseIngs(r.ingTx).map((x) => Object.assign({ n: String(x.n || "").trim().slice(0, 60), q: toNum(x.q), u: normU(x.u) }, bn.includes(x.n) ? { b: true } : {})).filter((x) => x.n).slice(0, 80);
   const clean = { n, cat: BCATS.includes(r.cat) ? r.cat : "אחר", yq: toNum(r.yq), yu: YU.includes(r.yu) ? r.yu : "ק״ג", min: toNum(r.min), ings, steps: String(r.stepTx || "").split("\n").map((x) => x.replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean).join("\n").slice(0, 4000), notes: String(r.notes || "").slice(0, 1000), updatedAt: Date.now(), updatedBy: myName() };
   const id = e.id || "r" + Date.now().toString(36), b = $("reSave"); if (b) { b.disabled = true; b.textContent = "שומר…"; }
-  try { await setDoc(doc(db, CP("recipes"), id), clean); S.book[id] = clean; S.re = null; S.rv = id; S.rbv = ""; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); toast("המתכון נשמר"); act("recipe", `${e.id ? "עדכון מתכון" : "מתכון חדש"}: ${clean.n}`); }
+  const hadPh = !!(e.id && S.book[e.id] && S.book[e.id].hasPhoto);
+  try { await setDoc(doc(db, CP("recipes"), id), clean); if (hadPh) deleteDoc(doc(db, CP("recipePhotos"), id)).catch(() => {}); /* המתכון מולא ביד: התמונה כבר לא נחוצה */ S.book[id] = clean; S.re = null; S.rv = id; S.rbv = ""; S.rck = {}; S.rsd = {}; S.enter = true; render(); jumpTo(0); toast("המתכון נשמר"); act("recipe", `${e.id ? "עדכון מתכון" : "מתכון חדש"}: ${clean.n}`); }
   catch (er) { toast("לא נשמר"); if (b) { b.disabled = false; b.textContent = "שמור"; } }
 }
 let wakeLock = null;
@@ -6796,25 +6887,27 @@ async function loadPhotos(all) {
   catch (e) { if (!S.photos) S.pAll = false; S.photos = S.photos || {}; S.credits = S.credits || {}; toast("טעינת התמונות נכשלה"); }
   render();
 }
-function shrink(file, max, maxLen) {
+function shrink(file, max, maxLen, q0 = 0.78) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => {
       const sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
       const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      let q = 0.78, d = c.toDataURL("image/jpeg", q); while (d.length > maxLen && q > 0.3) { q -= 0.12; d = c.toDataURL("image/jpeg", q); }
+      let q = q0, d = c.toDataURL("image/jpeg", q); while (d.length > maxLen && q > 0.3) { q -= 0.12; d = c.toDataURL("image/jpeg", q); }
       d.length > maxLen ? rej(new Error("big")) : res(d);
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
     img.src = url;
   });
 }
+const PHOTO_MAX = 1280, PHOTO_Q = 0.72;
 async function pickPhotos(files, kind) {
   files = [...(files || [])].filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name)).slice(0, 12); if (!files.length) return;
   S.upBusy = files.length; render();
   const list = [];
-  for (const f of files) { try { list.push({ img: await shrink(f, 1600, 850000), thumb: await shrink(f, 220, 30000) }); } catch (e) { toast("תמונה אחת לא נטענה"); } }
+  /* 2.17: 1280 פיקסלים, JPEG 0.72 (היה 1600, 0.78): בערך 40% פחות. מיזו מקטין כל תמונה לבערך 1.15 מגה-פיקסל בכל מקרה, כך שהקבלה נשארת קריאה לו */
+  for (const f of files) { try { list.push({ img: await shrink(f, PHOTO_MAX, 850000, PHOTO_Q), thumb: await shrink(f, 220, 30000) }); } catch (e) { toast("תמונה אחת לא נטענה"); } }
   if (!list.length) { S.upBusy = 0; render(); return; }
   await addPhotos(list, kind);
 }
@@ -6989,11 +7082,14 @@ async function runExport() {
   let copied = false; try { await navigator.clipboard.writeText(t); copied = true; } catch (e) {}
   if (inc.photos) {
     try {
-      const qs = await getDocs(collection(db, CP("photoData"))), imgs = {}; qs.docs.forEach((d) => (imgs[d.id] = d.data().img));
+      /* 2.17: חודש אחד = רק התמונות שלו (קריאה לכל תמונה), במקום כל התמונות של המסעדה */
+      const imgs = {}, mine = Object.entries(S.photos || {}).filter(([, p]) => !inc.ym || String(p.day || "").startsWith(inc.ym));
+      if (inc.ym) await Promise.all(mine.map(([id]) => getDoc(doc(db, CP("photoData"), id)).then((d) => { if (d.exists()) imgs[id] = d.data().img; })));
+      else (await getDocs(collection(db, CP("photoData")))).docs.forEach((d) => (imgs[d.id] = d.data().img));
       const safe = (x) => String(x || "").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 30);
-      const files = Object.entries(S.photos || {}).filter(([id]) => imgs[id]).map(([id, p]) => ({ name: `${p.day || "x"}_${p.kind === "r" ? "קבלה_" + safe(supN(p.sup)) + (p.amt ? "_" + p.amt : "") : "תהליך" + (p.note ? "_" + safe(p.note) : "")}_${id.slice(-4)}.jpg`, data: b64(imgs[id]) }));
+      const files = mine.filter(([id]) => imgs[id]).map(([id, p]) => ({ name: `${p.day || "x"}_${p.kind === "r" ? "קבלה_" + safe(supN(p.sup)) + (p.amt ? "_" + p.amt : "") : "תהליך" + (p.note ? "_" + safe(p.note) : "")}_${id.slice(-4)}.jpg`, data: b64(imgs[id]) }));
       files.push({ name: "summary.txt", data: new TextEncoder().encode(t) });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `mizo-data-${todayKey()}.zip`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `mizo-data-${inc.ym || todayKey()}.zip`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     } catch (e) { toast("הורדת התמונות נכשלה"); }
   } else if (!copied) download(`rosie-summary-${todayKey()}.txt`, t, "text/plain;charset=utf-8");
   S.sheet = null; render();
@@ -7137,7 +7233,6 @@ function viewControl() {
   if (!S.ctlData) { loadCtl(); return SKEL; }
   const C = S.ctlData, today = todayKey(), evToday = C.ev.filter((e) => dkey(new Date(e.at)) === today);
   if (S.ctl === "errors") return viewErrors();
-  if (S.ctl === "waitlist") return viewWaitlist();
   if (S.ctl === "log") {
     const F = [["all", "הכול"], ["הזמנות", "הזמנות"], ["ייצור", "ייצור"], ["אחר", "אחר"]], f = S.logF || "all";
     const list = C.ev.filter((e) => f === "all" || (KIND[e.kind] || "אחר") === f || (f === "אחר" && KIND[e.kind] === "הגדרות"));
@@ -7183,8 +7278,7 @@ function viewControl() {
     ], esc(SN())) + (IS_DEMO ? "" : grp([row({ id: "resetBtn", icon: ICB("#FF453A", IC.reset), t: "איפוס נתונים", danger: true, chev: true })], "", "מוחק הזמנות, ייצור ופחת. הכנות, עובדים והגדרות נשארים."));
   h += grp([
     row({ data: 'data-ctl="log"', icon: ICB("#0A84FF", IC.list), t: "יומן פעולות", v: `${evToday.length} היום`, chev: true }),
-    ...(IS_DEMO ? [] : [row({ data: 'data-ctl="errors"', icon: ICB("#FF453A", IC.info), t: "שגיאות מהטלפונים", v: errLine(), chev: true }),
-      row({ data: 'data-ctl="waitlist"', icon: ICB("#3DDC97", IC.users), t: "רשימת המתנה", s: "מדף הנחיתה", v: wlLine(), chev: true })]),
+    ...(IS_DEMO ? [] : [row({ data: 'data-ctl="errors"', icon: ICB("#FF453A", IC.info), t: "שגיאות מהטלפונים", v: errLine(), chev: true })]),
     row({ data: 'data-ctl="reports"', icon: ICB("#D97757", IC.ai), t: "מיזו ודוחות", s: C.reps[0] ? esc(C.reps[0].headline || C.reps[0].title || "") : "", chev: true }),
     ...(IS_DEMO ? [] : [row({ id: "ideasGo", icon: ICB("#FFD60A", IC.idea), t: "הצעות לשיפור", s: "מכל המסעדות", chev: true })]),
   ], esc(SN()));
@@ -7475,24 +7569,13 @@ async function impFromFile(f) {
 async function impApprove() {
   const sh = S.sheet; if (!sh || !sh.items || sh.busy) return;
   const pick = sh.items.filter((x) => x.on); if (!pick.length) return;
+  if (catN() + pick.length > CAT_MAX) { sh.err = `מקסימום 400 הכנות. אפשר להוסיף עוד ${Math.max(0, CAT_MAX - catN())}`; return render(); }
   const all = items(true); let pos = all.length ? Math.max(...all.map((x) => x.pos ?? 0)) + 1 : 0;
   const add = {}, base = Date.now().toString(36); pick.forEach((x, i) => (add["x" + base + i.toString(36)] = { n: x.n, c: x.c, d: 3, pos: pos++, active: true })); /* תוקף 3 ימים כברירת מחדל */
   sh.busy = true; render();
   try { await setDoc(doc(db, CP("catalog"), "items"), { items: add }, { merge: true }); (sh.id ? deleteDoc(doc(db, CP("prepImports"), sh.id)) : Promise.resolve()).catch(() => {}); act("catalog", `ייבוא הכנות: ${pick.length}`); S.sheet = null; toast(`נוספו ${pick.length} הכנות ✓`); }
   catch (e) { sh.busy = false; sh.err = "לא נשמר. נסו שוב"; }
   render();
-}
-/* ---------- רשימת המתנה מדף הנחיתה: רק איתן רואה ---------- */
-function wlLine() { if (!S.wlList) { loadWl(); return "…"; } return S.wlList.length ? `${S.wlList.length}` : "אין"; }
-async function loadWl() {
-  if (S.wlLoading || !can.owner()) return; S.wlLoading = true;
-  try { const q = await getDocs(query(collection(db, "waitlist"), orderBy("at", "desc"), limit(200))); S.wlList = q.docs.map((d) => Object.assign({ id: d.id }, d.data())); } catch (e) { S.wlList = []; }
-  S.wlLoading = false; renderSoon();
-}
-function viewWaitlist() {
-  if (!S.wlList) { loadWl(); return SKEL; }
-  if (!S.wlList.length) return `<div class="empty"><b>אין עדיין פניות</b><span>מי שנרשם בדף הנחיתה יופיע כאן</span></div>`;
-  return grp(S.wlList.map((x) => `<div class="srow"><span class="st"><b>${esc(x.name)} · ${esc(x.restaurant)}</b><small>${esc(x.city)}${x.note ? ` · ${esc(x.note)}` : ""}${x.consentWa ? " · עדכונים בוואטסאפ ✓" : ""} · ${esc(evWhen(errAt(x)))}</small></span><a class="tlink" dir="ltr" href="tel:${esc(String(x.phone || "").replace(/[^0-9]/g, ""))}">${esc(x.phone)}</a></div>`), `${S.wlList.length} פניות · ${["a", "b", "c"].map((v) => `${v.toUpperCase()}: ${S.wlList.filter((x) => x.variant === v).length}`).join(" · ")}`);
 }
 /* ---------- שגיאות מהטלפונים: רק איתן רואה. 50 האחרונות ---------- */
 const errAt = (x) => (x && x.at && typeof x.at.toMillis === "function" ? x.at.toMillis() : +x.at || 0);
@@ -7568,9 +7651,11 @@ function viewIdeas() {
   return `<div class="asks">${S.ideas.map((x) => `<div class="qa"><button class="qx" data-ideadel="${esc(x.id)}" aria-label="מחק">×</button><b>${esc(whoN(x.by))} · ${esc(siteOf(x.site).f)}</b><p>${esc(x.text).replace(/\n/g, "<br>")}</p><small class="mute">${ddmm(new Date(x.at))} ${hm(x.at)}</small></div>`).join("")}</div>`;
 }
 /* ---------- קבוצה: מבט על כל המסעדות (איתן ובעלים) ---------- */
+/* 2.17: מעבר בין לשוניות לא טוען את כל המסעדות מחדש: לכל היותר כל 5 דקות (רענון ידני / כתיבה = מיד) */
+const ROOM_TTL = 5 * 60000;
 async function loadGroup(force) {
   if (!can.group() || S.grpBusy) return;
-  if (S.grp && !force && Date.now() - S.grp.at < 90000) return;
+  if (S.grp && !force && Date.now() - S.grp.at < ROOM_TTL) return;
   S.grpBusy = true;
   const today = todayKey(), from = dkey(addDays(new Date(), -6)), to = dkey(addDays(new Date(), 8)), out = { at: Date.now(), sites: {} };
   await Promise.all(grpSites().map(async (x) => { out.sites[x.k] = await siteSnap(x, from, to, today); }));
@@ -7601,7 +7686,7 @@ async function loadRoom() {
 }
 function viewRoom() {
   if (S.tab === "room") return viewOverview();
-  if (!S.room || Date.now() - S.room.at > 90000) loadRoom();
+  if (!S.room || Date.now() - S.room.at > ROOM_TTL) loadRoom();
   if (!S.room) return `<div data-room>${SKEL}</div>`;
   if (perm("money") && !S.money) loadMoney();
   const card = (t, big, line, cls) => `<div class="srow rcard"><span class="st"><small>${t}</small><b class="rbig ${cls || ""}">${big}</b><span class="rline">${line}</span></span></div>`;
@@ -7694,7 +7779,7 @@ function spark(v, w, h, tg) {
 }
 /* סקירה: טאב ראשון לבעלים עם יותר ממסעדה אחת. מסעדה אחת בכל פעם, מעבר בלי טעינה ובלי קריאה חדשה */
 function viewOverview() {
-  if (!S.room || Date.now() - S.room.at > 90000) loadRoom();
+  if (!S.room || Date.now() - S.room.at > ROOM_TTL) loadRoom();
   const L = roomSites();
   if (!S.room) return `<div data-room class="ov">${SKEL}</div>`;
   const k = L.some((x) => x.k === S.rk) ? S.rk : (L[0] || {}).k, s = S.room.sites[k], here = k === S.site;
@@ -8079,7 +8164,9 @@ function viewSheet() {
     b = mutedSheet(sh);
   } else if (sh.type === "export") {
     const X = [["dishes", "שקילות"], ["book", "מתכונים"], ["receipts", "קבלות ספקים (סכומים)"], ["photos", "תמונות (קובץ להורדה)"]];
-    b = `<h3>מה לכלול בייצוא?</h3><div class="xlist">${X.map(([k, l]) => `<button class="xrow" data-xinc="${k}" aria-pressed="${!!sh.inc[k]}"><span class="xbox">${sh.inc[k] ? "✓" : ""}</span>${l}</button>`).join("")}</div>
+    /* 2.17: חודש אחד (קבלות, תמונות, ימי שירות וזיכויים של החודש) או הכול */
+    const YM = Array.from({ length: 12 }, (_, i) => ymOf(new Date(new Date().getFullYear(), new Date().getMonth() - i, 1)));
+    b = `<h3>מה לכלול בייצוא?</h3><label class="field"><span>חודש</span><select id="xYm" class="fin">${[["", "כל התקופה"], ...YM.map((y) => [y, HMN[+y.slice(5) - 1] + " " + y.slice(0, 4)])].map(([v, l]) => `<option value="${esc(v)}" ${(sh.inc.ym || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label><div class="xlist">${X.map(([k, l]) => `<button class="xrow" data-xinc="${k}" aria-pressed="${!!sh.inc[k]}"><span class="xbox">${sh.inc[k] ? "✓" : ""}</span>${l}</button>`).join("")}</div>
       <div class="sbtns"><button class="btn" id="xGo">ייצוא</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
   } else if (sh.type === "inote") {
     const cur = ((O().itemNotes || {})[sh.k] || "");
@@ -8230,7 +8317,7 @@ function viewApp() {
   const badge = can.produce() ? S.pendingList.length : 0;
   const dl = `${dayName(S.day)} ${ddmm(parse(S.day))}`;
   const LAB_T = { dishes: "שקילת מנות", book: "מתכונים", photos: "קבלות ותמונות" };
-  const CTL_T = { waitlist: "רשימת המתנה", errors: "שגיאות מהטלפונים", bcast: "הודעה לצוות", ideas: "הצעות לשיפור", log: "יומן פעולות", perm: "מי רואה מה", team: "צוות ותפקידים", reports: "מיזו ודוחות", sugg: "מיזו מול ההזמנות", access: "מי נכנס לאיזו מסעדה" };
+  const CTL_T = { errors: "שגיאות מהטלפונים", bcast: "הודעה לצוות", ideas: "הצעות לשיפור", log: "יומן פעולות", perm: "מי רואה מה", team: "צוות ותפקידים", reports: "מיזו ודוחות", sugg: "מיזו מול ההזמנות", access: "מי נכנס לאיזו מסעדה" };
   if (S.tab === "control" && S.ctl === "report") { const r = S.repObj || ((S.ctlData || {}).reps || []).find((x) => x.id === S.rep); CTL_T.report = r ? (REP_K[r.kind] ? `דוח ${REP_K[r.kind][0]}` : "דוח") : "דוח"; }
   const SET_T = { about: "אודות", guide: "מדריך קצר", room: "נתונים", team: "צוות", perm: "אפשרויות לעובדים" };
   const [title, sub] = {
@@ -8373,7 +8460,7 @@ app.addEventListener("submit", (e) => {
   if (e.target.id === "authF") return S.authMode === "signup" ? doSignup(e) : doLogin(e);
   e.preventDefault();
   /* design-next 5d: טופס הפרטים בדף הבית לא נשלח לשום שרת. עם וואטסאפ: נפתחת הודעה עם הפרטים, והמבקר שולח בעצמו */
-  if (e.target.id === "addF") { const n = $("nN").value.trim(), c = $("nC").value, d = parseInt($("nD").value, 10) || 4; const dup = n && items(true).find((x) => String(x.n).trim() === n); if (dup) { toast(dup.active === false ? "כבר יש הכנה בשם הזה (מוסתרת)" : "כבר יש הכנה בשם הזה"); $("nN").focus(); } else if (n) { S.lastCat = c; addItem(n, c, d); $("nN").value = ""; } else { toast("כתבו שם להכנה"); $("nN").focus(); } }
+  if (e.target.id === "addF") { const n = $("nN").value.trim(), c = $("nC").value, d = parseInt($("nD").value, 10) || 4; const dup = n && items(true).find((x) => String(x.n).trim() === n); if (dup) { toast(dup.active === false ? "כבר יש הכנה בשם הזה (מוסתרת)" : "כבר יש הכנה בשם הזה"); $("nN").focus(); } else if (n) { S.lastCat = c; if (addItem(n, c, d)) $("nN").value = ""; /* נחסם (400): השם נשאר בשדה */ } else { toast("כתבו שם להכנה"); $("nN").focus(); } }
   if (e.target.id === "dAddF") addDish($("dN").value);
   if (e.target.id === "askF") askClaude();
   if (e.target.id === "gAskF") groupAsk();
@@ -8594,8 +8681,8 @@ function ptrGo() {
 }
 function ptrRefresh() {
   const t = S.tab;
-  if (t === "room") return loadRoom();
-  if (t === "data") return S.dataBusy ? Promise.resolve() : loadData();
+  if (t === "room") { moneyFull(roomSites().map((x) => x.k)); S.money = null; return loadRoom(); }
+  if (t === "data") { if (S.dataBusy) return Promise.resolve(); moneyFull([S.site]); return loadData(); }
   if (t === "order" || t === "prod") { if (Object.keys(pending).length || Object.keys(approveDraft).length) return flush(); const f = flush(); watchDay(); render(); return f; }
   return Promise.resolve();
 }
@@ -8756,7 +8843,7 @@ app.addEventListener("click", (e) => {
   if (t.id === "toSite") { if (history.state && history.state.mzIn) { history.back(); return; } S.landing = true; render(); jumpTo(0); return; } /* מטופס הכניסה חזרה לדף הבית */
   if (/^lpEnter\d?$/.test(t.id)) { S.landing = false; store("mizo-entered", "1"); try { history.pushState({ mzIn: 1 }, ""); } catch {} render(); jumpTo(0); } /* כפתור "אחורה" חוזר לדף הבית ולא יוצא מהאתר */ /* חושף את טופס ההתחברות הקיים, וזוכר שנכנסו */
   else if (t.id === "swap") { S.authMode = S.authMode === "login" ? "signup" : "login"; S.authErr = ""; render(); }
-  else if (t.id === "logout") { clearTimeout(flushTimer); S.sheet = null; render(); flush().then(runAutoNow).finally(() => signOut(auth)); }
+  else if (t.id === "logout") { clearTimeout(flushTimer); S.sheet = null; render(); document.querySelectorAll("#logout").forEach((b) => (b.disabled = true)); /* סבב 1: הלחיצה נקלטה, גם אם מחכים לשרת כמה שניות */ logout(); }
   else if (t.id === "pmBtn" && can.admin()) { S.pmode = true; S.pmQ = false; S.pmDay = todayKey(); S.sheet = null; S.tab = "prod"; S.set = null; render(); jumpTo(0); keepAwake(true); }
   else if (t.id === "pmExit") { S.pmQ = true; render(); }
   else if (t.id === "pmNo") { S.pmQ = false; render(); }
@@ -8794,7 +8881,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "sDoneOk") confirmDone();
   else if (d.undo) { S.sheet = { type: "undo", k: d.undo }; render(); }
   else if (d.rk) { S.rk = d.rk; render(); }
-  else if (t.id === "repRef") loadRoom();
+  else if (t.id === "repRef") { moneyFull(roomSites().map((x) => x.k)); S.money = null; loadRoom(); }
   else if (d.repdel) { const [k, id] = d.repdel.split("|"); S.sheet = { type: "repdel", k, id }; render(); }
   else if (t.id === "repDelGo" && sh && sh.type === "repdel") delReport(sh.k, sh.id);
   else if (t.id === "sUndoOk") { const un = itemBy(sh.k).n; setProd(sh.k, { done: false }).then((ok) => { if (ok) toast(`${un} חזר לרשימה`); }); if (S.hold) S.hold.keys.delete(sh.k); S.sheet = null; render(); }
@@ -8937,7 +9024,7 @@ app.addEventListener("click", (e) => {
     const w = ws.data(); tx.delete(wref);
     if (w && w.k && +w.qty > 0 && /^\d{4}-\d{2}-\d{2}$/.test(w.day || "")) tx.set(doc(db, CP("orders"), w.day), { waste: { [w.k]: increment(-w.qty) } }, { merge: true });
   }).then(() => {
-    S.sugg = {}; S.data.waste = S.data.waste.filter((w) => w.id !== wid); render(); toast("נמחק"); }).catch(() => toast("לא נמחק")); }); }
+    suggClear(); S.data.waste = S.data.waste.filter((w) => w.id !== wid); render(); toast("נמחק"); }).catch(() => toast("לא נמחק")); }); }
   else if (t.id === "advBtn") { S.adv = !S.adv; render(); }
   else if (d.dsec) { S.dsec = S.dsec || {}; S.dsec[d.dsec] = !S.dsec[d.dsec]; render(); }
   else if (t.id === "histAll") { S.histAll = true; render(); }
@@ -8952,7 +9039,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "expText" && !feat("exportPick")) copyText();
   else if (t.id === "expText") { S.sheet = { type: "export", inc: { dishes: true, book: true, receipts: true, photos: false } }; render(); }
   else if (d.xinc) { sh.inc[d.xinc] = !sh.inc[d.xinc]; render(); }
-  else if (t.id === "xGo") runExport();
+  else if (t.id === "xGo") { const y = $("xYm"); if (y && S.sheet) S.sheet.inc.ym = /^\d{4}-\d{2}$/.test(y.value) ? y.value : ""; runExport(); }
   else if (d.lab) { S.lab = d.lab; render(); }
   else if (t.id === "bNew") openRecipeEdit(null);
   else if (d.bcf != null) { S.bcf = d.bcf; render(); }
@@ -8968,7 +9055,7 @@ app.addEventListener("click", (e) => {
   else if (d.recat && S.re) { S.re.r.cat = d.recat; render(); }
   else if (t.id === "reSave" && S.re) saveRecipe();
   else if (t.id === "reCancel" && S.re) { if (reDirty()) reLeave(); else { S.re = null; S.enter = true; render(); jumpTo(0); } }
-  else if (t.id === "reDel" && S.re && S.re.id) { const id = S.re.id; ask({ t: `למחוק את "${(S.book[id] || {}).n}"?`, ok: "מחיקה", danger: true }).then((ok) => { if (ok) deleteDoc(doc(db, CP("recipes"), id)).then(() => { delete S.book[id]; S.re = null; S.rv = null; render(); toast("נמחק"); }).catch(() => toast("לא נמחק")); }); }
+  else if (t.id === "reDel" && S.re && S.re.id) { const id = S.re.id; ask({ t: `למחוק את "${(S.book[id] || {}).n}"?`, ok: "מחיקה", danger: true }).then((ok) => { if (ok) deleteDoc(doc(db, CP("recipes"), id)).then(() => { if ((S.book[id] || {}).hasPhoto) deleteDoc(doc(db, CP("recipePhotos"), id)).catch(() => {}); delete S.book[id]; S.re = null; S.rv = null; render(); toast("נמחק"); }).catch(() => toast("לא נמחק")); }); }
   else if (d.pflt) { S.pf = d.pflt; render(); }
   else if (t.id === "pMore") { S.pMore = true; render(); }
   else if (t.id === "pOld") { if (!S.pOldBusy) { S.pOldBusy = true; render(); loadPhotos(true).finally(() => { S.pOldBusy = false; render(); }); } }
@@ -9011,6 +9098,7 @@ app.addEventListener("change", (e) => {
   if (e.target.id === "cAgree") { S.cAgree = e.target.checked; render(); return; }
   const t = e.target;
   if (t.id === "fileR" || t.id === "fileP") { pickPhotos(t.files, t.id === "fileR" ? "r" : "p"); t.value = ""; return; }
+  if (t.id === "xYm" && S.sheet && S.sheet.inc) { S.sheet.inc.ym = /^\d{4}-\d{2}$/.test(t.value) ? t.value : ""; return; } /* 2.17: החודש נשמר גם כשמסמנים עוד שורה בגיליון */
   if (t.id === "fileRc") { const f = t.files && t.files[0]; t.value = ""; if (f) recipeFromPhoto(f); return; }
   if (t.id === "fileTabit") { const f = t.files && t.files[0]; t.value = ""; if (f) uploadTabit(f); return; }
   if (t.id === "fileZ") { const f = t.files && t.files[0]; t.value = ""; if (f) saveZ(f); return; }

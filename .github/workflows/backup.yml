@@ -31,8 +31,10 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MIZO }}
           BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
           READS_HARD: ${{ vars.READS_HARD }}  # 2.16.5: ריק = 45000. הגיבוי לא מתחיל אם יעבור את תקרת הקריאות היומית
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}  # 2.17: עותק שני ב-Cloud Storage של הפרויקט (משתנה, לא סוד). ריק = רק הקובץ כאן
         run: node backup.mjs "mizo-backup-$(date -u +%F).enc"
       - name: Save for 30 days
+        if: ${{ !cancelled() }}  # 2.17: גם כשהעותק השני נכשל (קוד 4) הגיבוי הראשי נשמר כאן
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mizo-backup-${{ github.run_id }}

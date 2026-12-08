@@ -68,6 +68,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}  # מזהה החשבון ב-Cloudflare (לא סוד). ריק = כבוי
           READS_SOFT: ${{ vars.READS_SOFT }}  # 2.16.5 תקציב קריאות Firestore ליום. ריק = 35000 (מעליו: רק התראות הזמנות ותזכורות)
           READS_HARD: ${{ vars.READS_HARD }}  # ריק = 45000 (מעליו: רק בדיקת הזמנה חדשה)
+          PHOTO_SHRINK: ${{ vars.PHOTO_SHRINK }}  # 2.17: ריק = כבוי. 1 = הקטנת תמונות קבלות מעל 90 יום (לא הפיך; רק אחרי החלטה של גדי)
           SCAN_COLD_MIN: ${{ vars.SCAN_COLD_MIN }}  # ריק = 12: במסעדה שקטה ריצה מלאה פעם ב-12 דקות
         run: node notify.mjs
       - name: Keep schedule alive

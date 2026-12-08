@@ -28,23 +28,29 @@ export function dec(v, T = {}) {
 
 // ייצוא: כל האוספים, כולל תת-אוספים ומסמכים "ריקים" שיש להם תת-אוספים (כמו sites/jaco)
 // stat (לא חובה): stat.reads = כמה קריאות Firestore הגיבוי עלה (מסמכים + רשימות מסמכים + רשימות תת-אוספים) — למונה היומי
-export async function exportAll(db, stat) {
+// 2.17: deep=false (הגיבוי הלילי הרגיל) = לפי מבנה המסד שהחוקים מתירים: אוספים בשורש, ו-sites/<מפתח>/<אוסף>/<מסמך> בלבד.
+//   קריאה אחת לכל מסמך (במקום 3: מסמך + רשימת מסמכים + בדיקת תת-אוספים לכל מסמך). deep=true (ברירת המחדל כאן, ופעם בחודש בגיבוי) = הסריקה המלאה כמו קודם
+export const NESTED = ["sites"];
+export async function exportAll(db, stat, { deep = true } = {}) {
   const docs = {}, cnt = (n) => { if (stat) stat.reads = (stat.reads || 0) + n; };
-  async function walk(col) {
+  async function walk(col, sub) {
     const snap = await col.get(), seen = new Set(); cnt(Math.max(1, snap.docs.length));
     for (const d of snap.docs) { docs[d.ref.path] = enc(d.data()); seen.add(d.ref.path); }
+    if (!deep && !sub) return;
     const hasList = typeof col.listDocuments === "function", refs = hasList ? await col.listDocuments() : snap.docs.map((d) => d.ref); if (hasList) cnt(Math.max(1, refs.length));
-    for (const r of refs) { cnt(1); for (const sub of await r.listCollections()) await walk(sub); }
+    for (const r of refs) { cnt(1); for (const c of await r.listCollections()) await walk(c, false); }
   }
   cnt(1);
-  for (const col of await db.listCollections()) await walk(col);
-  return { v: 1, at: new Date().toISOString(), n: Object.keys(docs).length, docs };
+  for (const col of await db.listCollections()) await walk(col, !deep && NESTED.includes(col.id));
+  return { v: 1, at: new Date().toISOString(), n: Object.keys(docs).length, deep: !!deep, docs };
 }
 // המונה היומי של קריאות Firestore (meta/srv, גם ב-notify.mjs וב-sites.mjs): שדה לכל יום בשעון האוקיינוס השקט — שם המכסה החינמית מתאפסת
 export const usageKey = (ms = Date.now()) => "r" + new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(ms)).replace(/-/g, "");
 /* לפני הגיבוי: כמה קריאות כבר נעשו היום + כמה הגיבוי צפוי לעלות (לפי הגיבוי הקודם; בלי מידע = 0, לא חוסמים). מעל התקרה = לא מתחילים */
-export function budgetCheck(srv, last, hard = 45000, now = Date.now()) {
-  const used = +((srv || {})[usageKey(now)]) || 0, est = +((last || {}).reads) > 0 ? Math.round(+last.reads * 1.1) : +((last || {}).n) > 0 ? +last.n * 3 : 0;
+export function budgetCheck(srv, last, hard = 45000, now = Date.now(), deep = true) {
+  /* 2.17: גיבוי מהיר ≈ קריאה למסמך, סריקה מלאה (deep) ≈ 3. לסריקה מלאה: לא פחות מ-3 למסמך גם אם הקודם היה מהיר */
+  const L = last || {}, used = +((srv || {})[usageKey(now)]) || 0, r = +L.reads > 0 ? Math.round(+L.reads * 1.1) : 0, n3 = +L.n > 0 ? +L.n * 3 : 0;
+  const est = deep ? Math.max(r, n3) : r || (+L.n > 0 ? Math.round(+L.n * 1.1) : 0);
   return { ok: used + est <= hard, used, est, hard };
 }
 

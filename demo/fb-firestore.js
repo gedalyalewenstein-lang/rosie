@@ -21,6 +21,7 @@ export function onSnapshot(ref,a,b){const next=typeof a==="function"?a:b;const s
 function merge(a,b){for(const k in b){if(b[k]&&b[k].__op==="del"){delete a[k];continue}const sp=__apply(a[k],b[k]);if(sp!==undefined){a[k]=sp;continue}if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])&&!b[k].__op&&a[k]&&typeof a[k]==="object"&&!Array.isArray(a[k]))merge(a[k],b[k]);else if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){a[k]=merge({},b[k])}else a[k]=JSON.parse(JSON.stringify(b[k]))}return a}
 export async function setDoc(ref,data,opt){ __validate(data,false,ref.path); if(opt&&opt.merge)store[ref.path]=merge(store[ref.path]||{},data); else store[ref.path]=JSON.parse(JSON.stringify(data)); setTimeout(emit,0); fakeServer(ref.path)}
 export async function getDoc(ref){ if(/^photoData\//.test(ref.path)&&!store[ref.path]&&window.__DEMO_IMG){const img=window.__DEMO_IMG(ref.path.split("/")[1]); if(img) store[ref.path]={img};} return snapDoc(ref.path)}
+export async function getDocsFromCache(ref){return {docs:colDocs(ref)}}
 export async function getDocs(ref){return {docs:colDocs(ref)}}
 export async function deleteDoc(ref){delete store[ref.path];setTimeout(emit,0)}
 export async function updateDoc(ref,data){ __validate(data,false,ref.path);store[ref.path]=Object.assign(store[ref.path]||{},JSON.parse(JSON.stringify(data)));setTimeout(emit,0)}
