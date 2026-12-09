@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-svAC0J5yMMCO4JgxxT9gbI4FN7u1g70b76veLygnS2w=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-+ijRtLiDNmJsEomdTCFVe2Nrma2ClCYOpuwhE+/yxY4=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Secular+One&display=swap" media="print" onload="this.media='all'">
 <meta name="generator" content="mizo">
-<script src="demo-data.js?v=2.18.0"></script>
+<script src="demo-data.js?v=2.18.1"></script>
 <script>(function(){var K="mizo-rec";function ss(f){try{return f()}catch(e){return null}}
 function show(auto){if(document.getElementById("mzrec"))return;var d=document.createElement("div");d.id="mzrec";d.setAttribute("role","alert");d.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif;background:#000;color:#F5F5F7";
 d.innerHTML=auto?"<b>מעדכנים גרסה…</b>":"<b>לא הצלחנו לעדכן אוטומטית</b><button type=button style=\"font:inherit;padding:12px 24px;border-radius:12px;border:0;background:#3DDC97;color:#000\">רענון</button>";
@@ -154,6 +154,7 @@ button{font-family:inherit}
 .banner > span:first-of-type{flex:1;min-width:180px;font-size:15px}
 .banner i{font-style:normal;font-weight:700;color:var(--warn);font-size:13px}
 .banner.warn > svg{color:var(--warn)}
+.banner .bx{order:2;flex:0 0 auto;width:44px;height:44px;margin:-10px -8px;border:0;background:none;color:inherit;font:inherit;font-size:16px;opacity:.7;cursor:pointer;border-radius:12px}
 button.banner{cursor:pointer}
 .banner.ok > svg{color:var(--ok)} 
 .banner.info{background:var(--info-soft)} .banner.info > svg{color:var(--info)}
@@ -3553,13 +3554,13 @@ button.hm-card{cursor:pointer}
 <div id="app"><div class="splash"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { initializeApp } from "./fb-app.js?v=2.18.0";
+import { initializeApp } from "./fb-app.js?v=2.18.1";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser as deleteAuthUser }
-  from "./fb-auth.js?v=2.18.0";
+  from "./fb-auth.js?v=2.18.1";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc as _setDoc, getDoc, getDocs, getDocsFromCache, updateDoc as _updateDoc, deleteDoc as _deleteDoc, query, where, orderBy, limit, documentId, serverTimestamp, runTransaction as _runTransaction, writeBatch, arrayUnion, increment, deleteField, waitForPendingWrites }
-  from "./fb-firestore.js?v=2.18.0";
+  from "./fb-firestore.js?v=2.18.1";
 import { getMessaging, getToken, onMessage, isSupported }
-  from "./fb-messaging.js?v=2.18.0";
+  from "./fb-messaging.js?v=2.18.1";
 
 // הפרויקט החדש של מיזו (עוד לא פעיל, עד המעבר). בנייה: python3 build.py --project mizo
 // הגדרות לקוח ציבוריות של Firebase (לא סוד). בלי Analytics
@@ -5827,11 +5828,30 @@ function viewSnap() {
     ${grp([...(mySites().length > 1 ? [row({ id: "siteSw", icon: ICB("var(--acc)", IC.users), t: "החלפת מסעדה", v: esc(siteOf(S.site).f), chev: true })] : []), lang])}
     <div class="grp"><button class="srow center" id="logout"><b class="danger">יציאה מהחשבון</b></button></div></main>`;
 }
+/* מצב הייצור במילה אחת למסעדה (איתן 9.12): "בייצור 2/5" / "מוכן למשלוח". "" = עוד לא התחילו (נשאר "אושרה") */
+function prodWord(o) {
+  if (o.status !== "approved" || !hasApproved(o) || !S.prod) return "";
+  const list = items(true).filter((it) => prodQty(it.k) > 0), dn = list.filter((it) => isDone(it.k)).length;
+  if (!list.length || !dn) return "";
+  return dn === list.length ? "מוכן למשלוח" : `בייצור ${dn}/${list.length}`;
+}
+/* הודעת "נדחתה" מוצגת פעם אחת למזמין (איתן 9.12): בפעם הראשונה נרשמת בטלפון ונשארת עד יציאה מהמסך או ✕; אחר כך לא חוזרת */
+const RJ_K = "mz-rj";
+function rjShow(o) {
+  const k = S.site + "|" + S.day, at = +o.rejected.at || 0; S.rjNow = S.rjNow || {};
+  if (S.rjNow[k] === at) return true;
+  if (S.rjNow[k] === -at) return false;
+  let m = {}; try { m = JSON.parse(localStorage.getItem(RJ_K) || "{}") || {}; } catch (e) {}
+  if (m[k] === at) return false;
+  m[k] = at; try { const ks = Object.keys(m); if (ks.length > 60) delete m[ks[0]]; localStorage.setItem(RJ_K, JSON.stringify(m)); } catch (e) {}
+  S.rjNow[k] = at; return true;
+}
 function orderPill(o, forProd) {
   const cut = cutoffFor(S.day), left = cut.getTime() - Date.now();
   if (o.movedTo && !sum(o.items) && !(o.approved && sum(o.approved) > 0 && o.status === "approved")) return `<span class="pill">הועברה ל${dayName(o.movedTo)} ${ddmm(parse(o.movedTo))}</span>`;
   if (o.status === "cancelled") return `<span class="pill bad">בוטלה${o.cancelled && o.cancelled.by ? " · " + esc(whoN(o.cancelled.by)) : ""}</span>`;
   if (o.status === "rejected") return `<span class="pill bad">נדחתה${o.rejected && o.rejected.by ? " · " + esc(whoN(o.rejected.by)) : ""}</span>`;
+  if (o.status === "approved" && !forProd && !isDirty() && prodWord(o)) return `<span class="pill ok">${prodWord(o)} ✓</span>`;
   if (o.status === "approved" && !(forProd ? false : isDirty())) return `<span class="pill ok">אושרה ✓ ${hm(o.approvedAt)}${o.approvedBy ? " · " + esc(whoN(o.approvedBy)) : ""}</span>`;
   if (o.status === "approved") return `<span class="pill warn">יש שינויים שלא נשלחו</span>`;
   if (o.status === "pending") return `<span class="pill warn">${o.isChange ? "בקשת שינוי" : "נשלחה"} ${hm(o.sentAt)} · ממתינה לאישור</span>`;
@@ -5948,7 +5968,7 @@ function viewOrder() {
   const ordT = S.day === dkey(addDays(new Date(), 1)) ? "הזמנה למחר" : `הזמנה ל${DN[parse(S.day).getDay()]}`;
   h += (isToday ? "" : (rc ? dHead("המשלוח של היום") : "") + rc) + dHead(isToday ? "המשלוח של היום" : `${ordT}${nBox ? ` · ${plN(nBox, "קופסאות")}` : ""}`) + statusLine(false) + (isToday ? rc : "") + (!isToday ? shortBanner(S.prod, `במשלוח ${dayName(S.day)}`) : ""); /* כרטיס המצב ראשון; באנר רק כשיש מה לעשות */
   if (S.order === null || !S.catalog) return h + SKEL;
-  if (o.rejected && o.rejected.at > (o.sentAt || 0)) h += `<div class="banner bad"><span><b>${o.rejected.change ? "בקשת השינוי נדחתה" : "ההזמנה נדחתה"}${o.rejected.by ? " ע״י " + esc(whoN(o.rejected.by)) : ""}${o.rejected.note ? ":" : ""}</b> ${esc(o.rejected.note || "")}${o.rejected.change ? "" : "<br><small>אפשר לתקן ולשלוח שוב.</small>"}</span></div>`;
+  if (o.rejected && o.rejected.at > (o.sentAt || 0) && rjShow(o)) h += `<div class="banner bad"><button class="bx" type="button" data-rjx="1" aria-label="סגירה">✕</button><span><b>${o.rejected.change ? "בקשת השינוי נדחתה" : "ההזמנה נדחתה"}${o.rejected.by ? " ע״י " + esc(whoN(o.rejected.by)) : ""}${o.rejected.note ? ":" : ""}</b> ${esc(o.rejected.note || "")}${o.rejected.change ? "" : "<br><small>אפשר לתקן ולשלוח שוב.</small>"}</span></div>`;
   const adj = o.status === "approved" && !isDirty() && Array.isArray(o.adjusted) ? o.adjusted : [];
   if (adj.length) h += `<div class="banner info"><span><b>המטבח עדכן כמויות באישור:</b> ${adj.map(chg).map(({ k, f, t }) => `${esc(itemBy(k).n)} ${num(t)} (ביקשתם ${num(f)})`).join(" · ")}</span></div>`;
   const sg = S.sugg[S.day];
@@ -7187,7 +7207,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.0";
+const APP_VER = "2.18.1";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -9200,7 +9220,7 @@ function barHtml() {
   if (o.status === "rejected") label = "שלח שוב";
   else if (o.status === "cancelled" && !dirty) { label = "בוטלה"; dis = true; }
   else if (o.sentAt && dirty && (o.status === "approved" || o.status === "pending")) { label = "שולח עדכון…"; dis = true; }
-  else if (o.sentAt && !dirty) { label = o.status === "approved" ? "אושרה" : "ממתינה לאישור"; dis = true; st = o.status === "approved" ? "ok" : "wait"; } /* סטטוס: שורה שקטה ולא כפתור אפור */
+  else if (o.sentAt && !dirty) { label = o.status === "approved" ? prodWord(o) || "אושרה" : "ממתינה לאישור"; dis = true; st = o.status === "approved" ? "ok" : "wait"; } /* סטטוס: שורה שקטה ולא כפתור אפור */
   if (S.sendWait) dis = true; /* שליחה בדרך */
   const shN = o.sentAt && !dirty && hasApproved(o) ? shortTot(S.prod) : 0;
   /* ריק: בלי "0 קופסאות" (כרטיס המצב כבר אומר "עוד לא נשלחה") */
@@ -9959,6 +9979,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "aiqSend" && aiqOn()) aiqSend();
   else if (d.myaskdel) { S.myAsks = (S.myAsks || []).filter((a) => a.id !== d.myaskdel); render(); deleteDoc(doc(db, CP("asks"), d.myaskdel)).catch(() => toast("לא נמחק")); }
   else if (t.id === "toolsBtn" && homeOn()) { S.sheet = { type: "tools" }; render(); } /* v2 מגירת כלים */
+  else if (d.rjx) { const o = O(); S.rjNow = S.rjNow || {}; if (o.rejected) S.rjNow[S.site + "|" + S.day] = -(+o.rejected.at || 0); render(); }
   else if (d.hcam && fn("snap") && perm("photos")) { S.sheet = null; render(); try { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.setAttribute("capture", "environment"); i.onchange = () => { if (i.files && i.files.length) pickPhotos(i.files, "r"); }; i.click(); } catch (er) {} } /* טבח: מצלם ונשאר במקום ("נשמר") */
   else if (d.hgo) { S.sheet = null; S.prevTab = S.tab; S.enter = true; if (d.hgo === "team" && mgrTeamOn()) { S.tab = "settings"; S.set = "team"; } else if (d.hgo === "room" && ovOn()) S.tab = "room"; else if (d.hgo === "ctl" && can.group()) { S.tab = "control"; S.ctl = null; S.repObj = null; if (can.owner()) loadCtl(); loadGroup(true); } render(); jumpTo(0); }
   else if (d.tool) { S.sheet = null; S.prevTab = S.tab; S.tab = "dishes"; S.lab = d.tool; S.rv = null; S.re = null; S.enter = true; render(); jumpTo(0);
