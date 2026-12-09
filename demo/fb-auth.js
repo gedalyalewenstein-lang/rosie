@@ -9,6 +9,7 @@ window.__demoLogin=demoLogin;
 export async function signInWithEmailAndPassword(){ demoLogin("chef"); return {user:cur} }
 export async function createUserWithEmailAndPassword(){ demoLogin("chef"); return {user:cur} }
 export async function signOut(){ try{sessionStorage.removeItem("mizo-demo-role")}catch(e){} location.reload(); }
+export async function deleteUser(){ /* v2 "ביטול הרשמה": בדמו אין חשבונות אמיתיים */ }
 export const EmailAuthProvider={credential:()=>({})};
 export async function reauthenticateWithCredential(){return {}}
 export async function updatePassword(){}
