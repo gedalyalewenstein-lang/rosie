@@ -1,5 +1,5 @@
 /* דמו מיזו: מסד נתונים בזיכרון של הדפדפן */
-try { if (sessionStorage.getItem("mizo-demo-role") !== "group") sessionStorage.setItem("rosie-site", "rosie"); } catch (e) {}
+try { if (sessionStorage.getItem("mizo-demo-role") !== "group") sessionStorage.setItem("mzdemo-rosie-site", "rosie"); } catch (e) {}
 /* דמו מיזו: Firestore בזיכרון של הדפדפן, נטען מהנתונים הבדויים. שום דבר לא יוצא מהטלפון */
 const store=JSON.parse(JSON.stringify(window.__DEMO_SEED||{})); const subs=[];
 window.__store=store;

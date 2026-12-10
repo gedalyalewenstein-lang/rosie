@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-rVKO39gWVFSISSHAcdiqfMHfkLLjcOLi71hzmVS816Q=' 'sha256-+ijRtLiDNmJsEomdTCFVe2Nrma2ClCYOpuwhE+/yxY4=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-s/aSkRHHE9oVQ1cnLGHeP8u2mVJcThgkPAovj3qA/yo=' 'sha256-XPfSdISnsHE+uNBuHPUXqCWSYTHDWkRg7oSYkCmE4w0=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -42,12 +42,12 @@
 <meta name="twitter:title" content="מיזו · דמו חי לניהול מטבח">
 <meta name="twitter:description" content="דמו חי של מיזו על מסעדה לדוגמה: מתכונים, הזמנות לייצור, קבלות ו-Food cost לכל מנה, ישר בדפדפן.">
 <meta name="twitter:image" content="https://mizoik.co.il/site/og.png">
-<link rel="apple-touch-icon" href="../icon-180.png">
-<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png?v=2">
+<link rel="icon" href="../icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Secular+One&display=swap" media="print" onload="this.media='all'">
 <meta name="generator" content="mizo">
-<script src="demo-data.js?v=2.18.1"></script>
+<script src="demo-data.js?v=2.18.2"></script>
 <script>(function(){var K="mizo-rec";function ss(f){try{return f()}catch(e){return null}}
 function show(auto){if(document.getElementById("mzrec"))return;var d=document.createElement("div");d.id="mzrec";d.setAttribute("role","alert");d.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif;background:#000;color:#F5F5F7";
 d.innerHTML=auto?"<b>מעדכנים גרסה…</b>":"<b>לא הצלחנו לעדכן אוטומטית</b><button type=button style=\"font:inherit;padding:12px 24px;border-radius:12px;border:0;background:#3DDC97;color:#000\">רענון</button>";
@@ -987,6 +987,7 @@ body.grpb .glow{display:none}
 .auth.grp .sub{margin-top:8px}
 .auth.grp .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .auth.grp .splash{min-height:60vh;display:grid;place-items:center}
+.spl-stuck{display:grid;gap:12px;justify-items:center;max-width:320px;padding:0 16px;text-align:center}.spl-stuck .sub{margin:0;color:var(--mute);font-size:15px}.spl-stuck .btn{min-height:44px;padding:0 24px}
 .about .jsign{margin-bottom:8px}
 #intro .in-sign{animation:rise .6s .1s both}
 #intro:has(.in-sign){background:var(--bg)}
@@ -2606,7 +2607,7 @@ body:has(#app > .sheet) .toast.show,body.has-bar:has(#app > .sheet) .toast.show{
    חריג גופן אחד (מתועד בראש הקובץ): .lp-huge, הספרה הגדולה של "למה זה שונה" */
 .auth.grp:has(.lp){padding:0;overflow:visible;overflow-x:clip} /* clip ולא hidden: אחרת sticky לא נדבק */
 .lp{position:relative;width:100%;color:var(--label);text-align:start;font-size:17px;line-height:1.55}
-.lp>*:not(.lp-fx):not(.lp-prog):not(.lpn-nav){position:relative;z-index:1}
+.lp>*:not(.lp-fx):not(.lp-prog):not(.lpn-nav):not(.lpn-m){position:relative;z-index:1}
 .lp :where(a){color:inherit;text-decoration:none}
 .lp :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .lp h1,.lp h2,.lp h3{font-family:var(--ui);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0;color:var(--label);text-wrap:balance}
@@ -3061,8 +3062,6 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 @media (prefers-reduced-motion:no-preference){.lp .lpn-lib,.lp .lpn-nav .lp-enter,.lp .lpn-go{transition:transform 120ms var(--ease)}.lp .lpn-lib:active,.lp .lpn-nav .lp-enter:active,.lp .lpn-go:active{transform:scale(.97)}}
 @media(max-width:479px){.lpn-nav{gap:4px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:12px}.lp .lpn-go{padding-inline:16px}}
 @media(max-width:400px){.lpn-nav{padding-inline-start:12px}.lpn-nav .lp-logo .mzw{font-size:26px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:8px;font:var(--f-foot);font-weight:600}.lp .lpn-go{padding-inline:12px;font:600 13px/16px var(--ui)}}
-@media(max-width:349px){.lp .lpn-lib{display:none}}
-@media(max-width:479px){.lp-me .lpn-lib{display:none}}
 .lpn-libs{display:grid;gap:12px;padding-block:96px 0}
 .lpn-libs h2{font:var(--f-large);letter-spacing:-.4px}
 .lpn-libs .lp-lead{margin:0}
@@ -3365,7 +3364,26 @@ body.has-tmini main::after{content:"";display:block;height:32px}
 .ent-bioic svg{width:40px;height:40px;stroke:#38E0A0;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="light"] .ent-bioic svg{stroke:#0A6B48}
 .lp .lpn-staff{display:inline-flex;align-items:center;height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:inherit;font:600 15px/20px var(--ui);white-space:nowrap;cursor:pointer}
-@media(max-width:479px){.lp .lpn-navr .lpn-lib{display:none}}
+/* טלפון (עד 599px): סרגל בשתי שורות. שורה 1 = לוגו + "כניסת צוות" (קבועה למעלה), שורה 2 = ספרייה · כלים · דמו (נגללת עם הדף). מחשב: כמוסה אחת כמו תמיד */
+.lpn-m{display:none}
+@media (max-width:599px){
+  .lpn-nav{display:none}
+  .lpn-m{display:block}
+  .lpn-m1{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:720px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:16px 6px;border-radius:999px;color:#F2F2F7;background:rgba(22,22,24,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35)}
+  .lpn-m1 .lp-logo,.lpn-m1 .lp-logo .mzw{color:#F2F2F7}.lpn-m1 .lp-logo .mzw{font-size:28px}.lpn-m1 .mzi::after{background:#7FCBA8}
+  .lpn-m1 .lpn-staff{display:inline-flex;align-items:center;justify-content:center;height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#F2F2F7;font:600 15px/20px var(--ui);white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lpn-m2{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 12px 4px}
+  .lpn-b{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding-inline:8px;border-radius:999px;color:#F2F2F7;background:rgba(22,22,24,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.25);font:600 15px/20px var(--ui);white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .lpn-b-go{background:#38E0A0;color:#04170E;box-shadow:none}
+  .lpn-b[aria-current="page"]{background:rgba(60,60,64,.9);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .lpn-m a:focus-visible{outline:2px solid #7FCBA8;outline-offset:2px}
+}
+/* בהיר: זכוכית בהירה, גבול עדין וטקסט כהה. "דמו" נשאר מנטה */
+:root[data-theme="light"] .lpn-m1,:root[data-theme="light"] .lpn-b:not(.lpn-b-go){background:rgba(255,255,255,.72);color:#1C1C1E;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),0 6px 20px rgba(0,0,0,.08)}
+:root[data-theme="light"] .lpn-m1 .lp-logo,:root[data-theme="light"] .lpn-m1 .lp-logo .mzw{color:#1C1C1E}
+:root[data-theme="light"] .lpn-m1 .mzi::after{background:#0A6B48}
+:root[data-theme="light"] .lpn-m1 .lpn-staff{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18);color:#1C1C1E}
+:root[data-theme="light"] .lpn-b[aria-current="page"]{background:rgba(255,255,255,.95)}
 /* צוות (S2) והגדרות מסעדה (S4) */
 .list .row.pwqr .nm small.pwqs{display:block!important;color:var(--mute)}
 .tmuh{display:flex;align-items:center;gap:12px;margin:8px 0 4px}.tmuh .nm b{display:block;font-size:17px}.tmuh .nm small{color:var(--mute)}
@@ -3463,7 +3481,7 @@ button.hm-card{cursor:pointer}
 <body>
 <div id="mzw" role="dialog" aria-label="mizo דמו">
   <div class="mzw-in">
-    <nav class="mzw-nav" aria-label="מיזו"><span class="mzw-logo" dir="ltr" role="img" aria-label="mizo">m<span class="mzi">ı</span>zo</span><span class="mzw-navr"><a class="mzw-enter" href="../#in">כניסה</a><a class="mzw-go" href="../">לראות את מיזו</a></span></nav>
+    <nav class="mzw-nav" aria-label="מיזו"><span class="mzw-logo" dir="ltr" role="img" aria-label="mizo">m<span class="mzi">ı</span>zo</span><span class="mzw-navr"><a class="mzw-enter" href="../#in">כניסה</a><a class="mzw-go" href="../#home">לדף הבית</a></span></nav>
     <div class="mzw-hero"><span class="lp-ecl mz-ecl" aria-hidden="true"><b class="lp-ec-up"><i class="lp-ec-r"></i><i class="lp-ec-h"></i></b><i class="lp-ec-d"></i></span><span class="mzw-tag">דמו חי</span></div>
     <h1>מהליין לייצור,<br>ומהקבלות ל־Food cost.</h1>
     <p class="mzw-sub">מסעדה בדויה עם כמה חודשים של נתונים. כל המספרים כאן הם נתוני דמו.</p>
@@ -3531,6 +3549,9 @@ button.hm-card{cursor:pointer}
 @media (prefers-reduced-transparency:reduce){.mzw-nav{background:#1C1C1E;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .demo-pill{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;background:rgba(7,9,10,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:#F2F5F3;border:.5px solid rgba(127,203,168,.45);border-radius:999px;padding:12px;font:600 12px/1 -apple-system,system-ui,sans-serif;cursor:pointer;max-width:96px;white-space:nowrap}
 .demo-pill::before{content:"";position:absolute;inset:-4px 0} /* יעד מגע 44 */
+/* בתוך תפקיד: "לדף הבית" בפינה הפנויה של השורה העליונה (צד ההתחלה), באותו סגנון כמו "דברו איתנו". מתפנה בגלילה ובמסכי משנה */
+.demo-home{position:fixed;z-index:60;top:calc(16px + env(safe-area-inset-top,0px));right:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font:600 13px/1 -apple-system,system-ui,sans-serif;text-decoration:none;color:var(--ink,#F2F5F3);background:color-mix(in srgb,var(--paper,#1C1C1E) 86%,transparent);box-shadow:0 0 0 .5px var(--line,rgba(255,255,255,.2));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:opacity 250ms cubic-bezier(.32,.72,0,1)}
+body.scrolled .demo-home,body:has(.navback) .demo-home,body:has(#scrim) .demo-home,body:has(#mzw:not(.out)) .demo-home{opacity:0;pointer-events:none}
 .demo-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7FCBA8;margin-inline-end:8px;vertical-align:middle}
 </style>
 <script>
@@ -3539,7 +3560,7 @@ button.hm-card{cursor:pointer}
   if(S.fcM!=null){document.getElementById("mzRec").textContent=((window.__DEMO_FC8||{}).rosie||{}).rec8||S.receipts;document.getElementById("mzShort").textContent=S.short||0}
   var wa=el.querySelector(".mzw-wa");window.__DEMO_WA=wa?wa.href:"";
   var role=null;try{role=sessionStorage.getItem("mizo-demo-role")}catch(e){}
-  function pill(){if(document.querySelector(".demo-pill"))return;var b=document.createElement("button");b.className="demo-pill";b.innerHTML="<i></i>דמו · תפקיד";b.setAttribute("aria-label","דמו · החלפת תפקיד");b.onclick=function(){try{sessionStorage.removeItem("mizo-demo-role")}catch(e){}location.reload()};document.body.appendChild(b);if(window.__DEMO_WA&&!document.querySelector(".demo-wa")){var w=document.createElement("a");w.className="demo-wa";w.href=window.__DEMO_WA;w.target="_blank";w.rel="noopener";w.textContent="דברו איתנו";w.setAttribute("aria-label","דברו איתנו בוואטסאפ");document.body.appendChild(w)}}
+  function pill(){if(document.querySelector(".demo-pill"))return;var b=document.createElement("button");b.className="demo-pill";b.innerHTML="<i></i>דמו · תפקיד";b.setAttribute("aria-label","דמו · החלפת תפקיד");b.onclick=function(){try{sessionStorage.removeItem("mizo-demo-role")}catch(e){}location.reload()};document.body.appendChild(b);if(window.__DEMO_WA&&!document.querySelector(".demo-wa")){var w=document.createElement("a");w.className="demo-wa";w.href=window.__DEMO_WA;w.target="_blank";w.rel="noopener";w.textContent="דברו איתנו";w.setAttribute("aria-label","דברו איתנו בוואטסאפ");document.body.appendChild(w)}if(!document.querySelector(".demo-home")){var h=document.createElement("a");h.className="demo-home";h.href="../#home";h.textContent="לדף הבית";document.body.appendChild(h)}}
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#demoRole")){try{sessionStorage.removeItem("mizo-demo-role")}catch(x){}location.reload()}},true);
   if(role){el.remove();pill();return}
   var nameInp=document.getElementById("mzwName"), card=el.querySelector(".mzw-cardh b");
@@ -3547,20 +3568,20 @@ button.hm-card{cursor:pointer}
   if(nameInp)nameInp.addEventListener("input",function(){if(card)card.textContent=(nameInp.value.replace(/[<>]/g,"").trim()||"בית לבנה")});
   el.addEventListener("click",function(e){var b=e.target.closest("[data-demo]");if(!b)return;var r=b.getAttribute("data-demo");
     var nm="";try{nm=nameInp?nameInp.value.replace(/[<>]/g,"").trim().slice(0,24):""}catch(x){}
-    try{if(nm)sessionStorage.setItem("mizo-demo-name",nm);else sessionStorage.removeItem("mizo-demo-name");sessionStorage.setItem("mizo-demo-role",r);if(r==="group")sessionStorage.removeItem("rosie-site")}catch(x){}
+    try{if(nm)sessionStorage.setItem("mizo-demo-name",nm);else sessionStorage.removeItem("mizo-demo-name");sessionStorage.setItem("mizo-demo-role",r);if(r==="group")sessionStorage.removeItem("mzdemo-rosie-site")}catch(x){}
     b.classList.add("go");el.classList.add("busy");location.reload()}); /* בלי דהייה: מסך הפתיחה נשאר עד שהדמו נטען, כדי שמסך הכניסה לא יבצבץ */
 })();
 </script>
 <div id="app"><div class="splash"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { initializeApp } from "./fb-app.js?v=2.18.1";
+import { initializeApp } from "./fb-app.js?v=2.18.2";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser as deleteAuthUser }
-  from "./fb-auth.js?v=2.18.1";
+  from "./fb-auth.js?v=2.18.2";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc as _setDoc, getDoc, getDocs, getDocsFromCache, updateDoc as _updateDoc, deleteDoc as _deleteDoc, query, where, orderBy, limit, documentId, serverTimestamp, runTransaction as _runTransaction, writeBatch, arrayUnion, increment, deleteField, waitForPendingWrites }
-  from "./fb-firestore.js?v=2.18.1";
+  from "./fb-firestore.js?v=2.18.2";
 import { getMessaging, getToken, onMessage, isSupported }
-  from "./fb-messaging.js?v=2.18.1";
+  from "./fb-messaging.js?v=2.18.2";
 
 // הפרויקט החדש של מיזו (עוד לא פעיל, עד המעבר). בנייה: python3 build.py --project mizo
 // הגדרות לקוח ציבוריות של Firebase (לא סוד). בלי Analytics
@@ -3586,7 +3607,7 @@ const DEFAULT_CATALOG_JACO = {};
 /* שפות: עברית (המקור), ערבית ואנגלית. כל טקסט בממשק עובר כאן אחרי שהוא מוצג.
    מילון לפי הטקסט בעברית; מספרים מוחלפים ב-{n}, ותבניות עם (.+) לטקסט שמשתנה (שמות, הכנות). */
 const LANGS = [["he", "עברית"], ["ar", "العربية"], ["en", "English"]];
-const LANG = (() => { try { const l = localStorage.getItem("mizo-lang"); return ["ar", "en"].includes(l) ? l : "he"; } catch (e) { return "he"; } })();
+const LANG = (() => { try { const l = localStorage.getItem("mzdemo-mizo-lang"); return ["ar", "en"].includes(l) ? l : "he"; } catch (e) { return "he"; } })();
 const I18N = { ar: {}, en: {} };
 const I18N_PAT = { ar: [], en: [] };
 const HEB = /[\u0590-\u05FF]/, NUMRE = /\d+(?:[.,:/]\d+)*/g, TRC = new Map();
@@ -3929,12 +3950,15 @@ const pickOf = (p, r, s) => (prepP(p, r, s) ? "prep" : r);
 const roleName = (k) => (k === "prep" ? "מנהל הכנות" : ROLES[k] || "");
 const REASONS = ["פג תוקף", "איכות", "אחר"];
 
+/* "לדף הבית" מהדמו (../#home): דף הבית של המוצר, גם למשתמש מחובר וגם לטלפון שכבר נכנסו ממנו. פעם אחת: ה-hash נמחק, ו"חזרה לאפליקציה" / "כניסה" ממשיכים כרגיל */
+let ABOUT_Q = !IS_DEMO && location.hash === "#home";
+if (ABOUT_Q) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 const S = {
   user: null, profile: null, tab: null, day: null, q: "", onlyOrdered: false,
   catalog: null, order: null, prod: null, staff: [], settings: {}, today: null, pendingList: [], upcoming: {},
   authMode: "login", authErr: "", busy: false, sheet: null, sugg: {}, suggOff: {}, noteOpen: false,
   range: 30, histAll: false, data: null, dataBusy: false, openRow: null, openDay: null, showDone: false, pushOn: false,
-  authReady: false, landing: !IS_DEMO && !store("mizo-entered") && location.hash !== "#in" /* מבקר שלא מחובר: קודם נחיתה, ואז מסך הכניסה הקיים. מי שכבר נכנס פעם — ישר לכניסה */
+  authReady: false, landing: ABOUT_Q || (!IS_DEMO && !store("mzdemo-mizo-entered") && location.hash !== "#in") /* מבקר שלא מחובר: קודם נחיתה, ואז מסך הכניסה הקיים. מי שכבר נכנס פעם — ישר לכניסה */
 };
 let autoTimer = null, autoDay = null;
 let pending = {}, flushTimer = null, writing = false, noteTimer = null, approveDraft = {};
@@ -4108,7 +4132,7 @@ async function doSignup(e) {
   const to = signTo(); if (!to) { S.authErr = "הקישור לא תקף. בקשו קישור חדש מהמנהל"; return render(); }
   if (!validUser(u)) { S.authErr = "שם משתמש באנגלית בלבד: אותיות, ספרות, נקודה או מקף"; return render(); }
   S.busy = true; S.authErr = ""; render();
-  try { sessionSafe("rosie-signup-name", name); sessionSafe("rosie-signup-site", to); sessionSafe("rosie-signup-join", JOIN && JOIN.st === "ok" && JOIN.site === to ? JOIN.code : ""); await createUserWithEmailAndPassword(auth, u + DOMAIN, p); }
+  try { sessionSafe("mzdemo-rosie-signup-name", name); sessionSafe("mzdemo-rosie-signup-site", to); sessionSafe("mzdemo-rosie-signup-join", JOIN && JOIN.st === "ok" && JOIN.site === to ? JOIN.code : ""); await createUserWithEmailAndPassword(auth, u + DOMAIN, p); }
   catch (err) { S.authErr = authError(err); }
   S.busy = false; render();
 }
@@ -4116,7 +4140,7 @@ async function doSignup(e) {
 function userCacheClear() {
   Object.assign(S, { money: null, photos: null, credits: null, days: null, dayDoc: null, dayKeySub: null, sugg: {}, pAll: false, ctl: null, phQ: {} });
   Object.keys(MCACHE).forEach((k) => delete MCACHE[k]);
-  try { Object.keys(localStorage).filter((k) => k.startsWith("mz-money|") || k.startsWith("mz-sugg|") || k.startsWith("mz-mine|")).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter((k) => k.startsWith("mzdemo-mz-money|") || k.startsWith("mzdemo-mz-sugg|") || k.startsWith("mzdemo-mz-mine|")).forEach((k) => localStorage.removeItem(k)); } catch (e) {}
 }
 function sessionSafe(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 async function ensureProfile(user) {
@@ -4125,13 +4149,13 @@ async function ensureProfile(user) {
   if (snap.exists() || (snap.metadata && snap.metadata.fromCache)) return; /* 2.16.6: פרופיל נוצר רק כשהשרת עצמו אמר שאין (לא המטמון), כדי שכתיבה מהתור לא תדרוס פרופיל קיים */
   const username = user.email.replace(DOMAIN, "");
   const isAdmin = username === cleanUser(ADMIN_USERNAME);
-  const ss = sessionSafe("rosie-signup-site") || "", site = /^[a-z][a-z0-9-]{1,19}$/.test(ss) ? ss : "rosie";
+  const ss = sessionSafe("mzdemo-rosie-signup-site") || "", site = /^[a-z][a-z0-9-]{1,19}$/.test(ss) ? ss : "rosie";
   /* החוקים מאשרים הרשמה רק עם קוד הצטרפות תקף של המסעדה (join) או קישור מנהל (inv) */
-  const jc = sessionSafe("rosie-signup-join") || "", rc = sessionSafe("rosie-signup-rcode") || "", tok = JOIN_RE.test(jc) ? { join: jc } : INV_Q && INV_Q.site === site ? { inv: INV_Q.tok } : entCodeOk(rc) ? { rcode: rc } : {}; /* v2: קוד המסעדה (siteCodes) כמו קוד הצטרפות */
+  const jc = sessionSafe("mzdemo-rosie-signup-join") || "", rc = sessionSafe("mzdemo-rosie-signup-rcode") || "", tok = JOIN_RE.test(jc) ? { join: jc } : INV_Q && INV_Q.site === site ? { inv: INV_Q.tok } : entCodeOk(rc) ? { rcode: rc } : {}; /* v2: קוד המסעדה (siteCodes) כמו קוד הצטרפות */
   /* עובד חדש של מסעדה אחרת: בלי גישה ל-rosie, ממתין לאישור במסעדה שלו */
-  const base = { username, name: String(sessionSafe("rosie-signup-name") || username).slice(0, 40), createdAt: serverTimestamp() };
+  const base = { username, name: String(sessionSafe("mzdemo-rosie-signup-name") || username).slice(0, 40), createdAt: serverTimestamp() };
   await setDoc(ref, isAdmin ? Object.assign(base, { role: "admin" }) : site === "rosie" ? Object.assign(base, { role: "pending", site: "rosie" }, tok) : Object.assign(base, { role: "none", sites: { [site]: "pending" }, site }, tok));
-  try { sessionStorage.removeItem("mz-join"); sessionStorage.removeItem("rosie-signup-rcode"); } catch (e) {} JOIN = null; /* הקוד נוצל בטלפון הזה: יציאה אחר כך = מסך כניסה */
+  try { sessionStorage.removeItem("mzdemo-mz-join"); sessionStorage.removeItem("mzdemo-rosie-signup-rcode"); } catch (e) {} JOIN = null; /* הקוד נוצל בטלפון הזה: יציאה אחר כך = מסך כניסה */
 }
 /* מעבר חד-פעמי (רק הבעלים הראשי, אחרי כניסה): בעלים ישן (chief) מקבל chiefOf, לכל עובד מסעדה ראשית (site),
    ברשימת המסעדות בלי שם של מי שהוסיף, ומפתח ההתראות עובר ל-config/public. כל שלב רק אם חסר */
@@ -4186,7 +4210,7 @@ function stopAll() { Object.keys(unsub).forEach(stop); }
 /* ?site=<מפתח>: קישור הרשמה ישן — לא פותח טופס (מפתח אפשר לנחש). נשאר רק לקישור ההזמנה החד-פעמי למנהל (&inv=) */
 const SIGN_Q = (() => { try { const v = new URLSearchParams(location.search).get("site") || ""; return /^[a-z][a-z0-9-]{1,19}$/.test(v) ? v : ""; } catch (e) { return ""; } })();
 /* קישור הזמנה חד-פעמי למנהל המטבח (?site=<מפתח>&inv=<קוד>): נשמר עד הכניסה/ההרשמה, ואז ממומש פעם אחת */
-const INV_Q = (() => { try { const v = new URLSearchParams(location.search).get("inv") || ""; if (SIGN_Q && /^[A-Za-z0-9_-]{32,64}$/.test(v)) { sessionStorage.setItem("mz-inv", JSON.stringify({ site: SIGN_Q, tok: v })); history.replaceState(null, "", location.pathname + "?site=" + SIGN_Q); } const x = JSON.parse(sessionStorage.getItem("mz-inv") || "null"); return x && x.site && x.tok ? x : null; } catch (e) { return null; } })();
+const INV_Q = (() => { try { const v = new URLSearchParams(location.search).get("inv") || ""; if (SIGN_Q && /^[A-Za-z0-9_-]{32,64}$/.test(v)) { sessionStorage.setItem("mzdemo-mz-inv", JSON.stringify({ site: SIGN_Q, tok: v })); history.replaceState(null, "", location.pathname + "?site=" + SIGN_Q); } const x = JSON.parse(sessionStorage.getItem("mzdemo-mz-inv") || "null"); return x && x.site && x.tok ? x : null; } catch (e) { return null; } })();
 const sha256hex = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 let invTried = false;
 async function redeemInvite() {
@@ -4197,12 +4221,12 @@ async function redeemInvite() {
     b.update(doc(db, "invites", await sha256hex(tok)), { used: true, usedBy: S.user.uid, usedAt: serverTimestamp() });
     await b.commit(); toast("נכנסת כמנהל המטבח ✓"); act("account", "מנהל מטבח מקישור הזמנה · " + site);
   } catch (e) { toast("הקישור לא תקף, פג או כבר נוצל"); }
-  try { sessionStorage.removeItem("mz-inv"); } catch (e) {}
+  try { sessionStorage.removeItem("mzdemo-mz-inv"); } catch (e) {}
 }
 /* קישור הצטרפות לצוות: ?j=<32 תווים אקראיים>. הקוד נשמר לסשן והכתובת מתנקה. במסד רק joinCodes/<sha256 של הקוד> (site, name, at) */
 const JOIN_RE = /^[A-Za-z0-9_-]{32}$/;
 let JOIN = null, autoSign = true; /* JOIN: { code, st: "load" | "ok" | "bad", site, name } */
-const JOIN_NEW = (() => { let v = null, fresh = false; try { const q = new URLSearchParams(location.search); if (q.has("j")) { fresh = true; v = q.get("j") || "-"; q.delete("j"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); if (JOIN_RE.test(v)) sessionStorage.setItem("mz-join", v); else sessionStorage.removeItem("mz-join"); } else v = sessionStorage.getItem("mz-join"); } catch (e) {} if (v) JOIN = { code: v, st: JOIN_RE.test(v) ? "load" : "bad" }; return fresh; })();
+const JOIN_NEW = (() => { let v = null, fresh = false; try { const q = new URLSearchParams(location.search); if (q.has("j")) { fresh = true; v = q.get("j") || "-"; q.delete("j"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); if (JOIN_RE.test(v)) sessionStorage.setItem("mzdemo-mz-join", v); else sessionStorage.removeItem("mzdemo-mz-join"); } else v = sessionStorage.getItem("mzdemo-mz-join"); } catch (e) {} if (v) JOIN = { code: v, st: JOIN_RE.test(v) ? "load" : "bad" }; return fresh; })();
 async function loadJoin() {
   if (!JOIN || JOIN.st !== "load" || IS_DEMO) return;
   try { const d = await getDoc(doc(db, "joinCodes", await sha256hex(JOIN.code))), x = d.exists() ? d.data() : null; if (x && /^[a-z][a-z0-9-]{1,19}$/.test(x.site || "") && x.name) Object.assign(JOIN, { st: "ok", site: x.site, name: String(x.name).slice(0, 40) }); else JOIN.st = "bad"; } catch (e) { JOIN.st = "bad"; }
@@ -4215,11 +4239,12 @@ loadJoin();
 onAuthStateChanged(auth, async (user) => {
   stopAll();
   S.authReady = true; /* מצב ההתחברות ידוע: רק עכשיו מחליטים בין נחיתה, כניסה או כניסה ישירה */
-  if (user) { S.landing = false; autoSign = false; if (!IS_DEMO) store("mizo-entered", "1"); } /* מחובר (גם משחזור Firebase) → נכנסים ישר, והטלפון זוכר שהוא של עובד: אחרי יציאה מסך הכניסה, לא הנחיתה */
+  if (user) { S.landing = ABOUT_Q; autoSign = false; if (!IS_DEMO) store("mzdemo-mizo-entered", "1"); } ABOUT_Q = false; /* מחובר (גם משחזור Firebase) → נכנסים ישר, והטלפון זוכר שהוא של עובד: אחרי יציאה מסך הכניסה, לא הנחיתה */
   Object.assign(S, { onb: {}, site: null, user, authMode: "login", authErr: "", profile: null, catalog: null, order: null, prod: null, staff: [], today: null, todayProd: null, pendingList: [], upcoming: {}, sheet: null, data: null, tab: null, snapList: null, book: null, room: null, grp: null, pmode: false, set: null, staffOk: false });
   seenRev = null; seenApproved = {};
-  if (!user) { lockChecked = true; S.lock = false; sessionSafe("mz-land", ""); userCacheClear(); signQ(); render(); return; } /* יציאה/החלפת משתמש: הנחיתה על "סקירה" חוזרת בכניסה הבאה */
+  if (!user) { lockChecked = true; S.lock = false; sessionSafe("mzdemo-mz-land", ""); userCacheClear(); signQ(); render(); return; } /* יציאה/החלפת משתמש: הנחיתה על "סקירה" חוזרת בכניסה הבאה */
   lockBoot(user); /* v2: נעילה ביומטרית בפתיחה עם סשן קיים */
+  if (S.landing) render(); /* #home: דף הבית מיד, בלי לחכות לקריאת הפרופיל (בלי מסך לוגו שתלוי ברשת) */
   if (ENT_CHECK && !(await entVerify(user))) return; /* v2: התפקיד שנבחר מול התפקיד האמיתי */
   pendCheck();
   try { await ensureProfile(user); } catch (e) { S.authErr = "לא ניתן ליצור פרופיל. בדוק את הגדרות Firestore"; }
@@ -4229,13 +4254,13 @@ onAuthStateChanged(auth, async (user) => {
     S.profile = s.exists() ? s.data() : null;
     if (S.profile && INV_Q && !invTried) redeemInvite();
     if (S.profile && (S.profile.lang || "he") !== LANG) updateDoc(doc(db, "users", user.uid), { lang: LANG }).catch(() => {});
-    S.pushOn = !!(S.profile && S.profile.push && store("rosie-push") && S.profile.push[store("rosie-push")]);
+    S.pushOn = !!(S.profile && S.profile.push && store("mzdemo-rosie-push") && S.profile.push[store("mzdemo-rosie-push")]);
     /* הגישה למסעדה הנוכחית הוסרה ויש מסעדה אחרת → חזרה למסך הבחירה */
-    if (S.site && !ACCESS.includes(role()) && mySites().length) { sessionSafe("rosie-site", ""); location.reload(); return; }
+    if (S.site && !ACCESS.includes(role()) && mySites().length) { sessionSafe("mzdemo-rosie-site", ""); location.reload(); return; }
     pickSite();
     if (S.site + "|" + role() !== before || (S.started === false && !needConsent())) startData();
     render(); if (S.ent && S.ent.justIn) setTimeout(bioOffer, 900);
-  }, () => { S.profile = null; render(); });
+  }, () => { S.profile = null; S.splStuck = true; render(); }); /* קריאת הפרופיל נכשלה: הסבר ו"נסו שוב" מיד, לא מסך לוגו */
 });
 
 /* בכניסה: שינויים שנשמרו בטלפון (בלי קליטה) ועוד לא הגיעו לשרת. אחרי 3 שניות בלי אישור — באנר אחד, עד שהם מגיעים */
@@ -4257,14 +4282,14 @@ function applySite() {
 /* בחירת מסעדה: מסעדה אחת → נכנסים ישר. כמה → מסך בחירה (נזכר עד סגירת הדפדפן) */
 function pickSite() {
   if (S.site) return; const acc = mySites(); if (!acc.length) return;
-  const want = sessionSafe("rosie-site"); sessionSafe("rosie-site", "");
+  const want = sessionSafe("mzdemo-rosie-site"); sessionSafe("mzdemo-rosie-site", "");
   if (acc.length === 1) S.site = acc[0].k; else if (want && acc.some((x) => x.k === want)) S.site = want;
   else if (IS_DEMO && can.chief()) { S.site = acc[0].k; S.tab = "control"; } /* דמו: בעלים של קבוצה נוחת ישר על המבט על (החלפת מסעדה נשארת בהגדרות) */
   if (S.site) applySite();
 }
 function chooseSite(k) {
   if (!mySites().some((x) => x.k === k)) return;
-  sessionSafe("rosie-site", k);
+  sessionSafe("mzdemo-rosie-site", k);
   if (S.site && S.site !== k) { location.reload(); return; }
   S.site = k; applySite(); S.enter = true; startData(); render(); jumpTo(0);
 }
@@ -4285,7 +4310,7 @@ function startData() {
   S.todayK = todayKey();
   if (location.hash === "#wait" && can.owner() && !IS_DEMO) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} S.tab = "control"; S.ctl = null; S.repObj = null; S.ctlArea = "group"; } /* לחיצה על ההתראה "קבלות לבדיקה": חדר הבקרה, "מחכה לך" בראש המסך */
   if (!S.tab && homeOn() && !isSnap() && !landOf(S.profile, S.site)) S.tab = "home"; /* v2: כל תפקיד נוחת על מסך הבית שלו. מי שבחר נחיתה (landings, 2.6) — נשאר עליה */
-  if (!S.tab && ovOn() && !sessionSafe("mz-land")) { sessionSafe("mz-land", "1"); S.tab = "room"; } /* נחיתה על "סקירה", פעם אחת בכניסה (החלטת איתן 4.11) */
+  if (!S.tab && ovOn() && !sessionSafe("mzdemo-mz-land")) { sessionSafe("mzdemo-mz-land", "1"); S.tab = "room"; } /* נחיתה על "סקירה", פעם אחת בכניסה (החלטת איתן 4.11) */
   if (!S.tab) S.tab = IS_DEMO && can.admin() ? "data" : prepP(S.profile, rawRole(S.profile, S.site), S.site) ? "prod" : can.order() ? "order" : "prod"; /* מנהל הכנות נוחת על הייצור */ /* דמו: שף נוחת על הנתונים (הכסף), לא על ההזמנה */
   prodDayInit(true);
 
@@ -4413,7 +4438,7 @@ function entryRoleOf(p, site) {
 const entCode = (v) => String(v || "").trim().toLowerCase().replace(/\s+/g, "");
 const entCodeOk = (c) => /^[a-z0-9]{4,24}$/.test(c) && /[a-z]/.test(c) && /\d/.test(c);
 const pcOk = (p) => String(p || "").length >= 6 && /[A-Za-zא-ת]/.test(p) && /\d/.test(p); /* קוד אישי חדש: 6 תווים לפחות, אות וספרה */
-const ENT_K = "mz-entry", BIO_K = "mz-bio", PWR_K = "mz-pwr";
+const ENT_K = "mzdemo-mz-entry", BIO_K = "mzdemo-mz-bio", PWR_K = "mzdemo-mz-pwr";
 const jget = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; } };
 const jset = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const entGet = () => { const x = jget(ENT_K); return x && /^[a-z][a-z0-9-]{1,19}$/.test(x.s || "") && entCodeOk(x.c || "") && x.n ? { c: x.c, s: x.s, n: String(x.n).slice(0, 40) } : null; };
@@ -4541,7 +4566,7 @@ async function entVerify(user) {
   let p = null; try { const d = await getDoc(doc(db, "users", user.uid)); p = d.exists() ? d.data() : null; } catch (er) {}
   const real = entryRoleOf(p, c.site);
   if (!real || real !== c.role) { E.err = !real ? "אין לך גישה למסעדה הזו" : "אין לך הרשאה לתפקיד הזה"; await signOut(auth).catch(() => {}); return false; }
-  sessionSafe("rosie-site", c.site); E.err = ""; E.step = "role"; E.justIn = true; S.hello = { at: Date.now(), n: (p && (p.name || p.username)) || "" }; setTimeout(render, 1300);
+  sessionSafe("mzdemo-rosie-site", c.site); E.err = ""; E.step = "role"; E.justIn = true; S.hello = { at: Date.now(), n: (p && (p.name || p.username)) || "" }; setTimeout(render, 1300);
   return true;
 }
 async function entSignup(e) {
@@ -4550,7 +4575,7 @@ async function entSignup(e) {
   const bad = !name ? "כתבו את השם שלכם" : false ? "השם הזה שמור. כתבו שם אחר" : !validUser(u) ? "שם משתמש באנגלית בלבד: אותיות, ספרות, נקודה או מקף" : !pcOk(p) ? "קוד אישי: 6 תווים לפחות, אות וספרה" : p !== p2 ? "הקודים לא זהים" : "";
   if (bad) { E.err = bad; return render(); }
   E.busy = true; E.err = ""; render();
-  try { sessionSafe("rosie-signup-name", name); sessionSafe("rosie-signup-site", en.s); sessionSafe("rosie-signup-join", ""); sessionSafe("rosie-signup-rcode", en.c); await createUserWithEmailAndPassword(auth, u + DOMAIN, p); }
+  try { sessionSafe("mzdemo-rosie-signup-name", name); sessionSafe("mzdemo-rosie-signup-site", en.s); sessionSafe("mzdemo-rosie-signup-join", ""); sessionSafe("mzdemo-rosie-signup-rcode", en.c); await createUserWithEmailAndPassword(auth, u + DOMAIN, p); }
   catch (er) { E.err = authError(er); }
   E.busy = false; render();
 }
@@ -4601,9 +4626,9 @@ const bioRec = () => { const b = jget(BIO_K); return b && b.id && b.uid ? b : nu
 /* הצעה חד-פעמית אחרי כניסה ראשונה מוצלחת במסך החדש */
 function bioOffer() {
   const E = S.ent; if (!E || !E.justIn || !BIO_OK || IS_DEMO || !S.user || bioRec() || S.sheet) return;
-  if (store("mz-bio-ask-" + S.user.uid)) { E.justIn = false; return; }
+  if (store("mzdemo-mz-bio-ask-" + S.user.uid)) { E.justIn = false; return; }
   if (!S.profile || !S.site || !ACCESS.includes(role()) || needConsent() || needNewPw()) return;
-  E.justIn = false; store("mz-bio-ask-" + S.user.uid, "1"); S.sheet = { type: "bio" }; render();
+  E.justIn = false; store("mzdemo-mz-bio-ask-" + S.user.uid, "1"); S.sheet = { type: "bio" }; render();
 }
 function bioSheet(sh) {
   return `<h3 class="sht">להפעיל כניסה עם ${BIO_N}?</h3><div class="ent-bioic">${eic(BIO_IC)}</div>
@@ -4843,7 +4868,7 @@ async function logout() {
   /* עדכון להזמנה שכבר נשלחה (שליחה אוטומטית שממתינה): מנסים עכשיו, גם אם הכמויות עוד בתור. sendOrder מציג את ההודעה שלו ("נשמר בטלפון" / תקלה) ומשאיר בתור הקיים */
   await within(runAutoNow(), 14000);
   /* A7: ההתראות של הטלפון הזה לא ממשיכות להגיע לעובד שיצא (העובד הבא בטלפון). כניסה מחדש רושמת את הטלפון שוב לבד (setupPushListener) */
-  const ph = store("rosie-push"); if (ph && S.user && S.profile && S.profile.push && S.profile.push[ph]) await within(setDoc(doc(db, "users", S.user.uid), { push: { [ph]: deleteField() } }, { merge: true }), 3000);
+  const ph = store("mzdemo-rosie-push"); if (ph && S.user && S.profile && S.profile.push && S.profile.push[ph]) await within(setDoc(doc(db, "users", S.user.uid), { push: { [ph]: deleteField() } }, { merge: true }), 3000);
   pending = {}; signOut(auth);
 }
 /* 2.16.6: מחכים לשמירת הכמויות 3 שניות לכל היותר. בלי קליטה או כשהשרת לא זמין Firestore לא מחזיר שגיאה, הכתיבה פשוט ממתינה; מה שלא נשמר נשאר ב-pending */
@@ -4976,7 +5001,7 @@ function saveNote(v) {
 const noteStTx = () => (S.noteSt && S.noteSt.day === S.day ? (S.noteSt.ok ? "נשמר ✓" : "שומר…") : "");
 function noteStUpd() { const el = document.querySelector(".notebox .notest"); if (el) el.textContent = noteStTx(); }
 /* 2.17: ההצעה נשמרת בטלפון עד סוף היום (לכל מסעדה ויום). פתיחה חוזרת של האפליקציה באותו יום = 0 קריאות. רישום/מחיקת פחת או איפוס = מחושב מחדש */
-const SUGG_K = "mz-sugg|";
+const SUGG_K = "mzdemo-mz-sugg|";
 function suggClear() { S.sugg = {}; try { Object.keys(localStorage).filter((k) => k.startsWith(SUGG_K)).forEach((k) => localStorage.removeItem(k)); } catch (e) {} }
 async function loadSuggestion(day) {
   if (S.sugg[day] !== undefined) return;
@@ -5298,8 +5323,8 @@ function alertUser(title, body) {
   toast(title + (body ? " · " + body : "")); beep();
   try {
     if (document.hidden && !S.pushOn && "Notification" in window && Notification.permission === "granted") {
-      if (swReg) swReg.showNotification(title, { body, icon: "icon-192.png", lang: "he", dir: "rtl" });
-      else new Notification(title, { body, icon: "icon-192.png" });
+      if (swReg) swReg.showNotification(title, { body, icon: "icon-192.png?v=2", lang: "he", dir: "rtl" });
+      else new Notification(title, { body, icon: "icon-192.png?v=2" });
     }
   } catch (e) {}
 }
@@ -5308,7 +5333,7 @@ function remindTick() {
   if (!S.user || !can.order() || !hasCut()) { S.reminder = 0; return; }
   const now = new Date(), tomorrow = addDays(now, 1), cut = new Date(now); cut.setHours(cutHr(), 0, 0, 0);
   const left = Math.ceil((cut - now) / 60000), active = left > 0 && left <= 60 && !isOff(tomorrow);
-  const key = "rosie-remind-" + dkey(now);
+  const key = "mzdemo-rosie-remind-" + dkey(now);
   S.reminder = active ? left : 0;
   if (active && !store(key) && !S.pushOn) { store(key, "1"); alertUser(`נשארו ${durTxt(left)} לסגירת ההזמנה`, c16("ההזמנות למחר נסגרות ב-16:00")); }
 }
@@ -5337,7 +5362,7 @@ async function setupPushListener() {
       if (token) {
         const h = hashStr(token), mine = (S.profile && S.profile.push) || {};
         if (!mine[h]) await setDoc(doc(db, "users", S.user.uid), { push: { [h]: { t: token, at: Date.now(), ua: navigator.userAgent.slice(0, 80) } } }, { merge: true });
-        store("rosie-push", h);
+        store("mzdemo-rosie-push", h);
       }
     }
   } catch (e) {}
@@ -5353,7 +5378,7 @@ async function enablePush() {
     if (S.settings && S.settings.vapid) opts.vapidKey = S.settings.vapid;
     const token = await getToken(messaging, opts);
     if (!token) return toast("לא התקבל אישור מהדפדפן");
-    const h = hashStr(token); store("rosie-push", h);
+    const h = hashStr(token); store("mzdemo-rosie-push", h);
     await setDoc(doc(db, "users", S.user.uid), { push: { [h]: { t: token, at: Date.now(), ua: navigator.userAgent.slice(0, 80) } } }, { merge: true });
     S.pushOn = true; S.sheet = null; render(); toast("ההתראות הופעלו בטלפון הזה ✓");
   } catch (e) { toast("הפעלת ההתראות נכשלה"); }
@@ -5669,6 +5694,7 @@ const LP_TASKS = [["central-kitchen/", '<rect x="5" y="4" width="14" height="17"
   ["receipts/", '<path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 9h4M10 13h4"/>', "קבלות וספקים", "מצלמים. מיזו קורא, ומה שלא ברור מסומן לבדיקה שלכם."]];
 /* הפוטר: [כותרת, [[כתובת, שם]]]. נכתב בבנייה מ-foot_groups() ב-seo.py, אותה רשימה כמו בכתבות, בכלים ובדפי המוצר. "WA" = הוואטסאפ, "demo/" = הדמו. בלי בנייה: ריק */
 const LP_FOOT = [["המוצר", [["central-kitchen/", "מטבח מרכזי והזמנות"], ["costs/", "עלויות ו-Food cost"], ["receipts/", "קבלות וספקים"], ["demo/", "דמו חי"]]], ["ידע", [["guides/", "הספרייה"], ["tools/", "כלים"], ["questions/", "שאלות מהמטבח"]]], ["מיזו", [["WA", "וואטסאפ"], ["legal/privacy.html", "מדיניות פרטיות"], ["legal/terms.html", "תנאי שימוש"], ["legal/accessibility.html", "הצהרת נגישות"]]]];
+const LP_NAV = [["product/", "המוצר", ""], ["guides/", "הספרייה", "ספרייה"], ["tools/", "כלים", "כלים"]]; /* [כתובת, שם בסרגל, שם בשורה 2 בטלפון]: seo.py NAV, מקור אחד לכל האתר */
 /* "מהספרייה" בנחיתה: [כתובת, כותרת, שורה, תמונת OG] לשלוש כתבות. נכתב בבנייה מ-HOME_PICKS ב-seo.py (אותה רשימה כמו ב-#seo). בלי בנייה: ריק והאזור לא מוצג */
 const LP_PICKS = [["guides/food-cost.html", "איך מחשבים Food cost במסעדה", "הנוסחה עם מלאי פתיחה וסגירה ודוגמה של חודש אחד", "guides/og/food-cost.png"], ["guides/bottleneck.html", "צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב", "גולדרט, הֶרְבִּי מטיול הצופים, והעמדה שקובעת את קצב הערב", "guides/og/bottleneck.png"], ["guides/mise-en-place.html", "מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס", "מה מכינים מראש, איך מסדרים עמדה, ושגרה של לפני סרוויס", "guides/og/mise-en-place.png"]];
 /* שורת אמון: [מספר הכתבות, מספר הכלים] בספרייה, נספר בבנייה מ-seo.py (לא כתוב ביד). בלי בנייה: ריק והשורה לא מוצגת */
@@ -5685,7 +5711,8 @@ function viewLanding() {
   </dl>`;
   return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}" data-key="lp">
   <div class="lp-fx" aria-hidden="true"><i class="lp-au a1"></i><i class="lp-au a2"></i><i class="lp-au a3"></i><i class="lp-au a4"></i><i class="lp-au a5"></i><i class="lp-grain"></i></div>
-  <nav class="lpn-nav" aria-label="מיזו"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית" aria-current="page">${MIZO}</a><span class="lpn-navr"><a class="lpn-lib" href="product/">המוצר</a><a class="lpn-lib" href="guides/">הספרייה</a><a class="lpn-lib" href="tools/">כלים</a><a class="lpn-go" href="${demo}">דמו</a>${me ? "" : `<button class="lpn-staff" type="button" id="lpEnter2">כניסת צוות</button>`}</span></nav>
+  <nav class="lpn-nav" aria-label="מיזו"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית" aria-current="page">${MIZO}</a><span class="lpn-navr">${LP_NAV.map(([h, n]) => `<a class="lpn-lib" href="${esc(h)}">${esc(n)}</a>`).join("")}<a class="lpn-go" href="${demo}">דמו</a><button class="lpn-staff" type="button" id="${me ? "lpBack2" : "lpEnter2"}">כניסת צוות</button></span></nav>
+  <div class="lpn-m"><div class="lpn-m1"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית">${MIZO}</a><button class="lpn-staff" type="button" id="${me ? "lpBack3" : "lpEnter3"}">כניסת צוות</button></div><nav class="lpn-m2" aria-label="ראשי">${LP_NAV.filter(x => x[2]).map(([h, , m]) => `<a class="lpn-b" href="${esc(h)}">${esc(m)}</a>`).join("")}<a class="lpn-b lpn-b-go" href="${demo}">דמו</a></nav></div>
 
   <header class="lp-hero lp-wrap lpn-cost-hero"><div class="lp-hin">
     <div class="lp-htx">
@@ -5836,7 +5863,7 @@ function prodWord(o) {
   return dn === list.length ? "מוכן למשלוח" : `בייצור ${dn}/${list.length}`;
 }
 /* הודעת "נדחתה" מוצגת פעם אחת למזמין (איתן 9.12): בפעם הראשונה נרשמת בטלפון ונשארת עד יציאה מהמסך או ✕; אחר כך לא חוזרת */
-const RJ_K = "mz-rj";
+const RJ_K = "mzdemo-mz-rj";
 function rjShow(o) {
   const k = S.site + "|" + S.day, at = +o.rejected.at || 0; S.rjNow = S.rjNow || {};
   if (S.rjNow[k] === at) return true;
@@ -5927,7 +5954,7 @@ function startCard() {
   S.onb = S.onb || {}; const k = S.site;
   if (!(k in S.onb)) { S.onb[k] = null; getDocs(query(collection(db, CP("orders")), orderBy(documentId()), limit(10))).then((q) => { S.onb[k] = q.docs.some((d) => { const o = d.data(); return +o.sentAt > 0 || +o.firstSentAt > 0 || !!o.status; }) ? "sent" : "none"; renderSoon(); }).catch(() => { S.onb[k] = "sent"; }); }
   if (S.onb[k] !== "none") return "";
-  const has = items(true).length > 0, shared = store("mz-reg-" + k) === "1", ck = '<span class="onbck" aria-hidden="true">✓</span>';
+  const has = items(true).length > 0, shared = store("mzdemo-mz-reg-" + k) === "1", ck = '<span class="onbck" aria-hidden="true">✓</span>';
   return grp([
     row({ id: "onbImp", t: "1. להוסיף את רשימת ההכנות", v: has ? ck : "", chev: !has }),
     row({ id: "onbShare", t: "2. לשלוח לצוות קישור הרשמה", v: shared ? ck : "", chev: !shared }),
@@ -5954,7 +5981,7 @@ async function shareReg() {
   try { url = await newJoin(k); } catch (e) { S.joinBusy = false; toast(String((e && e.code) || "").includes("permission-denied") ? "אין הרשאה, החוקים לא עודכנו" : "לא נוצר. בדוק חיבור"); return; }
   S.joinBusy = false; act("settings", "קישור הצטרפות חדש · " + siteOf(k).f);
   const text = "ההרשמה ל" + SN() + " במיזו. נכנסים בקישור ומחכים לאישור";
-  const mark = () => { store("mz-reg-" + k, "1"); renderSoon(); };
+  const mark = () => { store("mzdemo-mz-reg-" + k, "1"); renderSoon(); };
   try { if (navigator.share) { await navigator.share({ title: "mizo · " + SN(), text, url }); return mark(); } } catch (e) { if (e && e.name === "AbortError") return mark(); }
   try { await navigator.clipboard.writeText(text + "\n" + url); toast("הקישור הועתק · הקודם בוטל"); return mark(); } catch (e) { mark(); ask({ t: "קישור הצטרפות", m: "הקישור הקודם מפסיק לעבוד", f: [{ l: "קישור", v: url, type: "url" }], ok: "סיום" }); }
 }
@@ -6318,7 +6345,7 @@ function moneyOf(k, force) {
 /* 2.17 חיסכון בקריאות: הקריאה המלאה (קבלות וימים מ-111 יום ומעלה, חודשים) פעם ביום לכל מסעדה בכל טלפון. אחריה, עד סוף היום:
    קבלות וימים של 14 הימים האחרונים, קבצים, הגדרות ומאזן מהשרת, והשאר מהעותק שבטלפון (המטמון של Firestore, בלי קריאות).
    עותק שחסרים בו מסמכים (פחות ממה שנספר בקריאה המלאה) = קריאה מלאה שוב. כתיבה מהטלפון הזה כבר נמצאת בעותק */
-const MLS = "mz-money|", MLS_TTL = 12 * 3600000, MLS_RECENT = 14;
+const MLS = "mzdemo-mz-money|", MLS_TTL = 12 * 3600000, MLS_RECENT = 14;
 const mlsGet = (k) => { try { return JSON.parse(localStorage.getItem(MLS + k) || "null"); } catch (e) { return null; } };
 const mlsSet = (k, v) => { try { localStorage.setItem(MLS + k, JSON.stringify(v)); } catch (e) {} };
 const mlsWarm = (L, hist) => !!(L && L.n && L.d === todayKey() && L.h === hist && Date.now() >= +L.at && Date.now() - +L.at < MLS_TTL);
@@ -7207,7 +7234,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.1";
+const APP_VER = "2.18.2";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -7354,7 +7381,7 @@ async function changePassword() {
 }
 /* נכנס עם סיסמה זמנית → חייב לבחור סיסמה חדשה לפני שממשיך */
 /* הסימון נמחק רק ע"י השרת, אחרי שהוא רואה שהסיסמה באמת השתנתה (עד 5 דק׳). בינתיים הטלפון זוכר שכבר החליף */
-const pwDoneKey = () => "mz-pwdone-" + ((S.user && S.user.uid) || "");
+const pwDoneKey = () => "mzdemo-mz-pwdone-" + ((S.user && S.user.uid) || "");
 const pwDoneRecently = () => { try { return Date.now() - (+localStorage.getItem(pwDoneKey()) || 0) < 3 * 3600000; } catch (e) { return false; } };
 const needNewPw = () => !IS_DEMO && !!(S.profile && S.profile.mustChangePw === true) && !pwDoneRecently();
 function viewNewPw() {
@@ -7730,7 +7757,7 @@ function watchAi(id) {
 const PH_DAYS = 60;
 /* A8 (איתן): בלי הרשאת כסף — קבלה/Z שצילמתי נראית לי שעה מההעלאה (לתפוס טעות), ואז רק "נשמר". החוק: ownHour (createdAt של השרת).
    רשימת ההעלאות שלי בטלפון: לפי משתמש ומסעדה, רק מזהים ושעה */
-const PH_OWN = 36e5, mineK = () => "mz-mine|" + ((S.user && S.user.uid) || "") + "|" + (S.site || "rosie");
+const PH_OWN = 36e5, mineK = () => "mzdemo-mz-mine|" + ((S.user && S.user.uid) || "") + "|" + (S.site || "rosie");
 const mineGet = () => { try { return (JSON.parse(localStorage.getItem(mineK()) || "[]") || []).filter((x) => x && typeof x.id === "string" && Date.now() - +x.at < PH_OWN); } catch (e) { return []; } };
 const mineAdd = (id, at) => { try { localStorage.setItem(mineK(), JSON.stringify(mineGet().concat([{ id, at }]).slice(-40))); } catch (e) {} };
 const phSee = (p) => !!p && (perm("money") || p.kind === "p" || (!!S.user && p.uid === S.user.uid && Date.now() - (+p.at || 0) < PH_OWN));
@@ -9358,22 +9385,28 @@ function morphKids(from, to) {
 /* מחליף אלמנט אחד בלי לבנות אותו מחדש (גלילת הצ'יפים והלחיצה נשמרות) */
 function swapEl(el, html) { if (!el) return; const tpl = document.createElement("template"); tpl.innerHTML = html; const t = tpl.content.firstElementChild; if (!t) return el.remove(); if (sameNode(el, t)) { morphAttrs(el, t); morphKids(el, t); } else el.replaceWith(t); }
 function morph(root, html) { const tpl = document.createElement("template"); tpl.innerHTML = html; morphKids(root, tpl.content); }
+/* מסך הלוגו (מחכים למצב ההתחברות או לפרופיל): אחרי 15 שניות, או מיד כשקריאת הפרופיל נכשלה — שורה קצרה ו"נסו שוב". לא לוגו בלי סוף */
+function splashHtml() {
+  if (!S.splT && !S.splStuck && !IS_DEMO) S.splT = setTimeout(() => { S.splT = 0; S.splStuck = true; render(); }, 15000);
+  return `<div class="auth grp"><div class="splash">${SIGN}${S.splStuck ? `<div class="spl-stuck" role="alert"><p class="sub">הטעינה לוקחת יותר מהרגיל. בדקו חיבור לאינטרנט</p><button class="btn" type="button" id="splRetry">נסו שוב</button></div>` : ""}</div></div>`;
+}
 function renderInner() {
   const a = document.activeElement, fsel = focusKey(a); let sel = null;
   try { sel = a && a.selectionStart; } catch (e) {}
   const sy = window.scrollY;
   let html;
   if (!S.user && S.authReady && !IS_DEMO && S.landing && S.authMode !== "signup") cfBeacon(); /* רק הנחיתה של מבקר לא מחובר */
-  if (!S.user) html = !S.authReady || IS_DEMO /* דמו: אין טופס כניסה בכלל. מתחת למסך הפתיחה רק הלוגו */ ? `<div class="auth grp"><div class="splash">${SIGN}</div></div>` : (S.landing && S.authMode !== "signup" ? viewLanding() : viewAuth());
+  if (!S.user) html = !S.authReady || IS_DEMO /* דמו: אין טופס כניסה בכלל. מתחת למסך הפתיחה רק הלוגו */ ? splashHtml() : (S.landing && S.authMode !== "signup" ? viewLanding() : viewAuth());
   else if (S.lock) html = viewLock(); /* v2: נעילה ביומטרית מקומית */
   else if (S.landing && !IS_DEMO) html = viewLanding(); /* "על מיזו" מההגדרות: דף הבית, עם חזרה לאפליקציה */
-  else if (!S.profile) html = `<div class="auth grp"><div class="splash">${SIGN}</div></div>`;
+  else if (!S.profile) html = splashHtml();
   else if (needConsent()) html = viewConsent();
   else if (needNewPw()) html = viewNewPw();
   else if (!S.site && mySites().length > 1) html = viewSites();
   else if (!S.site || !ACCESS.includes(role())) html = viewWaiting();
   else if (isSnap()) html = viewSnap();
   else html = viewApp();
+  if (!html.includes('class="splash"')) { clearTimeout(S.splT); S.splT = 0; S.splStuck = false; } /* יצאנו ממסך הלוגו */
   if (S.user && S.hello) { const hh = helloHtml(); if (hh) html += hh; else S.hello = null; }
   const keep = {}; ["n", "u", "p", "p2", "entC", "entNC", "note", "vapid", "nN", "lpN", "lpP", "askQ", "aiqIn", "gAskQ", "wG", "ideaIn", "bcIn", "npA", "npB", "nsName", "nsKey", "impTxt"].forEach((id) => { const el = $(id); if (el) keep[id] = el.value; });
   const oSh = S.sheet ? null : document.querySelector("#app > .sheet"), oSc = oSh && $("scrim");
@@ -9409,7 +9442,7 @@ function renderInner() {
 }
 
 /* ---------- events ---------- */
-const themePref = () => { const v = store("rosie-theme"); return v === "light" || v === "dark" ? v : "auto"; }; /* דמו: לפי הטלפון, אלא אם המשתמש בחר */
+const themePref = () => { const v = store("mzdemo-rosie-theme"); return v === "light" || v === "dark" ? v : "auto"; }; /* דמו: לפי הטלפון, אלא אם המשתמש בחר */
 function applyTheme() { const p = themePref(), t = p === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : p; document.documentElement.dataset.theme = t; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#F2F2F7" : "#000000"; }
 setTimeout(() => document.documentElement.classList.add("mzseen"), 1600);
 applyTheme(); try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { if (themePref() === "auto") applyTheme(); }); } catch (e) {}
@@ -9800,11 +9833,12 @@ app.addEventListener("click", (e) => {
   if (d.tourgo) { if (d.tourgo === "photos") { S.prevTab = S.tab; S.tab = "dishes"; S.lab = "photos"; S.rv = null; S.re = null; S.enter = true; render(); jumpTo(0); return; } const tb = document.querySelector(`.tab[data-tab="${CSS.escape(d.tourgo)}"]`); if (tb && d.tourgo !== S.tab) tb.click(); return; }
   if (t.id === "tourWa" || t.id === "demoWa") { if (window.__DEMO_WA) window.open(window.__DEMO_WA, "_blank", "noopener"); return; }
   if (t.id === "legalGo") { window.open((IS_DEMO ? "../" : "") + "legal/privacy.html", "_blank", "noopener"); return; }
-  if (t.id === "siteSw") { sessionSafe("rosie-site", ""); location.reload(); return; }
-  if (t.id === "lpBack") { if (history.state && history.state.mzLp) { history.back(); return; } S.landing = false; render(); jumpTo(0); return; }
+  if (t.id === "siteSw") { sessionSafe("mzdemo-rosie-site", ""); location.reload(); return; }
+  if (t.id === "splRetry") { location.reload(); return; }
+  if (/^lpBack\d?$/.test(t.id)) { /* משתמש מחובר: "כניסת צוות" בסרגל = חזרה לאפליקציה */ if (history.state && history.state.mzLp) { history.back(); return; } S.landing = false; render(); jumpTo(0); return; }
   if (t.id === "aboutMizo") { S.sheet = null; S.set = null; S.landing = true; try { history.pushState({ mzLp: 1 }, ""); } catch {} render(); jumpTo(0); return; } /* כפתור "אחורה" של הטלפון חוזר לאפליקציה */
   if (t.id === "toSite") { if (history.state && history.state.mzIn) { history.back(); return; } S.landing = true; render(); jumpTo(0); return; } /* מטופס הכניסה חזרה לדף הבית */
-  if (/^lpEnter\d?$/.test(t.id)) { S.landing = false; store("mizo-entered", "1"); try { history.pushState({ mzIn: 1 }, ""); } catch {} render(); jumpTo(0); } /* כפתור "אחורה" חוזר לדף הבית ולא יוצא מהאתר */ /* חושף את טופס ההתחברות הקיים, וזוכר שנכנסו */
+  if (/^lpEnter\d?$/.test(t.id)) { S.landing = false; store("mzdemo-mizo-entered", "1"); try { history.pushState({ mzIn: 1 }, ""); } catch {} render(); jumpTo(0); } /* כפתור "אחורה" חוזר לדף הבית ולא יוצא מהאתר */ /* חושף את טופס ההתחברות הקיים, וזוכר שנכנסו */
   else if (t.id === "swap") { S.authMode = S.authMode === "login" ? "signup" : "login"; S.authErr = ""; render(); }
   else if (t.id === "logout") { clearTimeout(flushTimer); S.sheet = null; render(); document.querySelectorAll("#logout").forEach((b) => (b.disabled = true)); /* סבב 1: הלחיצה נקלטה, גם אם מחכים לשרת כמה שניות */ logout(); }
   else if (t.id === "pmBtn" && can.admin()) { S.pmode = true; S.pmQ = false; S.pmDay = todayKey(); S.sheet = null; S.tab = "prod"; S.set = null; render(); jumpTo(0); keepAwake(true); }
@@ -9826,7 +9860,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "askOk") { if (sheetBtnOk(t, "ask")) askOk(); }
   else if (t.id === "sClose" || d.close != null) closeSheet();
   else if (t.id === "pushBtn") enablePush();
-  else if (t.id === "themeBtn") { const th = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = th; store("rosie-theme", th); render(); }
+  else if (t.id === "themeBtn") { const th = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = th; store("mzdemo-rosie-theme", th); render(); }
   else if (d.jump) { const el = $(d.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (d.day) { flush(); runAutoNow(); S.day = d.day; S.dayMan = S.tab === "prod"; S.pAuto = false; watchDay(); render(); }
   else if (d.tab) { if (Date.now() - lensSup < 450 && !t.__lens) return; if (tabLP.fired && d.tab === "items" && Date.now() - tabLP.fired < 1500) { tabLP.fired = 0; return; } tabLP.fired = 0; if (d.tab === S.tab) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } S.scrollMem = S.scrollMem || {}; S.scrollMem[S.tab] = window.scrollY; S.tab = d.tab; if (d.tab === "prod") tourTick(1); S.enter = true; S.bounce = d.tab; if (d.tab === "data" && !S.data) loadData(); render(); jumpTo(S.scrollMem[d.tab] || 0); onScroll(); }
@@ -9883,8 +9917,8 @@ app.addEventListener("click", (e) => {
   else if (d.grep) { const [k, id] = d.grep.split("|"), r = ((((S.grp || {}).sites || {})[k] || {}).reps || []).find((x) => x.id === id); if (r) { S.repObj = r; S.ctl = "report"; S.enter = true; render(); jumpTo(0); } }
   else if (d.gdel) { S.grpAsks = (S.grpAsks || []).filter((a) => a.id !== d.gdel); render(); deleteDoc(doc(db, "group", d.gdel)).catch(() => toast("לא נמחק")); }
   else if (t.id === "gAskGo") { e.preventDefault(); groupAsk(); }
-  else if (d.theme) { store("rosie-theme", d.theme); applyTheme(); render(); }
-  else if (d.lang && t.closest(".seg,.pop")) { try { localStorage.setItem("mizo-lang", d.lang); } catch (er) {} location.reload(); }
+  else if (d.theme) { store("mzdemo-rosie-theme", d.theme); applyTheme(); render(); }
+  else if (d.lang && t.closest(".seg,.pop")) { try { localStorage.setItem("mzdemo-mizo-lang", d.lang); } catch (er) {} location.reload(); }
   else if ((d.tmok || d.tmno || d.tmdel) && uiOk(t, null, mgrTeamOn() && !!t.closest(".tmlist"))) teamMgrAct(d.tmok ? "ok" : d.tmno ? "no" : "del", d.tmok || d.tmno || d.tmdel);
   else if (d.setp) { S.set = d.setp; S.enter = true; render(); jumpTo(0); }
   else if (t.id === "copyCode") { const c = (S.profile && S.profile.username) || ""; try { navigator.clipboard.writeText(c).then(() => toast("הקוד הועתק")).catch(() => toast(c)); } catch (er) { toast(c); } }

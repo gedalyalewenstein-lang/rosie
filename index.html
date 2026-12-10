@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-GdSoF3EflstY9vGzmwoGLa/Mw5HpUhTCUPhbzUNPurA=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-IJ5GpaoxdPQB+tEMtcwiXCx+pjhjT3EmwCHgjpO60ck=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -27,9 +27,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="mizo">
 <title>מיזו · אפליקציה לניהול מטבח | Food cost ועלות מנה</title>
-<link rel="manifest" href="manifest.json?v=2.18.1">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=2.18.2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Secular+One&display=swap" media="print" onload="this.media='all'">
 <meta name="generator" content="mizo">
@@ -985,6 +985,7 @@ body.grpb .glow{display:none}
 .auth.grp .sub{margin-top:8px}
 .auth.grp .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .auth.grp .splash{min-height:60vh;display:grid;place-items:center}
+.spl-stuck{display:grid;gap:12px;justify-items:center;max-width:320px;padding:0 16px;text-align:center}.spl-stuck .sub{margin:0;color:var(--mute);font-size:15px}.spl-stuck .btn{min-height:44px;padding:0 24px}
 .about .jsign{margin-bottom:8px}
 #intro .in-sign{animation:rise .6s .1s both}
 #intro:has(.in-sign){background:var(--bg)}
@@ -2604,7 +2605,7 @@ body:has(#app > .sheet) .toast.show,body.has-bar:has(#app > .sheet) .toast.show{
    חריג גופן אחד (מתועד בראש הקובץ): .lp-huge, הספרה הגדולה של "למה זה שונה" */
 .auth.grp:has(.lp){padding:0;overflow:visible;overflow-x:clip} /* clip ולא hidden: אחרת sticky לא נדבק */
 .lp{position:relative;width:100%;color:var(--label);text-align:start;font-size:17px;line-height:1.55}
-.lp>*:not(.lp-fx):not(.lp-prog):not(.lpn-nav){position:relative;z-index:1}
+.lp>*:not(.lp-fx):not(.lp-prog):not(.lpn-nav):not(.lpn-m){position:relative;z-index:1}
 .lp :where(a){color:inherit;text-decoration:none}
 .lp :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .lp h1,.lp h2,.lp h3{font-family:var(--ui);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0;color:var(--label);text-wrap:balance}
@@ -3059,8 +3060,6 @@ body.has-bar .tmini{bottom:calc(var(--tab-h) + max(8px,env(safe-area-inset-botto
 @media (prefers-reduced-motion:no-preference){.lp .lpn-lib,.lp .lpn-nav .lp-enter,.lp .lpn-go{transition:transform 120ms var(--ease)}.lp .lpn-lib:active,.lp .lpn-nav .lp-enter:active,.lp .lpn-go:active{transform:scale(.97)}}
 @media(max-width:479px){.lpn-nav{gap:4px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:12px}.lp .lpn-go{padding-inline:16px}}
 @media(max-width:400px){.lpn-nav{padding-inline-start:12px}.lpn-nav .lp-logo .mzw{font-size:26px}.lp .lpn-lib,.lp .lpn-nav .lp-enter{padding-inline:8px;font:var(--f-foot);font-weight:600}.lp .lpn-go{padding-inline:12px;font:600 13px/16px var(--ui)}}
-@media(max-width:349px){.lp .lpn-lib{display:none}}
-@media(max-width:479px){.lp-me .lpn-lib{display:none}}
 .lpn-libs{display:grid;gap:12px;padding-block:96px 0}
 .lpn-libs h2{font:var(--f-large);letter-spacing:-.4px}
 .lpn-libs .lp-lead{margin:0}
@@ -3363,7 +3362,26 @@ body.has-tmini main::after{content:"";display:block;height:32px}
 .ent-bioic svg{width:40px;height:40px;stroke:#38E0A0;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="light"] .ent-bioic svg{stroke:#0A6B48}
 .lp .lpn-staff{display:inline-flex;align-items:center;height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:inherit;font:600 15px/20px var(--ui);white-space:nowrap;cursor:pointer}
-@media(max-width:479px){.lp .lpn-navr .lpn-lib{display:none}}
+/* טלפון (עד 599px): סרגל בשתי שורות. שורה 1 = לוגו + "כניסת צוות" (קבועה למעלה), שורה 2 = ספרייה · כלים · דמו (נגללת עם הדף). מחשב: כמוסה אחת כמו תמיד */
+.lpn-m{display:none}
+@media (max-width:599px){
+  .lpn-nav{display:none}
+  .lpn-m{display:block}
+  .lpn-m1{position:fixed;z-index:40;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:720px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:16px 6px;border-radius:999px;color:#F2F2F7;background:rgba(22,22,24,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.35)}
+  .lpn-m1 .lp-logo,.lpn-m1 .lp-logo .mzw{color:#F2F2F7}.lpn-m1 .lp-logo .mzw{font-size:28px}.lpn-m1 .mzi::after{background:#7FCBA8}
+  .lpn-m1 .lpn-staff{display:inline-flex;align-items:center;justify-content:center;height:44px;padding-inline:16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#F2F2F7;font:600 15px/20px var(--ui);white-space:nowrap;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lpn-m2{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 12px 4px}
+  .lpn-b{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding-inline:8px;border-radius:999px;color:#F2F2F7;background:rgba(22,22,24,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.25);font:600 15px/20px var(--ui);white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .lpn-b-go{background:#38E0A0;color:#04170E;box-shadow:none}
+  .lpn-b[aria-current="page"]{background:rgba(60,60,64,.9);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .lpn-m a:focus-visible{outline:2px solid #7FCBA8;outline-offset:2px}
+}
+/* בהיר: זכוכית בהירה, גבול עדין וטקסט כהה. "דמו" נשאר מנטה */
+:root[data-theme="light"] .lpn-m1,:root[data-theme="light"] .lpn-b:not(.lpn-b-go){background:rgba(255,255,255,.72);color:#1C1C1E;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),0 6px 20px rgba(0,0,0,.08)}
+:root[data-theme="light"] .lpn-m1 .lp-logo,:root[data-theme="light"] .lpn-m1 .lp-logo .mzw{color:#1C1C1E}
+:root[data-theme="light"] .lpn-m1 .mzi::after{background:#0A6B48}
+:root[data-theme="light"] .lpn-m1 .lpn-staff{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18);color:#1C1C1E}
+:root[data-theme="light"] .lpn-b[aria-current="page"]{background:rgba(255,255,255,.95)}
 /* צוות (S2) והגדרות מסעדה (S4) */
 .list .row.pwqr .nm small.pwqs{display:block!important;color:var(--mute)}
 .tmuh{display:flex;align-items:center;gap:12px;margin:8px 0 4px}.tmuh .nm b{display:block;font-size:17px}.tmuh .nm small{color:var(--mute)}
@@ -4995,12 +5013,15 @@ const pickOf = (p, r, s) => (prepP(p, r, s) ? "prep" : r);
 const roleName = (k) => (k === "prep" ? "מנהל הכנות" : ROLES[k] || "");
 const REASONS = ["פג תוקף", "איכות", "אחר"];
 
+/* "לדף הבית" מהדמו (../#home): דף הבית של המוצר, גם למשתמש מחובר וגם לטלפון שכבר נכנסו ממנו. פעם אחת: ה-hash נמחק, ו"חזרה לאפליקציה" / "כניסה" ממשיכים כרגיל */
+let ABOUT_Q = !IS_DEMO && location.hash === "#home";
+if (ABOUT_Q) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 const S = {
   user: null, profile: null, tab: null, day: null, q: "", onlyOrdered: false,
   catalog: null, order: null, prod: null, staff: [], settings: {}, today: null, pendingList: [], upcoming: {},
   authMode: "login", authErr: "", busy: false, sheet: null, sugg: {}, suggOff: {}, noteOpen: false,
   range: 30, histAll: false, data: null, dataBusy: false, openRow: null, openDay: null, showDone: false, pushOn: false,
-  authReady: false, landing: !IS_DEMO && !store("mizo-entered") && location.hash !== "#in" /* מבקר שלא מחובר: קודם נחיתה, ואז מסך הכניסה הקיים. מי שכבר נכנס פעם — ישר לכניסה */
+  authReady: false, landing: ABOUT_Q || (!IS_DEMO && !store("mizo-entered") && location.hash !== "#in") /* מבקר שלא מחובר: קודם נחיתה, ואז מסך הכניסה הקיים. מי שכבר נכנס פעם — ישר לכניסה */
 };
 let autoTimer = null, autoDay = null;
 let pending = {}, flushTimer = null, writing = false, noteTimer = null, approveDraft = {};
@@ -5281,11 +5302,12 @@ loadJoin();
 onAuthStateChanged(auth, async (user) => {
   stopAll();
   S.authReady = true; /* מצב ההתחברות ידוע: רק עכשיו מחליטים בין נחיתה, כניסה או כניסה ישירה */
-  if (user) { S.landing = false; autoSign = false; if (!IS_DEMO) store("mizo-entered", "1"); } /* מחובר (גם משחזור Firebase) → נכנסים ישר, והטלפון זוכר שהוא של עובד: אחרי יציאה מסך הכניסה, לא הנחיתה */
+  if (user) { S.landing = ABOUT_Q; autoSign = false; if (!IS_DEMO) store("mizo-entered", "1"); } ABOUT_Q = false; /* מחובר (גם משחזור Firebase) → נכנסים ישר, והטלפון זוכר שהוא של עובד: אחרי יציאה מסך הכניסה, לא הנחיתה */
   Object.assign(S, { onb: {}, site: null, user, authMode: "login", authErr: "", profile: null, catalog: null, order: null, prod: null, staff: [], today: null, todayProd: null, pendingList: [], upcoming: {}, sheet: null, data: null, tab: null, snapList: null, book: null, room: null, grp: null, pmode: false, set: null, staffOk: false });
   seenRev = null; seenApproved = {};
   if (!user) { lockChecked = true; S.lock = false; sessionSafe("mz-land", ""); userCacheClear(); signQ(); render(); return; } /* יציאה/החלפת משתמש: הנחיתה על "סקירה" חוזרת בכניסה הבאה */
   lockBoot(user); /* v2: נעילה ביומטרית בפתיחה עם סשן קיים */
+  if (S.landing) render(); /* #home: דף הבית מיד, בלי לחכות לקריאת הפרופיל (בלי מסך לוגו שתלוי ברשת) */
   if (ENT_CHECK && !(await entVerify(user))) return; /* v2: התפקיד שנבחר מול התפקיד האמיתי */
   pendCheck();
   try { await ensureProfile(user); } catch (e) { S.authErr = "לא ניתן ליצור פרופיל. בדוק את הגדרות Firestore"; }
@@ -5301,7 +5323,7 @@ onAuthStateChanged(auth, async (user) => {
     pickSite();
     if (S.site + "|" + role() !== before || (S.started === false && !needConsent())) startData();
     render(); if (S.ent && S.ent.justIn) setTimeout(bioOffer, 900);
-  }, () => { S.profile = null; render(); });
+  }, () => { S.profile = null; S.splStuck = true; render(); }); /* קריאת הפרופיל נכשלה: הסבר ו"נסו שוב" מיד, לא מסך לוגו */
 });
 
 /* בכניסה: שינויים שנשמרו בטלפון (בלי קליטה) ועוד לא הגיעו לשרת. אחרי 3 שניות בלי אישור — באנר אחד, עד שהם מגיעים */
@@ -6364,8 +6386,8 @@ function alertUser(title, body) {
   toast(title + (body ? " · " + body : "")); beep();
   try {
     if (document.hidden && !S.pushOn && "Notification" in window && Notification.permission === "granted") {
-      if (swReg) swReg.showNotification(title, { body, icon: "icon-192.png", lang: "he", dir: "rtl" });
-      else new Notification(title, { body, icon: "icon-192.png" });
+      if (swReg) swReg.showNotification(title, { body, icon: "icon-192.png?v=2", lang: "he", dir: "rtl" });
+      else new Notification(title, { body, icon: "icon-192.png?v=2" });
     }
   } catch (e) {}
 }
@@ -6735,6 +6757,7 @@ const LP_TASKS = [["central-kitchen/", '<rect x="5" y="4" width="14" height="17"
   ["receipts/", '<path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 9h4M10 13h4"/>', "קבלות וספקים", "מצלמים. מיזו קורא, ומה שלא ברור מסומן לבדיקה שלכם."]];
 /* הפוטר: [כותרת, [[כתובת, שם]]]. נכתב בבנייה מ-foot_groups() ב-seo.py, אותה רשימה כמו בכתבות, בכלים ובדפי המוצר. "WA" = הוואטסאפ, "demo/" = הדמו. בלי בנייה: ריק */
 const LP_FOOT = [["המוצר", [["central-kitchen/", "מטבח מרכזי והזמנות"], ["costs/", "עלויות ו-Food cost"], ["receipts/", "קבלות וספקים"], ["demo/", "דמו חי"]]], ["ידע", [["guides/", "הספרייה"], ["tools/", "כלים"], ["questions/", "שאלות מהמטבח"]]], ["מיזו", [["WA", "וואטסאפ"], ["legal/privacy.html", "מדיניות פרטיות"], ["legal/terms.html", "תנאי שימוש"], ["legal/accessibility.html", "הצהרת נגישות"]]]];
+const LP_NAV = [["product/", "המוצר", ""], ["guides/", "הספרייה", "ספרייה"], ["tools/", "כלים", "כלים"]]; /* [כתובת, שם בסרגל, שם בשורה 2 בטלפון]: seo.py NAV, מקור אחד לכל האתר */
 /* "מהספרייה" בנחיתה: [כתובת, כותרת, שורה, תמונת OG] לשלוש כתבות. נכתב בבנייה מ-HOME_PICKS ב-seo.py (אותה רשימה כמו ב-#seo). בלי בנייה: ריק והאזור לא מוצג */
 const LP_PICKS = [["guides/food-cost.html", "איך מחשבים Food cost במסעדה", "הנוסחה עם מלאי פתיחה וסגירה ודוגמה של חודש אחד", "guides/og/food-cost.png"], ["guides/bottleneck.html", "צוואר הבקבוק: מה פיזיקאי ישראלי לימד את המטבח על שישי בערב", "גולדרט, הֶרְבִּי מטיול הצופים, והעמדה שקובעת את קצב הערב", "guides/og/bottleneck.png"], ["guides/mise-en-place.html", "מיזאנפלאס: הסדר שמתחיל הרבה לפני הסרוויס", "מה מכינים מראש, איך מסדרים עמדה, ושגרה של לפני סרוויס", "guides/og/mise-en-place.png"]];
 /* שורת אמון: [מספר הכתבות, מספר הכלים] בספרייה, נספר בבנייה מ-seo.py (לא כתוב ביד). בלי בנייה: ריק והשורה לא מוצגת */
@@ -6751,7 +6774,8 @@ function viewLanding() {
   </dl>`;
   return `<div class="auth grp"><div class="lp lpn${me ? " lp-me" : ""}" data-key="lp">
   <div class="lp-fx" aria-hidden="true"><i class="lp-au a1"></i><i class="lp-au a2"></i><i class="lp-au a3"></i><i class="lp-au a4"></i><i class="lp-au a5"></i><i class="lp-grain"></i></div>
-  <nav class="lpn-nav" aria-label="מיזו"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית" aria-current="page">${MIZO}</a><span class="lpn-navr"><a class="lpn-lib" href="product/">המוצר</a><a class="lpn-lib" href="guides/">הספרייה</a><a class="lpn-lib" href="tools/">כלים</a><a class="lpn-go" href="${demo}">דמו</a>${me ? "" : `<button class="lpn-staff" type="button" id="lpEnter2">כניסת צוות</button>`}</span></nav>
+  <nav class="lpn-nav" aria-label="מיזו"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית" aria-current="page">${MIZO}</a><span class="lpn-navr">${LP_NAV.map(([h, n]) => `<a class="lpn-lib" href="${esc(h)}">${esc(n)}</a>`).join("")}<a class="lpn-go" href="${demo}">דמו</a><button class="lpn-staff" type="button" id="${me ? "lpBack2" : "lpEnter2"}">כניסת צוות</button></span></nav>
+  <div class="lpn-m"><div class="lpn-m1"><a class="lp-logo" href="./" aria-label="מיזו, לדף הבית">${MIZO}</a><button class="lpn-staff" type="button" id="${me ? "lpBack3" : "lpEnter3"}">כניסת צוות</button></div><nav class="lpn-m2" aria-label="ראשי">${LP_NAV.filter(x => x[2]).map(([h, , m]) => `<a class="lpn-b" href="${esc(h)}">${esc(m)}</a>`).join("")}<a class="lpn-b lpn-b-go" href="${demo}">דמו</a></nav></div>
 
   <header class="lp-hero lp-wrap lpn-cost-hero"><div class="lp-hin">
     <div class="lp-htx">
@@ -8273,7 +8297,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.1";
+const APP_VER = "2.18.2";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -10424,22 +10448,28 @@ function morphKids(from, to) {
 /* מחליף אלמנט אחד בלי לבנות אותו מחדש (גלילת הצ'יפים והלחיצה נשמרות) */
 function swapEl(el, html) { if (!el) return; const tpl = document.createElement("template"); tpl.innerHTML = html; const t = tpl.content.firstElementChild; if (!t) return el.remove(); if (sameNode(el, t)) { morphAttrs(el, t); morphKids(el, t); } else el.replaceWith(t); }
 function morph(root, html) { const tpl = document.createElement("template"); tpl.innerHTML = html; morphKids(root, tpl.content); }
+/* מסך הלוגו (מחכים למצב ההתחברות או לפרופיל): אחרי 15 שניות, או מיד כשקריאת הפרופיל נכשלה — שורה קצרה ו"נסו שוב". לא לוגו בלי סוף */
+function splashHtml() {
+  if (!S.splT && !S.splStuck && !IS_DEMO) S.splT = setTimeout(() => { S.splT = 0; S.splStuck = true; render(); }, 15000);
+  return `<div class="auth grp"><div class="splash">${SIGN}${S.splStuck ? `<div class="spl-stuck" role="alert"><p class="sub">הטעינה לוקחת יותר מהרגיל. בדקו חיבור לאינטרנט</p><button class="btn" type="button" id="splRetry">נסו שוב</button></div>` : ""}</div></div>`;
+}
 function renderInner() {
   const a = document.activeElement, fsel = focusKey(a); let sel = null;
   try { sel = a && a.selectionStart; } catch (e) {}
   const sy = window.scrollY;
   let html;
   if (!S.user && S.authReady && !IS_DEMO && S.landing && S.authMode !== "signup") cfBeacon(); /* רק הנחיתה של מבקר לא מחובר */
-  if (!S.user) html = !S.authReady || IS_DEMO /* דמו: אין טופס כניסה בכלל. מתחת למסך הפתיחה רק הלוגו */ ? `<div class="auth grp"><div class="splash">${SIGN}</div></div>` : (S.landing && S.authMode !== "signup" ? viewLanding() : viewAuth());
+  if (!S.user) html = !S.authReady || IS_DEMO /* דמו: אין טופס כניסה בכלל. מתחת למסך הפתיחה רק הלוגו */ ? splashHtml() : (S.landing && S.authMode !== "signup" ? viewLanding() : viewAuth());
   else if (S.lock) html = viewLock(); /* v2: נעילה ביומטרית מקומית */
   else if (S.landing && !IS_DEMO) html = viewLanding(); /* "על מיזו" מההגדרות: דף הבית, עם חזרה לאפליקציה */
-  else if (!S.profile) html = `<div class="auth grp"><div class="splash">${SIGN}</div></div>`;
+  else if (!S.profile) html = splashHtml();
   else if (needConsent()) html = viewConsent();
   else if (needNewPw()) html = viewNewPw();
   else if (!S.site && mySites().length > 1) html = viewSites();
   else if (!S.site || !ACCESS.includes(role())) html = viewWaiting();
   else if (isSnap()) html = viewSnap();
   else html = viewApp();
+  if (!html.includes('class="splash"')) { clearTimeout(S.splT); S.splT = 0; S.splStuck = false; } /* יצאנו ממסך הלוגו */
   if (S.user && S.hello) { const hh = helloHtml(); if (hh) html += hh; else S.hello = null; }
   const keep = {}; ["n", "u", "p", "p2", "entC", "entNC", "note", "vapid", "nN", "lpN", "lpP", "askQ", "aiqIn", "gAskQ", "wG", "ideaIn", "bcIn", "npA", "npB", "nsName", "nsKey", "impTxt"].forEach((id) => { const el = $(id); if (el) keep[id] = el.value; });
   const oSh = S.sheet ? null : document.querySelector("#app > .sheet"), oSc = oSh && $("scrim");
@@ -10867,7 +10897,8 @@ app.addEventListener("click", (e) => {
   if (t.id === "tourWa" || t.id === "demoWa") { if (window.__DEMO_WA) window.open(window.__DEMO_WA, "_blank", "noopener"); return; }
   if (t.id === "legalGo") { window.open((IS_DEMO ? "../" : "") + "legal/privacy.html", "_blank", "noopener"); return; }
   if (t.id === "siteSw") { sessionSafe("rosie-site", ""); location.reload(); return; }
-  if (t.id === "lpBack") { if (history.state && history.state.mzLp) { history.back(); return; } S.landing = false; render(); jumpTo(0); return; }
+  if (t.id === "splRetry") { location.reload(); return; }
+  if (/^lpBack\d?$/.test(t.id)) { /* משתמש מחובר: "כניסת צוות" בסרגל = חזרה לאפליקציה */ if (history.state && history.state.mzLp) { history.back(); return; } S.landing = false; render(); jumpTo(0); return; }
   if (t.id === "aboutMizo") { S.sheet = null; S.set = null; S.landing = true; try { history.pushState({ mzLp: 1 }, ""); } catch {} render(); jumpTo(0); return; } /* כפתור "אחורה" של הטלפון חוזר לאפליקציה */
   if (t.id === "toSite") { if (history.state && history.state.mzIn) { history.back(); return; } S.landing = true; render(); jumpTo(0); return; } /* מטופס הכניסה חזרה לדף הבית */
   if (/^lpEnter\d?$/.test(t.id)) { S.landing = false; store("mizo-entered", "1"); try { history.pushState({ mzIn: 1 }, ""); } catch {} render(); jumpTo(0); } /* כפתור "אחורה" חוזר לדף הבית ולא יוצא מהאתר */ /* חושף את טופס ההתחברות הקיים, וזוכר שנכנסו */
