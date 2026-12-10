@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-s/aSkRHHE9oVQ1cnLGHeP8u2mVJcThgkPAovj3qA/yo=' 'sha256-XPfSdISnsHE+uNBuHPUXqCWSYTHDWkRg7oSYkCmE4w0=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-DxSFPbksmWIg1VkKVnVTcWMnBGmzHWsQKadpJKZ2Mqo=' 'sha256-s/aSkRHHE9oVQ1cnLGHeP8u2mVJcThgkPAovj3qA/yo=' 'sha256-1xo60zpK+rH3wh+aIvywIk1n6Qn4QsNaqjE3TdaRg0w=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -45,9 +45,14 @@
 <link rel="apple-touch-icon" href="../icon-180.png?v=2">
 <link rel="icon" href="../icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- האפליקציה כולה מחכה ל-4 קבצי Firebase. בלי זה ההורדה שלהם מתחילה רק אחרי שכל הדף (~1MB) נקרא. הדמו מחליף לקבצים מקומיים -->
+<link rel="modulepreload" href="./fb-app.js?v=2.18.3">
+<link rel="modulepreload" href="./fb-auth.js?v=2.18.3">
+<link rel="modulepreload" href="./fb-firestore.js?v=2.18.3">
+<link rel="modulepreload" href="./fb-messaging.js?v=2.18.3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Secular+One&display=swap" media="print" onload="this.media='all'">
 <meta name="generator" content="mizo">
-<script src="demo-data.js?v=2.18.2"></script>
+<script src="demo-data.js?v=2.18.3"></script>
 <script>(function(){var K="mizo-rec";function ss(f){try{return f()}catch(e){return null}}
 function show(auto){if(document.getElementById("mzrec"))return;var d=document.createElement("div");d.id="mzrec";d.setAttribute("role","alert");d.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif;background:#000;color:#F5F5F7";
 d.innerHTML=auto?"<b>מעדכנים גרסה…</b>":"<b>לא הצלחנו לעדכן אוטומטית</b><button type=button style=\"font:inherit;padding:12px 24px;border-radius:12px;border:0;background:#3DDC97;color:#000\">רענון</button>";
@@ -3575,13 +3580,13 @@ body.scrolled .demo-home,body:has(.navback) .demo-home,body:has(#scrim) .demo-ho
 <div id="app"><div class="splash"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
-import { initializeApp } from "./fb-app.js?v=2.18.2";
+import { initializeApp } from "./fb-app.js?v=2.18.3";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser as deleteAuthUser }
-  from "./fb-auth.js?v=2.18.2";
+  from "./fb-auth.js?v=2.18.3";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, onSnapshot, setDoc as _setDoc, getDoc, getDocs, getDocsFromCache, updateDoc as _updateDoc, deleteDoc as _deleteDoc, query, where, orderBy, limit, documentId, serverTimestamp, runTransaction as _runTransaction, writeBatch, arrayUnion, increment, deleteField, waitForPendingWrites }
-  from "./fb-firestore.js?v=2.18.2";
+  from "./fb-firestore.js?v=2.18.3";
 import { getMessaging, getToken, onMessage, isSupported }
-  from "./fb-messaging.js?v=2.18.2";
+  from "./fb-messaging.js?v=2.18.3";
 
 // הפרויקט החדש של מיזו (עוד לא פעיל, עד המעבר). בנייה: python3 build.py --project mizo
 // הגדרות לקוח ציבוריות של Firebase (לא סוד). בלי Analytics
@@ -4467,10 +4472,16 @@ const entFound = (n) => `<span class="ent-found">${eic("chk")}${esc(n)}</span>`;
 const entSwap = () => `<button class="ent-lnk mut" type="button" id="entSw">${eic("sw")}החלפת מסעדה</button>`;
 const entErr = (E) => `<p class="ent-err" role="alert">${esc(E.err || "")}</p>`;
 const pcFld = (id, lab, ac, show, ph) => `<label class="ent-fld"><span>${lab}</span><input id="${id}" type="${show ? "text" : "password"}" dir="ltr" autocomplete="${ac}" autocapitalize="off" spellcheck="false" placeholder="${ph || ""}" maxlength="64"><button type="button" class="ent-eye" data-enteye="1" aria-label="${show ? "הסתרת הקוד" : "הצגת הקוד"}" aria-pressed="${!!show}">${eic("eye")}</button></label>`;
-const uFld = () => `<label class="ent-fld"><span>שם משתמש</span><input id="u" dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="באנגלית" maxlength="30"></label>`;
+const uFld = (v) => `<label class="ent-fld"><span>שם משתמש</span><input id="u"${v ? ` value="${esc(v)}"` : ""} dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="באנגלית" maxlength="30"></label>`;
 function viewEntry() {
   const E = entState(), en = entGet(), busy = E.busy ? "disabled" : "";
   if (E.step === "wait") return viewPwrWait(E, en);
+  if (E.step === "own") { /* כניסת בעלים: בלי קוד מסעדה. אחרי הכניסה נבדק שזה הבעלים הראשי, אחרת יציאה */
+    return entWrap(`${entBack("entToCode", "חזרה")}<div class="ent-hd">${ELOGO}<h1>כניסת בעלים</h1></div>
+      <form class="ent-low" id="entO" novalidate><div class="ent-grp">${uFld(lsGet(OWN_U_K))}${pcFld("p", "קוד אישי", "current-password", E.show)}</div>${entErr(E)}
+        <button class="ent-btn" type="submit" ${busy}>${E.busy ? `<span class="spin"></span>` : "כניסה"}</button>
+      </form>`);
+  }
   if (E.step === "code" || !en) {
     return entWrap(`${entBack("toSite", "לאתר")}<div class="ent-hd">${ELOGO}<h1>הזינו את קוד המסעדה</h1></div>
       <form class="ent-low" id="entF" novalidate>
@@ -4538,11 +4549,18 @@ function viewEntNewPw() {
     <button class="ent-btn" type="button" id="npOk" ${S.busy ? "disabled" : ""}>${S.busy ? `<span class="spin"></span>` : "שמירה"}</button>
     <button class="ent-lnk mut" type="button" id="logout">יציאה</button></div>`);
 }
+/* כניסת בעלים: הבעלים מקליד את הקוד הקבוע שלו בשדה קוד המסעדה → מסך כניסת בעלים. בקוד נשמרת רק טביעת SHA-256, לא הקוד.
+   זה רק "דלת": הכניסה עצמה דורשת שם משתמש וקוד אישי, ו-entVerify בודק שזה הבעלים הראשי */
+const OWN_CODE_H = "25074c75f2967d3e7fef56310409b6c55c77001d89dc2eb4811db62a8f92a779";
+const OWN_U_K = "mzdemo-mz-ou";
+const lsGet = (k) => { try { return localStorage.getItem(k) || ""; } catch (er) { return ""; } };
 async function entCodeGo(e) {
   e.preventDefault(); const E = entState(), c = entCode(($("entC") || {}).value);
   if (E.busy) return;
   if (!entCodeOk(c)) { E.err = c ? "חייב לכלול אות וספרה, לפחות 4 תווים" : "הזינו את קוד המסעדה"; return render(); }
   E.busy = true; E.err = ""; render();
+  const oh = [OWN_CODE_H, window.__ownH].filter(Boolean); /* __ownH: לבדיקות בלבד. פותח רק את הטופס, לא נותן גישה */
+  try { if (oh.length && oh.includes(await sha256hex("mizo-own:" + c))) { Object.assign(E, { step: "own", busy: false }); return render(); } } catch (er) {}
   try {
     const d = await getDoc(doc(db, "siteCodes", c)), x = d.exists() ? d.data() : null;
     if (x && /^[a-z][a-z0-9-]{1,19}$/.test(x.site || "") && x.name) { jset(ENT_K, { c, s: x.site, n: String(x.name).slice(0, 40) }); Object.assign(E, { step: "role", role: "" }); }
@@ -4560,10 +4578,26 @@ async function entLogin(e) {
   try { await signInWithEmailAndPassword(auth, u + DOMAIN, p); }
   catch (er) { ENT_CHECK = null; E.err = authError(er); E.busy = false; render(); }
 }
+/* כניסת בעלים (בלי קוד מסעדה): אותה כניסה. כל כישלון (קוד שגוי או לא הבעלים) = "אין הרשאה" אחד, בלי לגלות אילו חשבונות קיימים */
+async function entOwnLogin(e) {
+  e.preventDefault(); const E = entState(), u = cleanUser(($("u") || {}).value), p = ($("p") || {}).value || "";
+  if (E.busy) return;
+  if (!u || !p) { E.err = "נא למלא שם משתמש וקוד אישי"; return render(); }
+  E.busy = true; E.err = ""; render();
+  ENT_CHECK = { own: true, t: Date.now() };
+  try { if (!validUser(u)) throw new Error("bad"); await signInWithEmailAndPassword(auth, u + DOMAIN, p); }
+  catch (er) { ENT_CHECK = null; const c = String((er && er.code) || ""); E.err = /network|too-many/.test(c) ? authError(er) : "אין הרשאה"; E.busy = false; render(); }
+}
 /* נקרא מ-onAuthStateChanged אחרי שהפרופיל קיים: התפקיד שנבחר מול התפקיד האמיתי במסעדה של הקוד. לא תואם → יציאה */
 async function entVerify(user) {
   const c = ENT_CHECK; ENT_CHECK = null; if (!c) return true; const E = entState(); E.busy = false;
   let p = null; try { const d = await getDoc(doc(db, "users", user.uid)); p = d.exists() ? d.data() : null; } catch (er) {}
+  if (c.own) { /* כניסת בעלים: רק הבעלים הראשי. אחר → יציאה מיד, לפני שנטען משהו */
+    if (!isOwnerP(p)) { E.err = "אין הרשאה"; await signOut(auth).catch(() => {}); return false; }
+    try { localStorage.setItem(OWN_U_K, String(p.username || "").slice(0, 30)); } catch (er) {}
+    E.err = ""; E.step = entGet() ? "role" : "code"; E.justIn = true; S.hello = { at: Date.now(), n: (p && (p.name || p.username)) || "" }; setTimeout(render, 1300);
+    return true;
+  }
   const real = entryRoleOf(p, c.site);
   if (!real || real !== c.role) { E.err = !real ? "אין לך גישה למסעדה הזו" : "אין לך הרשאה לתפקיד הזה"; await signOut(auth).catch(() => {}); return false; }
   sessionSafe("mzdemo-rosie-site", c.site); E.err = ""; E.step = "role"; E.justIn = true; S.hello = { at: Date.now(), n: (p && (p.name || p.username)) || "" }; setTimeout(render, 1300);
@@ -5270,7 +5304,7 @@ const ROLE_FROM = ["pending", "rosie", "prod"], ROLE_TO = ["rosie", "prod", "blo
 const roleOpts = (u) => {
   if (!can.owner()) return Object.keys(ROLES).filter((r) => r === u.role || (ROLE_FROM.includes(u.role) && ROLE_TO.includes(r))).map((r) => pickOf(u, r, S.site));
   const L = ["pending", u.role === "fmgr" ? "fmgr" : "admin", "prep", "snap", "blocked"];
-  if (["rosie", "prod", "blocked"].includes(u.role)) L.splice(1, 0, "rosie", "prod"); /* מי שכבר טבח (או חסום, אפשר להחזיר) */
+  if (["pending", "rosie", "prod", "blocked"].includes(u.role)) L.splice(1, 0, "rosie", "prod"); /* ממתין (הבעלים מאשר ישר כטבח), מי שכבר טבח, או חסום (אפשר להחזיר) */
   return L;
 };
 const ROLE_PICK = { prep: ["admin", "prod"], admin: ["admin", "order"] }; /* בחירה ← [מפתח תפקיד, landing]. הנחיתה נכתבת רק לבחירה של שף/מנהל הכנות */
@@ -7234,7 +7268,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.2";
+const APP_VER = "2.18.3";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -8381,7 +8415,7 @@ function impSheet(sh) {
     return `<h3 class="sht">בדיקה לפני הוספה</h3><p class="gfoot">${sh.local ? "נמצאו" : "מיזו מצא"} ${num(sh.items.length)} הכנות. מסמנים מה להוסיף ומתקנים קטגוריה.</p>
       ${nu ? `<div class="grp"><label class="srow"><span class="st"><b>קטגוריה לשורות בלי קטגוריה</b><small>${num(nu)} שורות</small></span><select data-impdef="1" aria-label="קטגוריה לשורות בלי קטגוריה">${CATS.map((c) => `<option ${c === sh.defCat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label></div>` : ""}
       <p class="err">${esc(sh.err || "")}</p>
-      <div class="grp">${sh.items.map((x, i) => `<label class="srow"><input type="checkbox" data-imk="${i}" ${x.on ? "checked" : ""} aria-label="${esc(x.n)}"><span class="st"><b>${esc(x.n)}</b>${x.dup ? `<small>כבר ברשימה</small>` : x.maybe ? `<small>אולי כותרת</small>` : ""}</span>
+      <div class="grp">${sh.items.map((x, i) => `<label class="srow"><input type="checkbox" data-imk="${i}" ${x.on ? "checked" : ""} aria-label="${esc(x.n)}"><span class="st"><b>${esc(x.n)}</b>${x.dup ? `<small>כבר ברשימה</small>` : x.maybe ? `<small>אולי כותרת</small>` : x.g ? `<small>קטגוריה מוצעת</small>` : ""}</span>
         <select data-imc="${i}" aria-label="קטגוריה">${CATS.map((c) => `<option ${c === x.c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>`).join("")}</div>
       <div class="sbtns"><button class="btn" id="impOk" ${on && !sh.busy ? "" : "disabled"}>הוספה (${on})</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
   }
@@ -8398,6 +8432,16 @@ function impSheet(sh) {
     <label class="btn ghost full impfile" for="impFile">צילום או קובץ אקסל</label><input type="file" id="impFile" accept="image/*,.xlsx,.xls,.csv" hidden>
     <p class="impnote">צילום ואקסל נקראים בשרת, עד 5 דקות</p>`;
 }
+/* הצעת קטגוריה לפי מילים בשם ההכנה (בלי AI, בלי שרת). רק במסעדה עם 6 הקטגוריות הקבועות (REG_CATS). המנהל משנה במסך הבדיקה */
+const CAT_KW = [
+  ["בישולים", /^(ציר|מרק|תבשיל)/],
+  ["רטבים", /רוטב|רטב|איולי|מיונז|ויניגרט|צ׳ימיצ׳ורי|צ'ימיצ'ורי|פסטו|טחינה|סלסה|שמנת חמוצה|דרסינג|גלייז|סירופ|קרם|מטבל|ממרח|חומוס|באבא|לבנה|זחוג|סחוג|עמבה|חריימה/],
+  ["בשר ודגים", /בשר|עוף|פרגית|חזה|כרעיים|כבד|קבב|קציצ|המבורגר|אנטריקוט|סינטה|פילה|צלעות|אסאדו|שווארמה|טלה|בקר|הודו|נקניק|דג|סלמון|טונה|לברק|דניס|מוסר|בורי|שרימפס|קלמרי|פירות ים|סביצ׳ה|סביצ'ה|טרטר|קרפצ׳יו|קרפצ'יו/],
+  ["בישולים", /מבושל|בישול|תבשיל|מרק|ציר|אורז|קוסקוס|פתיתים|פסטה|ניוקי|פירה|קונפי|מקורמל|צלוי|קלוי|אפוי|מטוגן|טיגון|תפו״א|תפוחי אדמה|עדשים|שעועית|חומוס מבושל|פריקי|בורגול|קינואה|רזוטו|שקשוקה|ריבה|קומפוט/],
+  ["יבשים ושימורים", /יבש|תבלין|קמח|סוכר|מלח|פירורי|פנקו|אגוז|שקד|בוטנ|גרעינ|צנובר|שומשום|קרוטון|קרקר|שימור|כבוש|חמוצ|זית|קטניות|אבקה|דבש/],
+  ["ירקות וחיתוכים", /ירק|חתוך|חיתוך|קצוץ|פרוס|קוביות|ג׳וליאן|ג'וליאן|סלט|עגבני|מלפפון|בצל|שום|גזר|פלפל|חסה|כרוב|ברוקולי|חציל|קישוא|פטרוז|כוסברה|נענע|שמיר|בזיליקום|עשבי|פטריות|לימון|תפוח|אבוקדו|צנונית|סלרי|תרד|רוקט|עלים/],
+];
+function catGuess(n) { const v = String(n || ""); if (!REG_CATS.every((c) => CATS.includes(c))) return ""; for (const [c, re] of CAT_KW) if (CATS.includes(c) && re.test(v)) return c; return ""; }
 /* פענוח מקומי של רשימה מודבקת או CSV, בלי שרת: שורה = הכנה. קטגוריה אופציונלית אחרי פסיק, טאב או " - ". בלי מספור ותבליטים */
 function parseImp(txt) {
   const have = new Set(items(true).map((it) => String(it.n).trim())), seen = new Set(), list = [];
@@ -8427,8 +8471,8 @@ function parseImp(txt) {
     if (name.length < 2 || /^[\d\s.,%]+$/.test(name) || seen.has(name)) continue;
     seen.add(name); total++;
     if (list.length >= IMP_MAX) continue;
-    const dup = have.has(name);
-    list.push({ n: name, c: cat || def, u: !cat, dup, maybe, on: !dup && !maybe });
+    const dup = have.has(name), g = cat || clean(tk[1]) ? "" : catGuess(name); /* בלי קטגוריה בכלל בשורה: הצעה לפי מילים בשם. קטגוריה לא מוכרת נשארת לבחירת המנהל */
+    list.push({ n: name, c: cat || g || def, u: !cat && !g, g: !!g, dup, maybe, on: !dup && !maybe });
   }
   return { list, total, def };
 }
@@ -8582,6 +8626,8 @@ async function siteSnap(x, from, to, today) {
 }
 /* חדר נתונים: קריאה בלבד. שף — המסעדה שלו, בעלים — רק המסעדות שלו (chiefOf). בלי שמות אנשים, בלי דוחות מיזו ובלי כלי בעלים */
 const roomSites = () => (can.group() ? grpSites() : SITES.filter((x) => x.k === S.site));
+/* המסעדה שמוצגת בסקירה: מה שנבחר, אחרת המסעדה שנמצאים בה עכשיו, אחרת הראשונה */
+const roomK = (L) => (L.some((x) => x.k === S.rk) ? S.rk : L.some((x) => x.k === S.site) ? S.site : (L[0] || {}).k);
 async function loadRoom() {
   if (S.roomBusy) return; S.roomBusy = true;
   const today = todayKey(), from = dkey(addDays(new Date(), -6)), to = dkey(addDays(new Date(), 8)), out = { at: Date.now(), sites: {} };
@@ -8743,7 +8789,7 @@ function viewOverview() {
   if (!S.room || Date.now() - S.room.at > ROOM_TTL) loadRoom();
   const L = roomSites();
   if (!S.room) return `<div data-room class="ov">${SKEL}</div>`;
-  const k = L.some((x) => x.k === S.rk) ? S.rk : (L[0] || {}).k, s = S.room.sites[k], here = k === S.site;
+  const k = roomK(L), s = S.room.sites[k], here = k === S.site;
   let h = `<div data-room class="ov">`;
   if (!s || s.err) return h + `<div class="card ovhero"><p class="cap">${s ? "לא נטען" : "טוען…"}</p></div></div>`;
   const M = s.money, TG = tgtOf(M && M.set), r1 = (v) => Math.round(v * 10) / 10, W8 = M && M.w8;
@@ -8916,8 +8962,8 @@ function viewGroup() {
 }
 /* גישה למסעדות: רק הבעלים קובע מי נכנס לאן, באיזה תפקיד, ומי מנהל ראשי */
 const AR_T = { none: "אין גישה", pending: "ממתין", rosie: ROLES.rosie, prod: ROLES.prod, admin: ROLES.admin, prep: "מנהל הכנות", fmgr: ROLES.fmgr, snap: ROLES.snap, blocked: ROLES.blocked };
-/* בטבלת הגישה: טבחים ו"מנהל מסעדה" הישן רק למי שכבר מחזיק בהם במסעדה הזו */
-const accessOpts = (cur) => { const L = ["none", "pending", cur === "fmgr" ? "fmgr" : "admin", "prep", "snap", "blocked"]; if (["rosie", "prod", "blocked"].includes(cur)) L.splice(2, 0, "rosie", "prod"); return L; };
+/* בטבלת הגישה: טבחים רק למי שממתין (הבעלים מאשר ישר כטבח) או כבר טבח/חסום במסעדה הזו. "מנהל מסעדה" הישן רק למי שכבר מחזיק בו */
+const accessOpts = (cur) => { const L = ["none", "pending", cur === "fmgr" ? "fmgr" : "admin", "prep", "snap", "blocked"]; if (["pending", "rosie", "prod", "blocked"].includes(cur)) L.splice(2, 0, "rosie", "prod"); return L; };
 function accessLine(u) {
   if (isOwnerP(u)) return "בעלים · הכול";
   if (Array.isArray(u.chiefOf) && u.chiefOf.length) return "בעלים · " + SITES.filter((x) => u.chiefOf.includes(x.k)).map((x) => x.n).join(" · ");
@@ -9317,7 +9363,7 @@ function viewApp() {
   document.body.classList.toggle("has-tmini", coach.startsWith("<button"));
   const glow = S.tab === "prod" && S.allDone ? "g" : S.tab === "control" || S.tab === "settings" ? "n" : "";
   const bk = S.tab === "dishes" && S.lab === "book" && perm("book") && !S.re;
-  const RS = S.tab === "room" ? roomSites() : [], rk = RS.some((x) => x.k === S.rk) ? S.rk : (RS[0] || {}).k;
+  const RS = S.tab === "room" ? roomSites() : [], rk = roomK(RS);
   const rkSw = RS.length > 1 ? `<span class="popwrap"><button class="glassbtn cap" id="rkBtn" data-pop="rk" aria-haspopup="menu" aria-expanded="${S.pop === "rk"}">${esc((RS.find((x) => x.k === rk) || {}).f || "")} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>${S.pop === "rk" ? `<div class="pop" role="menu" aria-label="מסעדה">${RS.map((x) => `<button role="menuitemradio" data-rk="${esc(x.k)}" aria-pressed="${x.k === rk}">${esc(x.f)}</button>`).join("")}</div>` : ""}</span>` : "";
   const sub2 = bk && S.rv ? (S.book && S.book[S.rv] && S.book[S.rv].ai === "review" && !canReview() ? "" : `<button class="navedit" id="rvEdit">עריכה</button>`) : bk && S.book && Object.keys(S.book).length ? `<button class="navedit" id="bNew">＋ חדש</button>` : S.tab === "settings" || S.tab === "control" || S.tab === "dishes" ? "" : `<span class="navend">${S.tab === "order" && S.order !== null ? `<button class="glassbtn dots" id="moreBtn" aria-label="עוד אפשרויות" aria-pressed="${!!S.onlyOrdered}">${DOTS}</button>` : S.tab === "prod" && labSegs().length ? `<button class="glassbtn dots" id="moreProd" aria-label="עוד">${DOTS}</button>` : ""}${homeOn() ? `<button class="glassbtn hm-tl" id="toolsBtn" aria-label="כלים">${hic("tools")}</button>` : ""}<button class="avatar" id="menu" aria-label="הגדרות">${esc(initials(myName()))}</button></span>`;
   if (S.tab === "home") return `<div class="glow ${glow}" aria-hidden="true"></div><header class="hm-hd"><div class="wrap">${homeTop()}${fnRole() === "owner" ? `<h1 class="hc-sr">סקירה</h1>` : `<h1 class="hm-hi">${esc(title)}</h1><p class="hm-date">${esc(new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }))}</p>`}</div></header>
@@ -9451,6 +9497,7 @@ app.addEventListener("submit", (e) => {
   if (e.target.id === "authF") return S.authMode === "signup" ? doSignup(e) : doLogin(e);
   if (e.target.id === "entF") return entCodeGo(e);
   if (e.target.id === "entL") return entLogin(e);
+  if (e.target.id === "entO") return entOwnLogin(e);
   if (e.target.id === "entS") return entSignup(e);
   e.preventDefault();
   /* design-next 5d: טופס הפרטים בדף הבית לא נשלח לשום שרת. עם וואטסאפ: נפתחת הודעה עם הפרטים, והמבקר שולח בעצמו */
@@ -9823,7 +9870,7 @@ app.addEventListener("click", (e) => {
   if (d.askre) { askClaude(d.askre); return; }
   if (d.repre) { const r = (S.repReq || []).find((x) => x.id === d.repre); if (r) requestReport(r.kind, r.id); return; }
   if (t.id === "consentOk") { saveConsent(); return; }
-  if (d.rise != null || d.muted) { const L = roomSites(), k = L.some((x) => x.k === S.rk) ? S.rk : (L[0] || {}).k; S.sheet = d.muted ? { type: "muted", site: k } : { type: "rise", site: k, k: d.rise }; render(); return; }
+  if (d.rise != null || d.muted) { const k = roomK(roomSites()); S.sheet = d.muted ? { type: "muted", site: k } : { type: "rise", site: k, k: d.rise }; render(); return; }
   if (d.unmute) { riseUnmute(d.unmute); return; }
   if (d.rcpt && perm("money") && S.sheet && S.sheet.type === "rise" && S.sheet.site === S.site) { const [id, li] = d.rcpt.split("|"); openRcpt(id, li); return; } /* C2: מהתראת מחיר לקבלה עצמה */
   if (t.id === "riseMute") { riseMute(); return; }
@@ -10112,7 +10159,7 @@ app.addEventListener("change", (e) => {
   if (t.id === "fileTabit") { const f = t.files && t.files[0]; t.value = ""; if (f) uploadTabit(f); return; }
   if (t.id === "fileZ") { const f = t.files && t.files[0]; t.value = ""; if (f) saveZ(f); return; }
   if (t.id === "impFile") { const f = t.files && t.files[0]; t.value = ""; if (f) impFromFile(f); return; }
-  if (S.sheet && S.sheet.type === "imp" && t.dataset.imc != null && S.sheet.items) { S.sheet.items[+t.dataset.imc].c = t.value; S.sheet.items[+t.dataset.imc].u = false; return; }
+  if (S.sheet && S.sheet.type === "imp" && t.dataset.imc != null && S.sheet.items) { S.sheet.items[+t.dataset.imc].c = t.value; S.sheet.items[+t.dataset.imc].u = false; S.sheet.items[+t.dataset.imc].g = false; return; }
   if (S.sheet && S.sheet.type === "imp" && t.dataset.impdef != null && S.sheet.items && CATS.includes(t.value)) { S.sheet.defCat = t.value; S.sheet.items.forEach((x) => { if (x.u) x.c = t.value; }); render(); return; }
   if (S.sheet && S.sheet.type === "imp" && t.dataset.imk != null && S.sheet.items) { S.sheet.items[+t.dataset.imk].on = t.checked; render(); return; }
   if (S.sheet && S.sheet.type === "photo" && t.dataset.pf) S.sheet.f[t.dataset.pf] = t.value;
