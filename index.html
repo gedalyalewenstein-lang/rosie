@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-Thq00AATEpl8QbrthOI12zZ4yuRpnvx6c7z5NmdxT/E=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-V2DJ+A19mgVgfzB4AbHGW1r1wENERPmfDxduv9bsXGk=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="mizo">
 <title>מיזו · אפליקציה לניהול מטבח | Food cost ועלות מנה</title>
-<link rel="manifest" href="manifest.json?v=2.18.4">
+<link rel="manifest" href="manifest.json?v=2.18.5">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3514,6 +3514,10 @@ button.hm-card{cursor:pointer}
 .dwr-t .ib svg{width:21px;height:21px;stroke:var(--tint);stroke-width:1.9}
 .dwr-t[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--tint)}
 .dwr-g+.dwr-calc{margin-top:-12px}
+/* v2: הרחבות בתוך המגירה (להציג לי גם…, שפה) — שורות משנה מיושרות לטקסט של השורה שפתחה אותן */
+.dwr .srow.dwr-sub{min-height:48px;padding-inline-start:60px}
+.dwr .dwr-lang>.srow:first-child::before{content:"";position:absolute;top:0;inset-inline:58px 0;height:.5px;background:var(--separator)}
+.dwr .srow.dwr-sub .sv{color:var(--tint);font-weight:700}
 .dwr a.srow{text-decoration:none;color:inherit}
 .dwr-n{min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font:700 13px/24px var(--ui);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
 .dwr-seg{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px;width:184px}
@@ -8374,7 +8378,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.4";
+const APP_VER = "2.18.5";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -8457,42 +8461,7 @@ function viewSettings() {
   if (S.set === "room" && (can.admin() || can.group())) return viewRoom();
   if (S.set === "team" && mgrTeamOn()) return viewTeamMgr();
   if (S.set === "perm" && permMgr()) return viewPerm();
-  const th = themePref();
-  let h = `<div class="prof"><span class="pav">${esc(initials(myName()))}</span><div><b>${esc(myName())}</b><small>${can.owner() ? "בעלים" : roleLabel(S.profile, S.site)}<span>, ${esc(siteOf(S.site).f)}</span></small></div></div>`;
-  if (!IS_DEMO) h += grp([ /* דמו: בלי קוד אישי */
-    row({ icon: ICB("#8E8E93", IC.key), t: "שם משתמש", v: `<span class="code" dir="ltr">${esc((S.profile && S.profile.username) || "")}</span>`, right: `<button class="tlink" id="copyCode">העתקה</button>` }),
-    ...(IS_DEMO ? [] : [row({ id: "pwBtn", icon: ICB("#0A84FF", IC.lock), t: "שינוי קוד אישי", chev: true })]),
-  ], "החשבון שלי");
-  h += grp([
-    ...(IS_DEMO ? [] : [row({ id: "pushBtn", icon: ICB("#FF453A", IC.bell), t: "התראות", s: S.pushOn ? "פעילות בטלפון הזה" : "לא פעילות בטלפון הזה", right: `<span class="sw ${S.pushOn ? "on" : ""}" aria-hidden="true"></span>` })]),
-    ((TH) => `<div class="popwrap"><button class="srow" id="themeRow" data-pop="theme" aria-haspopup="menu" aria-expanded="${S.pop === "theme"}">${ICB("", IC.moon)}<span class="st"><b>מראה</b></span><span class="sv">${TH.find((x) => x[0] === th)[1]}</span><span class="schev"></span></button>${S.pop === "theme" ? `<div class="pop end" role="menu" aria-label="מראה">${TH.map(([k, l]) => `<button role="menuitemradio" data-theme="${k}" aria-pressed="${th === k}">${l}</button>`).join("")}</div>` : ""}</div>`)([["dark", "כהה"], ["light", "בהיר"], ["auto", "אוטומטי"]]),
-    `<div class="popwrap"><button class="srow" id="langRow" data-pop="lang" aria-haspopup="menu" aria-expanded="${S.pop === "lang"}">${ICB("", IC.globe)}<span class="st"><b>שפה</b></span><span class="sv">${(LANGS.find((x) => x[0] === LANG) || LANGS[0])[1]}</span><span class="schev"></span></button>${S.pop === "lang" ? `<div class="pop end" role="menu" aria-label="שפה">${LANGS.map(([k, l]) => `<button role="menuitemradio" data-lang="${k}" aria-pressed="${LANG === k}" lang="${k}">${l}</button>`).join("")}</div>` : ""}</div>`,
-  ], "במכשיר הזה");
-  { const v = []; /* החלפה, חדר בקרה, נתונים, מסך ייצור: קבוצה אחת "ניהול", אותו סדר */
-    if (mySites().length > 1) v.push(row({ id: "siteSw", icon: ICB("var(--acc)", IC.users), t: "החלפת מסעדה", v: esc(siteOf(S.site).f), chev: true }));
-    if (can.group()) v.push(row({ id: "ctlBtn", icon: ICB("", IC.shield), t: "חדר בקרה", chev: true }));
-    if ((can.admin() || can.group()) && !ovOn()) v.push(row({ data: 'data-setp="room"', icon: ICB("#30D158", IC.speed), t: "נתונים", chev: true }));
-    if (mgrTeamOn()) { const pn = teamMgrList().pend.length; v.push(row({ data: 'data-setp="team"', icon: ICB("#FF9F0A", IC.users), t: "צוות", v: pn ? `<span class="pill warn">${num(pn)} ממתינים</span>` : "", chev: true })); }
-    if (can.admin()) v.push(row({ id: "pmBtn", icon: ICB("", IC.screen), t: "מסך ייצור", chev: true }));
-    if (codeMgr()) v.push(row({ id: "rsetBtn", icon: ICB("#30D158", IC.key), t: "הגדרות מסעדה", s: "שם וקוד המסעדה", chev: true }));
-    if (permMgr()) v.push(row({ data: 'data-setp="perm"', icon: ICB("#30D158", IC.lock), t: "אפשרויות לעובדים", chev: true }));
-    /* סגירת ערב: המתג הנפרד הזה רק לבעלים הראשי. מנהל המסעדה מגיע לאותו perm.close דרך "אפשרויות לעובדים" (החוק permOnly, רק למסעדה שלו) */
-    if (can.owner() && !IS_DEMO) v.push(row({ id: "closeSw", icon: ICB("#FF9F0A", IC.camera), t: "סגירת ערב", s: "בסוף הערב מצלמים את דוח הקופה, ככה נכנסות המכירות", right: `<span class="sw ${permRoles("close").includes("rosie") ? "on" : ""}" aria-hidden="true"></span>` }));
-    if (v.length) h += grp(v, "ניהול"); }
-  /* v2 (13-roles): מה שאין לבעלים כברירת מחדל — מתג לכל פונקציה, כבוי. רק מסתיר/מציג במסך שלו */
-  if (fnRole() === "owner" && !IS_DEMO) h += grp(FN_OWN.map((k) => { const on = ownShow(k); return `<button class="srow" data-oshow="${esc(k)}" aria-pressed="${on ? "true" : "false"}"><span class="st"><b>${esc(FN[k][1])}</b></span><span class="sw ${on ? "on" : ""}" aria-hidden="true"></span></button>`; }), "להציג לי גם…", "כבוי = לא מופיע אצלך. הצוות ממשיך כרגיל");
-  if (canExport()) h += grp([row({ id: "expAll", icon: ICB("#8E8E93", IC.doc), t: "ייצוא מלא", chev: true }),
-    ...(canTargets() ? [row({ id: "tgtBtn", icon: ICB("#30D158", IC.speed), t: "יעדי עלות", s: "Food / Prime", v: `<span dir="ltr">${fmt(tgtOf(S.settings).f)}% / ${fmt(tgtOf(S.settings).p)}%</span>`, chev: true })] : [])], esc(SN()));
-  h += grp([
-    row({ data: 'data-setp="guide"', icon: ICB("#30D158", IC.help), t: "מדריך קצר", chev: true }),
-    ...(IS_DEMO ? [] : [row({ id: "ideaBtn", icon: ICB("#FFD60A", IC.idea), t: "הצעה לשיפור", chev: true })]),
-    row({ id: "legalGo", icon: ICB("#8E8E93", IC.lock), t: "פרטיות ותנאי שימוש", chev: true }),
-    ...(IS_DEMO ? [] : [row({ id: "aboutMizo", icon: ICB("#30D158", IC.info), t: "על מיזו", s: "מה מיזו עושה ולמי", chev: true })]),
-    ...(IS_DEMO ? [] : [row({ data: 'data-setp="about"', icon: ICB("#FF6F91", IC.info), t: "אודות", v: `mizo ${APP_VER}`, chev: true })]),
-    ...(IS_DEMO ? [row({ id: "demoWa", icon: ICB("#3DDC97", IC.spark || IC.ai), t: "רוצים את זה במסעדה שלכם?", s: "דברו איתנו בוואטסאפ", chev: true })] : []),
-  ]);
-  h += `<div class="grp"><button class="srow center" id="logout"><b class="danger">יציאה מהחשבון</b></button></div>`;
-  return h;
+  return ""; /* v2: המסך הראשי של ההגדרות עבר כולו למגירה (74-sheet). כאן רק המסכים הפנימיים; render מחזיר ללשונית הקודמת אם אין מסך פנימי תקין */
 }
 function viewAbout() {
   return `<div class="about">${SIGN}</div>` +
@@ -10316,19 +10285,38 @@ function viewSheet() {
       waste, cancelRow()])
       : S.tab === "prod" ? sec("ייצור", dl, [waste, labSegs().length ? cancelRow() : ""]) : "";
     const th = themePref(), pn = mgrTeamOn() ? teamMgrList().pend.length : 0;
+    /* v2: כל מה שהיה במסך ההגדרות — כאן. אותם מזהים, אותן בדיקות הרשאה כמו ב-viewSettings שהיה */
+    const own = fnRole() === "owner" && !IS_DEMO, lg = (LANGS.find((x) => x[0] === LANG) || LANGS[0])[1];
     const mgr = sec("ניהול", many ? "" : esc(siteOf(S.site).f), [
+      many ? row({ data: 'data-sitesw="1"', icon: ib(IC.users), t: "החלפת מסעדה", v: esc(siteOf(S.site).f), chev: true }) : "",
       can.group() ? row({ id: "ctlBtn", icon: ib(IC.shield), t: "חדר בקרה", chev: true }) : "",
-      mgrTeamOn() ? row({ data: 'data-hgo="team"', icon: ib(IC.users), t: "צוות", right: pn ? `<i class="dwr-n" aria-label="${num(pn)} ממתינים">${num(pn)}</i>` : "", chev: true }) : "",
+      (can.admin() || can.group()) && !ovOn() ? row({ data: 'data-setp="room"', icon: ib(IC.speed), t: "נתונים", chev: true }) : "",
+      mgrTeamOn() ? row({ data: 'data-setp="team"', icon: ib(IC.users), t: "צוות", right: pn ? `<i class="dwr-n" aria-label="${num(pn)} ממתינים">${num(pn)}</i>` : "", chev: true }) : "",
       can.admin() ? row({ id: "pmBtn", icon: ib(IC.screen), t: "מסך ייצור", chev: true }) : "",
-      codeMgr() ? row({ id: "rsetBtn", icon: ib(IC.key), t: "הגדרות מסעדה", chev: true }) : ""]);
+      codeMgr() ? row({ id: "rsetBtn", icon: ib(IC.key), t: "הגדרות מסעדה", s: "שם וקוד המסעדה", chev: true }) : "",
+      permMgr() ? row({ data: 'data-setp="perm"', icon: ib(IC.lock), t: "אפשרויות לעובדים", chev: true }) : "",
+      can.owner() && !IS_DEMO ? row({ id: "closeSw", icon: ib(IC.camera), t: "סגירת ערב", s: "בסוף הערב מצלמים את דוח הקופה, ככה נכנסות המכירות", right: `<span class="sw ${permRoles("close").includes("rosie") ? "on" : ""}" aria-hidden="true"></span>` }) : "",
+      canExport() && canTargets() ? row({ id: "tgtBtn", icon: ib(IC.speed), t: "יעדי עלות", v: `<span dir="ltr">${fmt(tgtOf(S.settings).f)}% / ${fmt(tgtOf(S.settings).p)}%</span>`, chev: true }) : "",
+      canExport() ? row({ id: "expAll", icon: ib(IC.doc), t: "ייצוא מלא", chev: true }) : "",
+      own ? `<button class="srow" id="dwShow" aria-expanded="${!!sh.oshow}">${ib(IC.eye)}<span class="st"><b>להציג לי גם…</b><small>כבוי = לא מופיע אצלך</small></span><span class="schev">‹</span></button>` : "",
+      own && sh.oshow ? FN_OWN.map((k) => { const on = ownShow(k); return `<button class="srow dwr-sub" data-oshow="${esc(k)}" aria-pressed="${on ? "true" : "false"}"><span class="st"><b>${esc(FN[k][1])}</b></span><span class="sw ${on ? "on" : ""}" aria-hidden="true"></span></button>`; }).join("") : ""]);
     const me = sec("החשבון שלי", "", [
-      IS_DEMO ? "" : row({ id: "pushBtn", icon: ib(IC.bell), t: "התראות", right: `<span class="sw ${S.pushOn ? "on" : ""}" aria-hidden="true"></span>` }),
+      IS_DEMO ? "" : row({ icon: ib(IC.key), t: "שם משתמש", v: `<span class="code" dir="ltr">${esc((S.profile && S.profile.username) || "")}</span>`, right: `<button class="tlink" id="copyCode">העתקה</button>` }),
+      IS_DEMO ? "" : row({ id: "pwBtn", icon: ib(IC.lock), t: "שינוי קוד אישי", chev: true }),
+      IS_DEMO ? "" : row({ id: "pushBtn", icon: ib(IC.bell), t: "התראות", s: S.pushOn ? "פעילות בטלפון הזה" : "לא פעילות בטלפון הזה", right: `<span class="sw ${S.pushOn ? "on" : ""}" aria-hidden="true"></span>` }),
       row({ icon: ib(IC.moon), t: "מראה", right: `<div class="seg dwr-seg" role="group" aria-label="מראה">${[["auto", "אוטו׳"], ["light", "בהיר"], ["dark", "כהה"]].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${th === k}">${l}</button>`).join("")}</div>` }),
-      IS_DEMO ? "" : row({ id: "pwBtn", icon: ib(IC.lock), t: "קוד אישי", chev: true }),
-      row({ id: "dwHelp", icon: ib(IC.help), t: "עזרה", s: "כל ההגדרות", chev: true })]);
+      `<button class="srow" id="dwLang" aria-expanded="${!!sh.lang}">${ib(IC.globe)}<span class="st"><b>שפה</b></span><span class="sv">${lg}</span><span class="schev">‹</span></button>`,
+      sh.lang ? `<div class="dwr-lang" role="group" aria-label="שפה">${LANGS.map(([k, l]) => `<button class="srow dwr-sub" data-lang="${k}" aria-pressed="${LANG === k}" lang="${k}"><span class="st"><b>${l}</b></span>${LANG === k ? `<span class="sv">✓</span>` : ""}</button>`).join("")}</div>` : ""]);
+    const inf = sec("מידע ועזרה", "", [
+      row({ data: 'data-setp="guide"', icon: ib(IC.help), t: "מדריך קצר", chev: true }),
+      IS_DEMO ? "" : row({ id: "ideaBtn", icon: ib(IC.idea), t: "הצעה לשיפור", chev: true }),
+      row({ id: "legalGo", icon: ib(IC.lock), t: "פרטיות ותנאי שימוש", chev: true }),
+      IS_DEMO ? "" : row({ id: "aboutMizo", icon: ib(IC.info), t: "על מיזו", s: "מה מיזו עושה ולמי", chev: true }),
+      IS_DEMO ? "" : row({ data: 'data-setp="about"', icon: ib(IC.info), t: "אודות", v: `mizo ${APP_VER}`, chev: true }),
+      ...(IS_DEMO ? [row({ id: "demoWa", icon: ib(IC.spark || IC.ai), t: "רוצים את זה במסעדה שלכם?", s: "דברו איתנו בוואטסאפ", chev: true })] : [])]); /* מערך: בניית הדמו מוסיפה לפניה את "החלפת תפקיד" */
     b = `<h3 class="sht">תפריט</h3>
-      <div class="dwr-me"><span class="dwr-av" aria-hidden="true">${esc(initials(myName()))}</span><span class="dwr-who"><b>${esc(myName())}</b><small>${can.owner() ? "בעלים" : esc(roleLabel(S.profile, S.site))}</small></span>${many ? `<button class="dwr-site" data-sitesw="1" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : ""}</div>
-      ${scr}${toolsSheet(sh)}${mgr}${me}
+      <div class="dwr-me"><span class="dwr-av" aria-hidden="true">${esc(initials(myName()))}</span><span class="dwr-who"><b>${esc(myName())}</b><small>${can.owner() ? "בעלים" : esc(roleLabel(S.profile, S.site))}${many ? "" : `, ${esc(siteOf(S.site).f)}`}</small></span>${many ? `<button class="dwr-site" data-sitesw="1" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : ""}</div>
+      ${scr}${toolsSheet(sh)}${mgr}${me}${inf}
       <div class="grp"><button class="srow center" id="logout"><b class="danger">יציאה</b></button></div><p class="dwr-ver" dir="ltr">mizo ${APP_VER}</p>
       <div class="sbtns"><button class="btn ghost" id="sClose">סגירה</button></div>`; /* הופך ל-X בכותרת עם id="sClose", כמו בגיליון ⋯ שהיה */
   } else if (sh.type === "log") {
@@ -10465,6 +10453,7 @@ function viewApp() {
   }).join("");
   const tabs = tabsFor(); S.allDone = false;
   if (S.tab === "control" && !can.group()) S.tab = tabs[0][0];
+  if (S.tab === "settings" && !{ about: 1, guide: 1, room: can.admin() || can.group(), team: mgrTeamOn(), perm: permMgr() }[S.set]) { S.set = null; S.tab = S.prevTab && S.prevTab !== "settings" ? S.prevTab : tabs[0][0]; } /* v2: אין יותר מסך הגדרות ראשי — רק מסכים פנימיים */
   if (!["control", "settings", "dishes"].includes(S.tab) && !(S.tab === "room" && homeOn() && ovOn()) && !tabs.some((t) => t[0] === S.tab)) S.tab = tabs[0][0];
   const showDays = S.tab === "order" || S.tab === "prod";
   const body = { home: viewHome, room: viewRoom, order: viewOrder, prod: viewProd, data: viewData, items: viewItems, staff: viewStaff, dishes: viewLab, control: viewControl, settings: viewSettings }[S.tab]();
@@ -10480,7 +10469,7 @@ function viewApp() {
     dishes: S.lab === "book" && S.re ? [S.re.id ? "עריכת מתכון" : "מתכון חדש", ""] : S.lab === "book" && S.rv && S.book && S.book[S.rv] ? [S.book[S.rv].n, [bookCat(S.book[S.rv]), S.book[S.rv].min ? `${S.book[S.rv].min} דק׳ עבודה` : ""].filter(Boolean).join(" · ")] : S.lab === "book" && S.book && Object.keys(S.book).length ? ["מתכונים", `${Object.keys(S.book).length} מתכונים`] : [LAB_T[S.lab] || "כלים", ""], control: [CTL_T[S.ctl] || "חדר בקרה", ""], settings: [SET_T[S.set] || "הגדרות", ""],
   }[S.tab] || [SN(), ""];
   const backTo = (tabsFor().find((x) => x[0] === (S.prevTab && S.prevTab !== S.tab ? S.prevTab : "")) || tabsFor().find((x) => x[0] !== "room") || [])[1] || "חזרה";
-  const back = ["dishes", "settings", "control"].includes(S.tab) ? `<button class="navback" id="navBack"><span aria-hidden="true">‹</span> ${S.tab === "control" ? (S.ctl === "report" && !S.repObj ? "דוחות" : S.ctl ? "חדר בקרה" : "הגדרות") : S.tab === "settings" && S.set ? "הגדרות" : S.tab === "settings" ? esc(backTo) : S.tab === "dishes" && S.lab === "book" && S.re ? "ביטול" : S.tab === "dishes" && S.lab === "book" && S.rv ? "מתכונים" : "חזרה"}</button>` : "";
+  const back = ["dishes", "settings", "control"].includes(S.tab) ? `<button class="navback" id="navBack"><span aria-hidden="true">‹</span> ${S.tab === "control" ? (S.ctl === "report" && !S.repObj ? "דוחות" : S.ctl ? "חדר בקרה" : esc(backTo)) : S.tab === "settings" ? esc(backTo) : S.tab === "dishes" && S.lab === "book" && S.re ? "ביטול" : S.tab === "dishes" && S.lab === "book" && S.rv ? "מתכונים" : "חזרה"}</button>` : "";
   const nav = tabs.length > 1 ? `<nav class="tabbar" role="tablist" data-n="${tabs.length}"><i class="tlens" aria-hidden="true"></i>${tabs.map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${k === "home" && fnRole() === "owner" ? TAB_ICONS.room : TAB_ICONS[k]}<span>${l}</span>${k === "prod" && badge ? `<i class="badge">${badge}</i>` : ""}</button>`).join("")}</nav>` : "";
   const navOn = !!nav && !["settings", "control", "dishes"].includes(S.tab), barH = S.tab === "order" ? barHtml() : S.tab === "prod" ? prodBar() : S.tab === "dishes" && S.lab === "book" && S.re ? `<div class="bar sbar"><button class="btn big full" id="reSave">שמור</button></div>` : "";
   document.body.classList.toggle("has-tabbar", navOn);
@@ -10506,6 +10495,19 @@ function renderSoon() { if (rq) return; rq = requestAnimationFrame(() => { rq = 
 window.__perf = { n: 0, total: 0, max: 0 };
 /* גלילה מיידית (בלי אנימציה) — כדי שרינדור או מעבר מסך לא "ירוצו" באמצע גלילה חלקה */
 function jumpTo(y) { const r = document.documentElement, b = r.style.scrollBehavior; r.style.scrollBehavior = "auto"; window.scrollTo(0, y); r.style.scrollBehavior = b; if (typeof onScroll === "function") onScroll(); }
+/* כפתור "אחורה" של הטלפון: סוגר גיליון/מגירה פתוחה, ואחר כך חוזר ממסך פנימי (הגדרות, חדר בקרה, מתכונים), במקום לצאת מהאפליקציה לדף ישן.
+   כל שכבה פתוחה = רשומה אחת בהיסטוריה. נסגרה מתוך האפליקציה → history.go אחורה בשקט (histSkip) */
+let histD = -1, histSkip = 0; /* -1 = עוד לא נקבע: המסך הראשון אחרי כניסה לא מוסיף רשומה (נפתח ישר בשכבה = אין לאן לחזור בתוך האפליקציה) */
+function mzHist() {
+  if (!S.user || S.landing) { histD = -1; return; }
+  const d = (S.sheet ? 1 : 0) + (["settings", "control", "dishes"].includes(S.tab) ? 1 : 0);
+  if (histD < 0) { histD = d; return; }
+  try {
+    if (d > histD) { for (let i = histD; i < d; i++) history.pushState({ mzL: i + 1 }, ""); }
+    else if (d < histD && history.state && history.state.mzL) { const n = Math.min(histD - d, history.state.mzL); histSkip += n; history.go(-n); }
+  } catch (e) {}
+  histD = d;
+}
 function render() {
   const t0 = performance.now();
   if (askQ && S.sheet !== askQ.sh) { const q = askQ; askQ = null; setTimeout(() => q.res(null)); }
@@ -10513,6 +10515,7 @@ function render() {
   renderInner();
   hcMount();
   sheetTM();
+  mzHist();
   navWatch();
   ovWatch();
   burstWatch();
@@ -11020,17 +11023,15 @@ app.addEventListener("click", (e) => {
   else if (t.id === "pmNo") { S.pmQ = false; render(); }
   else if (t.id === "pmYes" || t.id === "pmOut") { S.pmode = false; S.pmQ = false; keepAwake(false); render(); jumpTo(0); }
   else if (t.id === "menu") { S.sheet = { type: "drawer" }; render(); } /* v2: המגירה האחת */
-  else if (t.id === "dwHelp") { S.sheet = null; S.prevTab = S.tab; S.tab = "settings"; S.set = null; S.enter = true; render(); jumpTo(0); } /* עזרה = מסך ההגדרות המלא, כמו שהיה */
+  else if ((t.id === "dwShow" || t.id === "dwLang") && S.sheet && S.sheet.type === "drawer") { const k = t.id === "dwShow" ? "oshow" : "lang"; S.sheet[k] = !S.sheet[k]; render(); } /* v2: הרחבה בתוך המגירה, כמו מחשבונים */
   else if (t.id === "dwCalc" && homeOn() && S.sheet && S.sheet.type === "drawer") { S.sheet.calc = !S.sheet.calc; render(); }
   else if (t.id === "navBack") {
     if (S.tab === "control" && S.ctl === "report" && S.repObj) { S.ctl = null; S.repObj = null; }
     else if (S.tab === "control" && S.ctl === "report") S.ctl = "reports";
     else if (S.tab === "control" && S.ctl) S.ctl = null;
-    else if (S.tab === "settings" && S.set) S.set = null;
-    else if (S.tab === "control") { S.tab = "settings"; S.set = null; }
     else if (S.tab === "dishes" && S.lab === "book" && S.re) { if (reDirty()) { reLeave(); return; } S.re = null; }
     else if (S.tab === "dishes" && S.lab === "book" && S.rv) { S.rv = null; keepAwake(false); if (S.rcpFrom) { S.tab = S.rcpFrom; S.rcpFrom = null; } }
-    else { S.tab = S.prevTab && S.prevTab !== S.tab ? S.prevTab : (tabsFor().find((x) => x[0] !== "room") || tabsFor()[0])[0]; }
+    else { S.set = null; S.tab = S.prevTab && S.prevTab !== S.tab ? S.prevTab : (tabsFor().find((x) => x[0] !== "room") || tabsFor()[0])[0]; }
     S.enter = true; render(); jumpTo(0);
   }
   else if (t.id === "askOk") { if (sheetBtnOk(t, "ask")) askOk(); }
@@ -11077,7 +11078,7 @@ app.addEventListener("click", (e) => {
   else if (d.repk) requestReport(d.repk);
   else if (t.id === "askGo") { e.preventDefault(); askClaude(); }
   else if (t.id === "wdBtn" && can.owner()) { S.sheet = { type: "wdays" }; render(); }
-  else if (t.id === "ctlBtn" && can.group()) { S.sheet = null; S.tab = "control"; S.ctl = null; S.repObj = null; S.enter = true; if (can.owner()) loadCtl(); loadGroup(true); render(); jumpTo(0); }
+  else if (t.id === "ctlBtn" && can.group()) { if (!["settings", "control", "dishes"].includes(S.tab)) S.prevTab = S.tab; S.sheet = null; S.tab = "control"; S.ctl = null; S.repObj = null; S.enter = true; if (can.owner()) loadCtl(); loadGroup(true); render(); jumpTo(0); }
   else if (d.carea) { S.ctlArea = d.carea; if (d.carea === "people") S.firstOrd = {}; render(); }
   else if (d.icat) { S.icat = S.icat || {}; const g = grouped(items(true)), i = g.findIndex(([c]) => c === d.icat); S.icat[d.icat] = !(S.icat[d.icat] ?? i === 0); render(); }
   else if (t.id === "addOpen") { S.addOpen = true; render(); setTimeout(() => $("nN") && $("nN").focus(), 50); }
@@ -11094,16 +11095,16 @@ app.addEventListener("click", (e) => {
   else if (d.gdel) { S.grpAsks = (S.grpAsks || []).filter((a) => a.id !== d.gdel); render(); deleteDoc(doc(db, "group", d.gdel)).catch(() => toast("לא נמחק")); }
   else if (t.id === "gAskGo") { e.preventDefault(); groupAsk(); }
   else if (d.theme) { store("rosie-theme", d.theme); applyTheme(); render(); }
-  else if (d.lang && t.closest(".seg,.pop")) { try { localStorage.setItem("mizo-lang", d.lang); } catch (er) {} location.reload(); }
+  else if (d.lang && t.closest(".seg,.pop,.dwr-lang")) { try { localStorage.setItem("mizo-lang", d.lang); } catch (er) {} location.reload(); }
   else if ((d.tmok || d.tmno || d.tmdel) && uiOk(t, null, mgrTeamOn() && !!t.closest(".tmlist"))) teamMgrAct(d.tmok ? "ok" : d.tmno ? "no" : "del", d.tmok || d.tmno || d.tmdel);
-  else if (d.setp) { S.set = d.setp; S.enter = true; render(); jumpTo(0); }
+  else if (d.setp) { if (!["settings", "control", "dishes"].includes(S.tab)) S.prevTab = S.tab; S.sheet = null; S.tab = "settings"; S.set = d.setp; S.enter = true; render(); jumpTo(0); }
   else if (t.id === "copyCode") { const c = (S.profile && S.profile.username) || ""; try { navigator.clipboard.writeText(c).then(() => toast("הקוד הועתק")).catch(() => toast(c)); } catch (er) { toast(c); } }
   else if (t.id === "pwBtn") { S.sheet = { type: "pw", err: "" }; render(); const i = $("pwOld"); if (i) i.focus(); }
   else if (t.id === "pwOk") changePassword();
   else if (t.id === "aiCapBtn") editAiCap();
   else if (t.id === "statsBtn" && can.owner() && !IS_DEMO) { S.sheet = { type: "stats" }; render(); S.statsAt = 0; loadStats(); }
   else if (t.id === "tgtBtn") editTargets();
-  else if (t.id === "closeSw" && can.owner() && !IS_DEMO && uiOk(t, null, S.tab === "settings")) { const on = permRoles("close").includes("rosie"), cur = on ? permRoles("close").filter((r) => r !== "rosie") : [...new Set(permRoles("close").concat(["rosie", "admin"]))]; S.settings = Object.assign({}, S.settings, { perm: Object.assign({}, (S.settings || {}).perm, { close: cur }) }); render(); setDoc(doc(db, CP("settings"), "app"), { perm: { close: cur } }, { merge: true }).then(() => act("perm", `סגירת ערב ${on ? "כובתה" : "הודלקה"}`)).catch(() => toast("לא נשמר")); }
+  else if (t.id === "closeSw" && can.owner() && !IS_DEMO && uiOk(t, "drawer", true)) { const on = permRoles("close").includes("rosie"), cur = on ? permRoles("close").filter((r) => r !== "rosie") : [...new Set(permRoles("close").concat(["rosie", "admin"]))]; S.settings = Object.assign({}, S.settings, { perm: Object.assign({}, (S.settings || {}).perm, { close: cur }) }); render(); setDoc(doc(db, CP("settings"), "app"), { perm: { close: cur } }, { merge: true }).then(() => act("perm", `סגירת ערב ${on ? "כובתה" : "הודלקה"}`)).catch(() => toast("לא נשמר")); }
   else if (d.sitem && can.owner()) openSiteMan(d.sitem);
   else if (t.id === "smDel" && sh && sh.type === "sitem") archiveSite(sh.k);
   else if (t.id === "smRestore" && sh && sh.type === "sitem") restoreSite(sh.k);
@@ -11183,7 +11184,7 @@ app.addEventListener("click", (e) => {
   else if (t.id === "dSave") saveDish();
   else if (t.id === "dDel") { const id = sh.id; ask({ t: `למחוק את המנה "${(S.dishes[id] || {}).n}"?`, m: "עם כל השקילות", ok: "מחיקה", danger: true }).then((ok) => { if (ok) deleteDoc(doc(db, CP("dishes"), id)).then(() => { delete S.dishes[id]; S.sheet = null; render(); toast("נמחקה"); }).catch(() => toast("לא נמחק")); }); }
   else if (t.id === "showAll") { S.showAll = !S.showAll; render(); }
-  else if (d.oshow && FN_OWN.includes(d.oshow) && fnRole() === "owner" && S.tab === "settings" && !IS_DEMO) { const k = d.oshow, on = !ownShow(k); S.profile = Object.assign({}, S.profile, { show: Object.assign({}, S.profile.show, { [k]: on }) }); render(); setDoc(doc(db, "users", S.user.uid), { show: { [k]: on } }, { merge: true }).catch(() => toast("לא נשמר")); } /* v2: מתגי "להציג לי גם…" של הבעלים, בפרופיל שלו */
+  else if (d.oshow && FN_OWN.includes(d.oshow) && fnRole() === "owner" && S.sheet && S.sheet.type === "drawer" && !IS_DEMO) { const k = d.oshow, on = !ownShow(k); S.profile = Object.assign({}, S.profile, { show: Object.assign({}, S.profile.show, { [k]: on }) }); render(); setDoc(doc(db, "users", S.user.uid), { show: { [k]: on } }, { merge: true }).catch(() => toast("לא נשמר")); } /* v2: מתגי "להציג לי גם…" של הבעלים, בפרופיל שלו */
   else if (d.haiq && aiqOn()) { S.sheet = { type: "aiq" }; render(); }
   else if (t.id === "aiqSend" && aiqOn()) aiqSend();
   else if (d.myaskdel) { S.myAsks = (S.myAsks || []).filter((a) => a.id !== d.myaskdel); render(); deleteDoc(doc(db, CP("asks"), d.myaskdel)).catch(() => toast("לא נמחק")); }
@@ -11340,6 +11341,8 @@ function jumpSpy() {
 }
 /* כפתור "אחורה" של הטלפון: בין דף הבית לטופס הכניסה ובין "על מיזו" לאפליקציה, בלי לצאת מהאתר */
 addEventListener("popstate", () => {
+  if (histSkip > 0) { histSkip--; return; } /* חזרה שהאפליקציה עצמה ביקשה (שכבה נסגרה מבפנים) */
+  if (histD > 0 && S.user && !S.landing) { histD--; if (S.sheet) { closeSheet(); if (S.sheet) { histD++; try { history.pushState({ mzL: histD }, ""); } catch (e) {} } return; } const nb = document.getElementById("navBack"); if (nb) nb.click(); else render(); return; }
   if (IS_DEMO) return;
   if (!S.user && !S.landing) { S.landing = true; render(); jumpTo(0); }
   else if (S.user && S.landing) { S.landing = false; render(); jumpTo(0); }
