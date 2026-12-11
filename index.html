@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-+9d1AMRmeJ517Gfp6NYY74StBIUKI+kr3DAiEPnEScc=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-Thq00AATEpl8QbrthOI12zZ4yuRpnvx6c7z5NmdxT/E=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="mizo">
 <title>מיזו · אפליקציה לניהול מטבח | Food cost ועלות מנה</title>
-<link rel="manifest" href="manifest.json?v=2.18.3">
+<link rel="manifest" href="manifest.json?v=2.18.4">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3478,6 +3478,49 @@ button.hm-card{cursor:pointer}
 .sheet.drawer::before{display:none}
 .sheet.drawer a.srow{text-decoration:none;color:inherit}
 .hm-fcn.none{font-size:40px;color:var(--hm-l2)}
+/* ---------- v2 מגירה אחת (האווטאר): גיליון זכוכית מלמטה, כרטיס אישי, כלים, ניהול, החשבון שלי ---------- */
+.sheet.dwr{--dwr-card:color-mix(in srgb,#fff 5%,var(--grp2));--dwr-edge:rgba(255,255,255,.08);--dwr-soft:color-mix(in srgb,var(--tint) 21%,transparent);--dwr-chip:var(--tint);--dwr-red:color-mix(in srgb,var(--red) 72%,#fff);
+  border-radius:32px 32px 0 0;padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  background:color-mix(in srgb,var(--sheet) 58%,transparent);-webkit-backdrop-filter:blur(44px) saturate(190%);backdrop-filter:blur(44px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -24px 60px rgba(0,0,0,.35)}
+:root[data-theme="light"] .sheet.dwr{--dwr-card:#fff;--dwr-edge:rgba(0,0,0,.06);--dwr-chip:color-mix(in srgb,var(--tint) 75%,#000);--dwr-red:var(--red);
+  background:color-mix(in srgb,var(--sheet) 68%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 -16px 48px rgba(0,0,0,.12)}
+@media (prefers-reduced-transparency:reduce){.sheet.dwr,:root[data-theme="light"] .sheet.dwr{background:var(--sheet);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.dwr .shh{margin-bottom:12px}
+.dwr .grp{margin:0 0 24px;border-radius:16px;background:var(--dwr-card);box-shadow:inset 0 0 0 1px var(--dwr-edge)}
+.dwr .srow .st b{color:var(--label)}.dwr .srow b.danger{color:var(--dwr-red)}.dwr .srow small{color:var(--label2)}
+.dwr .srow{min-height:54px}
+.dwr .grp .ib{width:32px;height:32px;border-radius:8px}
+.dwr .grp .ib svg{stroke:var(--label);width:17px;height:17px}
+.dwr #wasteBtn .ib{background:var(--dwr-soft)!important}.dwr #wasteBtn .ib svg{stroke:var(--tint)}
+.dwr [data-cancel] .ib{background:var(--red-soft)!important}.dwr [data-cancel] .ib svg{stroke:var(--red)}
+.dwr .grp>.srow#wasteBtn:first-child::before{display:none}
+.dwr-me{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:0 0 28px;border-radius:16px;background:var(--dwr-card);box-shadow:inset 0 0 0 1px var(--dwr-edge)}
+.dwr-av{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 17px/1 var(--ui);color:var(--on-tint);background-color:var(--tint);background-image:linear-gradient(150deg,color-mix(in srgb,var(--tint) 70%,#fff),var(--tint))}
+:root[data-theme="light"] .dwr-av{background-image:linear-gradient(150deg,color-mix(in srgb,var(--tint) 85%,#fff),var(--tint))}
+.dwr-who{flex:1;min-width:0}
+.dwr-who b{display:block;font:700 17px/1.25 var(--ui);color:var(--label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dwr-who small{display:block;font-size:15px;color:var(--label2)}
+.dwr-site{display:inline-flex;align-items:center;gap:4px;min-height:44px;max-width:45%;padding:0 12px;border:0;border-radius:999px;background:var(--tint-soft);color:var(--dwr-chip);font:600 15px/1 var(--ui);cursor:pointer;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwr-site svg{width:12px;height:12px;flex:none;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dwr-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 8px}
+.dwr-h b{font:700 22px/1.2 var(--ui);letter-spacing:-.3px;color:var(--label)}
+.dwr-h span{font-size:15px;color:var(--label2)}
+.dwr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.dwr-t{min-height:96px;padding:12px 8px;border:0;border-radius:16px;background:var(--dwr-card);box-shadow:inset 0 0 0 1px var(--dwr-edge);color:var(--label);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 13px/1.2 var(--ui);text-align:center;cursor:pointer;transition:transform var(--t-press,120ms) var(--ease)}
+.dwr-t:active{transform:scale(.96)}
+.dwr-t .ib{width:40px;height:40px;border-radius:12px;background:var(--dwr-soft)!important}
+.dwr-t .ib svg{width:21px;height:21px;stroke:var(--tint);stroke-width:1.9}
+.dwr-t[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--tint)}
+.dwr-g+.dwr-calc{margin-top:-12px}
+.dwr a.srow{text-decoration:none;color:inherit}
+.dwr-n{min-width:24px;height:24px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font:700 13px/24px var(--ui);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+.dwr-seg{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px;width:184px}
+.dwr-seg button{min-height:30px;padding:4px 0;white-space:nowrap}
+.dwr .srow .center,.dwr .srow.center{justify-content:center}
+.dwr-ver{margin:-12px 0 0;text-align:center;font-size:12px;color:var(--label2)}
+@media (prefers-reduced-motion:reduce){.dwr-t{transition:none}.dwr-t:active{transform:none}}
 
 </style>
 </head>
@@ -7153,12 +7196,11 @@ function prodTools() { return ""; }
 const rcpOf = (it) => { const B = S.book; if (!B) return ""; const n = String(it.n).trim(); return Object.keys(B).find((id) => B[id] && String(B[id].n || "").trim() === n && !B[id].prop) || ""; };
 function prodBar() {
   if (S.tab !== "prod" || !S.catalog || S.order === null || S.prod === null) return "";
-  const o = O(), list = hasApproved(o) ? items(true).filter((it) => prodQty(it.k) > 0) : [], left = list.filter((it) => !isDone(it.k)).length;
-  /* הזמנה ממתינה ביום הנבחר: הסרגל מציג כמה קופסאות + "אישור" (אותו id, טקסט ו-listener). "רישום פחת" נשאר ב-⋯ */
+  const o = O();
+  /* הזמנה ממתינה ביום הנבחר: הסרגל מציג כמה קופסאות + "אישור" (אותו id, טקסט ו-listener). "רישום פחת" עבר למגירה (האווטאר) */
   if (o.status === "pending" && canApprove()) { const tot = [...new Set([...Object.keys(o.sent || {}), ...Object.keys(approveDraft)])].filter(okKey).reduce((a, k) => a + approvalQty(k), 0);
     return `<div class="bar pbar"><div class="barin"><div class="sum"><b dir="ltr">${num(tot)}</b><span>${tot === 1 ? "קופסה" : "קופסאות"}</span></div><button class="btn big" id="approve">✓ אישור${Object.keys(approveDraft).length ? " עם התיקונים" : ""}</button></div></div>`; }
-  if (!fnUI("waste")) return "";
-  return `<div class="bar pbar"><div class="barin"><div class="sum">${list.length ? `<b dir="ltr">${left}</b><span>נשארו</span>` : ""}</div><button class="btn ghost" id="wasteBtn">${I.trash}<span>רישום פחת</span></button></div></div>`;
+  return "";
 }
 function viewProd() {
   if (!S.book && perm("book") && !S.bLoading) { S.bLoading = true; loadBook().finally(() => { S.bLoading = false; }); }
@@ -7303,7 +7345,7 @@ const HM_ROLE = { cook: "טבח", mgr: "מנהל מטבח", owner: "בעלים" 
 /* שורה עליונה: לוגו, שם המסעדה (החלפה כשיש יותר מאחת), תפקיד, כלים והגדרות */
 function homeTop() {
   const many = mySites().length > 1, nm = esc(siteOf(S.site).f);
-  return `<div class="hm-top"><span class="hm-logo" dir="ltr" role="img" aria-label="mizo">mizo<i></i></span>${many ? `<button class="hm-chip" id="siteSw" aria-label="החלפת מסעדה">${nm}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : `<span class="hm-chip">${nm}</span>`}<span class="hm-sp"></span><span class="hm-role">${HM_ROLE[fnRole()] || ""}</span><button class="glassbtn hm-tl" id="toolsBtn" aria-label="כלים">${hic("tools")}</button><button class="avatar" id="menu" aria-label="הגדרות">${esc(initials(myName()))}</button></div>`;
+  return `<div class="hm-top"><span class="hm-logo" dir="ltr" role="img" aria-label="mizo">mizo<i></i></span>${many ? `<button class="hm-chip" id="siteSw" aria-label="החלפת מסעדה">${nm}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : `<span class="hm-chip">${nm}</span>`}<span class="hm-sp"></span><span class="hm-role">${HM_ROLE[fnRole()] || ""}</span><button class="avatar" id="menu" aria-label="תפריט" aria-haspopup="dialog">${esc(initials(myName()))}</button></div>`;
 }
 /* מחכה לך (18, מנהל ובעלים): אישור הזמנה, עובד חדש, איפוס קוד, קבלות לבדיקה. כל כפתור פותח את המסך הקיים שבו מאשרים */
 function homeWait() {
@@ -7382,18 +7424,19 @@ function viewHome() {
   const r = fnRole();
   return `<div class="hm" data-hm="${esc(r)}">${r === "owner" ? homeOwner() : r === "mgr" ? homeMgr() : homeCook()}</div>`;
 }
-/* מגירת כלים (8): לכולם. שקילות, סקירת מנות ורכיבים, ושאר הכלים הקיימים. פנקס מתכונים נשאר גם בתפריט שלוש הנקודות */
-function toolsSheet() {
-  const L = [];
-  if (perm("dishes")) L.push(row({ data: 'data-tool="dishes"', icon: ICB("#FF9F0A", IC.scale), t: "שקילת מנות", chev: true }));
-  if (perm("dishes")) L.push(row({ data: 'data-tool="dview"', icon: ICB("#30D158", IC.plate || IC.list), t: "סקירת מנות", s: "מה נכנס בכל מנה ובאיזה משקל", chev: true }));
-  if (perm("book")) L.push(row({ data: 'data-tool="book"', icon: ICB("#30D158", IC.book), t: "פנקס מתכונים", chev: true }));
-  if (fn("snap") && perm("photos")) L.push(row({ data: fn("receipts") ? 'data-tool="photos"' : 'data-hcam="1"', icon: ICB("#0A84FF", IC.camera), t: "צילום קבלה", chev: true }));
-  if (aiqOn()) L.push(row({ data: 'data-haiq="1"', icon: ICB("#BF5AF2", IC.ai), t: "שאלה ל-Claude", chev: true }));
-  if (can.admin()) L.push(row({ id: "pmBtn", icon: ICB("", IC.screen), t: "מסך ייצור", chev: true }));
+/* כלים במגירה (8): אותן בדיקות כמו מגירת הכלים וה-⋯ שהיו. סקירת מנות, Claude ומחשבונים — רק במסך v2 (homeOn), כמו קודם. מסך ייצור עבר ל"ניהול" */
+function toolsSheet(sh) {
+  const H = homeOn(), T = [];
+  if (perm("dishes")) T.push(['data-tool="dishes"', IC.scale, "שקילת מנה"]);
+  if (perm("book")) T.push(['data-tool="book"', IC.book, "מתכונים"]);
+  if (perm("photos")) T.push(['data-tool="photos" data-cam="1"', IC.camera, "צילום קבלה"]); /* כמו ב-⋯: מסך הצילומים + מצלמה (לטבח: הצילומים שלו בלבד) */
+  if (H && perm("dishes")) T.push(['data-tool="dview"', IC.plate, "סקירת מנות"]);
+  if (aiqOn()) T.push(['data-haiq="1"', IC.ai, "Claude"]);
+  if (H) T.push([`id="dwCalc" aria-expanded="${!!(sh && sh.calc)}"`, IC.calc, "מחשבונים"]);
+  if (!T.length) return "";
   const web = [["brine", "ציר מלח"], ["recipe-scaling", "הגדלת מתכון"], ["conversions", "המרות כוס לגרם"], ["yield", "ניצולת ופחת בבישול"], ["fridge-log", "יומן טמפרטורות"]]
     .concat(fn("money") ? [["dish-cost", "מחשבון עלות מנה"], ["menu-price", "מחיר תפריט"], ["par-level", "הזמנה מספק"]] : []);
-  return `<h3 class="sht">כלים</h3><div class="grp">${L.join("")}</div><h4 class="gh">מחשבונים</h4><div class="grp">${web.map(([k, t]) => `<a class="srow" href="tools/${esc(k)}.html" target="_blank" rel="noopener"><span class="st"><b>${esc(t)}</b></span><span class="schev">‹</span></a>`).join("")}</div>`;
+  return `<div class="dwr-h"><b>כלים</b></div><div class="dwr-g">${T.map(([a, p, t]) => `<button class="dwr-t" ${a}>${ICB("", p)}<span>${t}</span></button>`).join("")}</div>${H && sh && sh.calc ? `<div class="grp dwr-calc">${web.map(([k, t]) => `<a class="srow" href="tools/${esc(k)}.html" target="_blank" rel="noopener"><span class="st"><b>${esc(t)}</b></span><span class="schev">‹</span></a>`).join("")}</div>` : ""}`;
 }
 /* סקירת מנות (8, 13): לכולם. מה נכנס ובאיזה משקל. עלות — רק fn("dishCost") עם הרשאת כסף. לטבח: בלי מחיר ובלי עלות */
 function viewDview() {
@@ -8331,7 +8374,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.3";
+const APP_VER = "2.18.4";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -8352,6 +8395,7 @@ const IC = {
   cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', reset: '<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>', doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
   scale: '<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>', book: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>', camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11h1M14.5 11h1M8.5 15h1M14.5 15h1"/>',
   plate: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>', check: '<path d="M5 12l4.5 4.5L19 7"/>', trash: '<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 };
 const row = (o) => `<${o.id || o.data ? "button" : "div"} class="srow" ${o.id ? `id="${o.id}"` : ""} ${o.data || ""}>${o.icon || ""}<span class="st"><b ${o.danger ? 'class="danger"' : ""}>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</span>${o.v != null ? `<span class="sv">${o.v}</span>` : ""}${o.right || ""}${o.chev ? '<span class="schev">‹</span>' : ""}</${o.id || o.data ? "button" : "div"}>`;
@@ -10253,20 +10297,40 @@ function viewSheet() {
     b = `<h3>הערה להכנה</h3><p class="big">${esc(itemBy(sh.k).n)}</p>
       <input id="inoteIn" class="ta" maxlength="80" placeholder="למשל: לחתוך דק, בלי חריף" value="${esc(cur)}">
       <div class="sbtns"><button class="btn" id="sInoteOk">שמור</button>${cur ? `<button class="btn ghost badt" id="sInoteDel">מחק</button>` : ""}<button class="btn ghost" id="sClose">ביטול</button></div>`;
-  } else if (sh.type === "tools") {
-    b = toolsSheet();
   } else if (sh.type === "aiq") {
     b = aiqSheet();
-  } else if (sh.type === "more") {
-    const tl = [["dishes", "שקילת מנה", "#FF9F0A", IC.scale], ["book", "מתכונים", "#30D158", IC.book], ["photos", "צילום קבלה", "#0A84FF", IC.camera]].filter(([k]) => perm(k));
-    b = `<h3 class="sht">עוד</h3>
-      <div class="grp">${S.tab === "order" && can.order() ? row({ id: "noteBtn", icon: ICB("", IC.note || IC.doc), t: "הערה למטבח", s: (O().note || "").trim() ? esc(O().note.trim().slice(0, 40)) : "", chev: true }) : ""}${S.tab === "order" ? row({ id: "only", icon: ICB("#8E8E93", IC.eye), t: "רק מה שהוזמן", right: `<span class="sw ${S.onlyOrdered ? "on" : ""}"></span>` }) : ""}${S.tab === "order" && can.order() && O().sentAt && !O().received && O().status !== "cancelled" && S.day >= dkey(new Date()) ? row({ id: "moveBtn", icon: ICB("#5E5CE6", IC.cal), t: "להעביר יום", chev: true }) : ""}${fnUI("waste") ? row({ id: "wasteBtn", icon: ICB("#FF453A", IC.trash), t: "רישום פחת", chev: true }) : ""}</div>
-      ${tl.length ? `<div class="grp">${tl.map(([k, l, c, i]) => row({ data: `data-tool="${k}"${k === "photos" ? ' data-cam="1"' : ""}`, icon: ICB(c, i), t: l, chev: true })).join("")}</div>` : ""}
-      ${(() => { const o = O(); if (!o.sentAt || o.received) return "";
-        if (o.status === "cancelled") return can.admin() ? `<div class="grp">${row({ data: `data-uncancel="${esc(S.day)}"`, icon: ICB("#30D158", IC.reset), t: "שחזור ההזמנה" })}</div>` : "";
-        /* 22: מנהל/בעלים מבטלים תמיד. טבח — רק הזמנה ששלח בעצמו ורק עד שמנהל אישר (החוק: ordererCancel רק כשממתינה) */
-        return (can.admin() && fnUI("undoAll")) || (can.order() && o.status === "pending" && fnUI("undoOwn") && (!homeOn() || can.admin() || whoN(o.sentBy) === whoN(myName()))) ? `<div class="grp">${row({ data: `data-cancel="${esc(S.day)}"`, icon: ICB("#FF453A", IC.ban), t: "ביטול ההזמנה", danger: true })}</div>` : ""; })()}
-      <div class="sbtns"><button class="btn ghost" id="sClose">סגירה</button></div>`;
+  } else if (sh.type === "drawer") {
+    /* v2 מגירה אחת (במקום ⋯, מפתח ברגים ומעבר ישר להגדרות). כל שורה = אותו מזהה, אותו handler ואותה בדיקת הרשאה כמו קודם */
+    const ib = (p) => ICB("", p), many = mySites().length > 1;
+    const sec = (hd, hs, lines) => (lines.filter(Boolean).length ? `<div class="dwr-h"><b>${hd}</b>${hs ? `<span>${hs}</span>` : ""}</div><div class="grp">${lines.filter(Boolean).join("")}</div>` : "");
+    const cancelRow = () => { const o = O(); if (!o.sentAt || o.received) return "";
+      if (o.status === "cancelled") return can.admin() ? row({ data: `data-uncancel="${esc(S.day)}"`, icon: ib(IC.reset), t: "שחזור ההזמנה" }) : "";
+      /* 22: מנהל/בעלים מבטלים תמיד. טבח — רק הזמנה ששלח בעצמו ורק עד שמנהל אישר (החוק: ordererCancel רק כשממתינה) */
+      return (can.admin() && fnUI("undoAll")) || (can.order() && o.status === "pending" && fnUI("undoOwn") && (!homeOn() || can.admin() || whoN(o.sentBy) === whoN(myName()))) ? row({ data: `data-cancel="${esc(S.day)}"`, icon: ib(IC.ban), t: "ביטול ההזמנה", danger: true }) : ""; };
+    const waste = fnUI("waste") ? row({ id: "wasteBtn", icon: ib(IC.trash), t: "רישום פחת", chev: true }) : "";
+    const dl = S.day ? `${DN[parse(S.day).getDay()]} ${ddmm(parse(S.day))}` : "";
+    const scr = S.tab === "order" && S.order !== null ? sec("הזמנה", dl, [
+      can.order() ? row({ id: "noteBtn", icon: ib(IC.note || IC.doc), t: "הערה למטבח", s: (O().note || "").trim() ? esc(O().note.trim().slice(0, 40)) : "", chev: true }) : "",
+      row({ id: "only", icon: ib(IC.eye), t: "רק מה שהוזמן", right: `<span class="sw ${S.onlyOrdered ? "on" : ""}" aria-hidden="true"></span>` }),
+      can.order() && O().sentAt && !O().received && O().status !== "cancelled" && S.day >= dkey(new Date()) ? row({ id: "moveBtn", icon: ib(IC.cal), t: "להעביר יום", chev: true }) : "",
+      waste, cancelRow()])
+      : S.tab === "prod" ? sec("ייצור", dl, [waste, labSegs().length ? cancelRow() : ""]) : "";
+    const th = themePref(), pn = mgrTeamOn() ? teamMgrList().pend.length : 0;
+    const mgr = sec("ניהול", many ? "" : esc(siteOf(S.site).f), [
+      can.group() ? row({ id: "ctlBtn", icon: ib(IC.shield), t: "חדר בקרה", chev: true }) : "",
+      mgrTeamOn() ? row({ data: 'data-hgo="team"', icon: ib(IC.users), t: "צוות", right: pn ? `<i class="dwr-n" aria-label="${num(pn)} ממתינים">${num(pn)}</i>` : "", chev: true }) : "",
+      can.admin() ? row({ id: "pmBtn", icon: ib(IC.screen), t: "מסך ייצור", chev: true }) : "",
+      codeMgr() ? row({ id: "rsetBtn", icon: ib(IC.key), t: "הגדרות מסעדה", chev: true }) : ""]);
+    const me = sec("החשבון שלי", "", [
+      IS_DEMO ? "" : row({ id: "pushBtn", icon: ib(IC.bell), t: "התראות", right: `<span class="sw ${S.pushOn ? "on" : ""}" aria-hidden="true"></span>` }),
+      row({ icon: ib(IC.moon), t: "מראה", right: `<div class="seg dwr-seg" role="group" aria-label="מראה">${[["auto", "אוטו׳"], ["light", "בהיר"], ["dark", "כהה"]].map(([k, l]) => `<button data-theme="${k}" aria-pressed="${th === k}">${l}</button>`).join("")}</div>` }),
+      IS_DEMO ? "" : row({ id: "pwBtn", icon: ib(IC.lock), t: "קוד אישי", chev: true }),
+      row({ id: "dwHelp", icon: ib(IC.help), t: "עזרה", s: "כל ההגדרות", chev: true })]);
+    b = `<h3 class="sht">תפריט</h3>
+      <div class="dwr-me"><span class="dwr-av" aria-hidden="true">${esc(initials(myName()))}</span><span class="dwr-who"><b>${esc(myName())}</b><small>${can.owner() ? "בעלים" : esc(roleLabel(S.profile, S.site))}</small></span>${many ? `<button class="dwr-site" data-sitesw="1" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : ""}</div>
+      ${scr}${toolsSheet(sh)}${mgr}${me}
+      <div class="grp"><button class="srow center" id="logout"><b class="danger">יציאה</b></button></div><p class="dwr-ver" dir="ltr">mizo ${APP_VER}</p>
+      <div class="sbtns"><button class="btn ghost" id="sClose">סגירה</button></div>`; /* הופך ל-X בכותרת עם id="sClose", כמו בגיליון ⋯ שהיה */
   } else if (sh.type === "log") {
     const o = (S.data && S.data.orders[sh.day]) || {};
     const L = (o.log || []).slice().sort((a, b) => a.at - b.at);
@@ -10301,7 +10365,7 @@ function viewSheet() {
   const m = b.match(/^\s*<h3( class="[^"]*")?>([\s\S]*?)<\/h3>/);
   const head = `<div class="shh">${xb}${m ? `<h3${m[1] || ""}>${m[2]}</h3>` : ""}</div>`;
   if (m) b = b.slice(m[0].length);
-  return `<div class="scrim" id="scrim"></div><div class="sheet${sh.type === "tools" ? " drawer" : ""}" role="dialog" aria-modal="true">${head}${b}</div>`;
+  return `<div class="scrim" id="scrim"></div><div class="sheet${sh.type === "drawer" ? " dwr" : ""}" role="dialog" aria-modal="true">${head}${b}</div>`;
 }
 /* סקירה: לבעלים ולמנהל ראשי שרואים יותר ממסעדה אחת */
 const ovOn = () => can.group() && grpSites().filter((x) => mySites().some((y) => y.k === x.k)).length > 1;
@@ -10428,7 +10492,7 @@ function viewApp() {
   const bk = S.tab === "dishes" && S.lab === "book" && perm("book") && !S.re;
   const RS = S.tab === "room" ? roomSites() : [], rk = roomK(RS);
   const rkSw = RS.length > 1 ? `<span class="popwrap"><button class="glassbtn cap" id="rkBtn" data-pop="rk" aria-haspopup="menu" aria-expanded="${S.pop === "rk"}">${esc((RS.find((x) => x.k === rk) || {}).f || "")} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>${S.pop === "rk" ? `<div class="pop" role="menu" aria-label="מסעדה">${RS.map((x) => `<button role="menuitemradio" data-rk="${esc(x.k)}" aria-pressed="${x.k === rk}">${esc(x.f)}</button>`).join("")}</div>` : ""}</span>` : "";
-  const sub2 = bk && S.rv ? (S.book && S.book[S.rv] && S.book[S.rv].ai === "review" && !canReview() ? "" : `<button class="navedit" id="rvEdit">עריכה</button>`) : bk && S.book && Object.keys(S.book).length ? `<button class="navedit" id="bNew">＋ חדש</button>` : S.tab === "settings" || S.tab === "control" || S.tab === "dishes" ? "" : `<span class="navend">${S.tab === "order" && S.order !== null ? `<button class="glassbtn dots" id="moreBtn" aria-label="עוד אפשרויות" aria-pressed="${!!S.onlyOrdered}">${DOTS}</button>` : S.tab === "prod" && labSegs().length ? `<button class="glassbtn dots" id="moreProd" aria-label="עוד">${DOTS}</button>` : ""}${homeOn() ? `<button class="glassbtn hm-tl" id="toolsBtn" aria-label="כלים">${hic("tools")}</button>` : ""}<button class="avatar" id="menu" aria-label="הגדרות">${esc(initials(myName()))}</button></span>`;
+  const sub2 = bk && S.rv ? (S.book && S.book[S.rv] && S.book[S.rv].ai === "review" && !canReview() ? "" : `<button class="navedit" id="rvEdit">עריכה</button>`) : bk && S.book && Object.keys(S.book).length ? `<button class="navedit" id="bNew">＋ חדש</button>` : S.tab === "settings" || S.tab === "control" || S.tab === "dishes" ? "" : `<span class="navend"><button class="avatar" id="menu" aria-label="תפריט" aria-haspopup="dialog">${esc(initials(myName()))}</button></span>`;
   if (S.tab === "home") return `<div class="glow ${glow}" aria-hidden="true"></div><header class="hm-hd"><div class="wrap">${homeTop()}${fnRole() === "owner" ? `<h1 class="hc-sr">סקירה</h1>` : `<h1 class="hm-hi">${esc(title)}</h1><p class="hm-date">${esc(new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }))}</p>`}</div></header>
     <main class="wrap ${S.enter || Date.now() < enterTill ? "enter" : ""}">${pendBan()}${body}</main>${navOn ? nav : ""}${viewSheet()}`;
   return `<div class="glow ${glow}" aria-hidden="true"></div><header><div class="wrap"><div class="navbar">${back || rkSw || (mySites().length > 1 ? `<button class="glassbtn cap sitesw" id="siteSw" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : "<span></span>")}<b class="navtitle">${esc(title)}</b>${sub2 || "<span></span>"}</div>
@@ -10943,7 +11007,7 @@ app.addEventListener("click", (e) => {
   if (d.tourgo) { if (d.tourgo === "photos") { S.prevTab = S.tab; S.tab = "dishes"; S.lab = "photos"; S.rv = null; S.re = null; S.enter = true; render(); jumpTo(0); return; } const tb = document.querySelector(`.tab[data-tab="${CSS.escape(d.tourgo)}"]`); if (tb && d.tourgo !== S.tab) tb.click(); return; }
   if (t.id === "tourWa" || t.id === "demoWa") { if (window.__DEMO_WA) window.open(window.__DEMO_WA, "_blank", "noopener"); return; }
   if (t.id === "legalGo") { window.open((IS_DEMO ? "../" : "") + "legal/privacy.html", "_blank", "noopener"); return; }
-  if (t.id === "siteSw") { sessionSafe("rosie-site", ""); location.reload(); return; }
+  if (t.id === "siteSw" || d.sitesw) { sessionSafe("rosie-site", ""); location.reload(); return; }
   if (t.id === "splRetry") { location.reload(); return; }
   if (/^lpBack\d?$/.test(t.id)) { /* משתמש מחובר: "כניסת צוות" בסרגל = חזרה לאפליקציה */ if (history.state && history.state.mzLp) { history.back(); return; } S.landing = false; render(); jumpTo(0); return; }
   if (t.id === "aboutMizo") { S.sheet = null; S.set = null; S.landing = true; try { history.pushState({ mzLp: 1 }, ""); } catch {} render(); jumpTo(0); return; } /* כפתור "אחורה" של הטלפון חוזר לאפליקציה */
@@ -10955,7 +11019,9 @@ app.addEventListener("click", (e) => {
   else if (t.id === "pmExit") { S.pmQ = true; render(); }
   else if (t.id === "pmNo") { S.pmQ = false; render(); }
   else if (t.id === "pmYes" || t.id === "pmOut") { S.pmode = false; S.pmQ = false; keepAwake(false); render(); jumpTo(0); }
-  else if (t.id === "menu") { S.prevTab = S.tab; S.tab = "settings"; S.set = null; S.enter = true; render(); jumpTo(0); }
+  else if (t.id === "menu") { S.sheet = { type: "drawer" }; render(); } /* v2: המגירה האחת */
+  else if (t.id === "dwHelp") { S.sheet = null; S.prevTab = S.tab; S.tab = "settings"; S.set = null; S.enter = true; render(); jumpTo(0); } /* עזרה = מסך ההגדרות המלא, כמו שהיה */
+  else if (t.id === "dwCalc" && homeOn() && S.sheet && S.sheet.type === "drawer") { S.sheet.calc = !S.sheet.calc; render(); }
   else if (t.id === "navBack") {
     if (S.tab === "control" && S.ctl === "report" && S.repObj) { S.ctl = null; S.repObj = null; }
     else if (S.tab === "control" && S.ctl === "report") S.ctl = "reports";
@@ -11117,12 +11183,10 @@ app.addEventListener("click", (e) => {
   else if (t.id === "dSave") saveDish();
   else if (t.id === "dDel") { const id = sh.id; ask({ t: `למחוק את המנה "${(S.dishes[id] || {}).n}"?`, m: "עם כל השקילות", ok: "מחיקה", danger: true }).then((ok) => { if (ok) deleteDoc(doc(db, CP("dishes"), id)).then(() => { delete S.dishes[id]; S.sheet = null; render(); toast("נמחקה"); }).catch(() => toast("לא נמחק")); }); }
   else if (t.id === "showAll") { S.showAll = !S.showAll; render(); }
-  else if (t.id === "moreBtn" || t.id === "moreProd") { S.sheet = { type: "more" }; render(); }
   else if (d.oshow && FN_OWN.includes(d.oshow) && fnRole() === "owner" && S.tab === "settings" && !IS_DEMO) { const k = d.oshow, on = !ownShow(k); S.profile = Object.assign({}, S.profile, { show: Object.assign({}, S.profile.show, { [k]: on }) }); render(); setDoc(doc(db, "users", S.user.uid), { show: { [k]: on } }, { merge: true }).catch(() => toast("לא נשמר")); } /* v2: מתגי "להציג לי גם…" של הבעלים, בפרופיל שלו */
   else if (d.haiq && aiqOn()) { S.sheet = { type: "aiq" }; render(); }
   else if (t.id === "aiqSend" && aiqOn()) aiqSend();
   else if (d.myaskdel) { S.myAsks = (S.myAsks || []).filter((a) => a.id !== d.myaskdel); render(); deleteDoc(doc(db, CP("asks"), d.myaskdel)).catch(() => toast("לא נמחק")); }
-  else if (t.id === "toolsBtn" && homeOn()) { S.sheet = { type: "tools" }; render(); } /* v2 מגירת כלים */
   else if (d.rjx) { const o = O(); S.rjNow = S.rjNow || {}; if (o.rejected) S.rjNow[S.site + "|" + S.day] = -(+o.rejected.at || 0); render(); }
   else if (d.hcam && fn("snap") && perm("photos")) { S.sheet = null; render(); try { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.setAttribute("capture", "environment"); i.onchange = () => { if (i.files && i.files.length) pickPhotos(i.files, "r"); }; i.click(); } catch (er) {} } /* טבח: מצלם ונשאר במקום ("נשמר") */
   else if (d.hgo) { S.sheet = null; S.prevTab = S.tab; S.enter = true; if (d.hgo === "team" && mgrTeamOn()) { S.tab = "settings"; S.set = "team"; } else if (d.hgo === "room" && ovOn()) S.tab = "room"; else if (d.hgo === "ctl" && can.group()) { S.tab = "control"; S.ctl = null; S.repObj = null; if (can.owner()) loadCtl(); loadGroup(true); } render(); jumpTo(0); }
@@ -11148,9 +11212,9 @@ app.addEventListener("click", (e) => {
   else if (d.dsec) { S.dsec = S.dsec || {}; S.dsec[d.dsec] = !S.dsec[d.dsec]; render(); }
   else if (t.id === "histAll") { S.histAll = true; render(); }
   else if (d.log) { S.sheet = { type: "log", day: d.log }; render(); }
-  else if (d.cancel && (uiOk(t, null, can.admin() && S.tab === "data") || uiOk(t, "more", can.admin() || can.order()))) { S.sheet = { type: "cancel", day: d.cancel }; render(); }
+  else if (d.cancel && (uiOk(t, null, can.admin() && S.tab === "data") || uiOk(t, "drawer", can.admin() || can.order()))) { S.sheet = { type: "cancel", day: d.cancel }; render(); }
   else if (t.id === "sCancelOk" && sheetBtnOk(t, "cancel")) cancelOrder(sh.day, (($("cnote") || {}).value || "").trim());
-  else if (d.uncancel) { if (uiOk(t, null, can.admin() && S.tab === "data") || uiOk(t, "more", can.admin())) uncancelOrder(d.uncancel); }
+  else if (d.uncancel) { if (uiOk(t, null, can.admin() && S.tab === "data") || uiOk(t, "drawer", can.admin())) uncancelOrder(d.uncancel); }
   else if (t.id === "resetBtn" && can.owner()) openReset();
   else if (t.id === "backupBtn" || t.id === "expAll") backupAll();
   else if (t.id === "demoShare") shareDemo();
