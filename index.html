@@ -3,7 +3,7 @@
 <!-- mizo -->
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-V2DJ+A19mgVgfzB4AbHGW1r1wENERPmfDxduv9bsXGk=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SVhonn03aFy9Ef+kp1kOJKHfeH7EqhZn0RsX4vpq/W0=' 'sha256-v/udWhZAqLPqnTIfZ/t2q9RvI5Gv2gGJ8CBJoljahD8=' 'sha256-GE0moYGOnCdcrOjN7H1Bf5lONCj4S7fbR1DgIcn393E=' 'sha256-JN/f617n42TtXQSV86iklhJpxabmhLtQml5fvwbL3Vs=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.gstatic.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cloudflareinsights.com; worker-src 'self'; frame-src https://*.firebaseapp.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <script>(function () { /* A4: הגנה מהטמעה בדף של אתר אחר (clickjacking). _headers לא עובד ב-GitHub Pages, לכן בקוד. הטמעה באותו מקור (same-origin) נשארת מותרת */
   try { if (window.top === window.self) return; try { void window.top.document; return; } catch (e) { /* מקור אחר: ממשיכים */ } } catch (e) { return; }
   window.__mzFramed = 1;
@@ -27,7 +27,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="mizo">
 <title>מיזו · אפליקציה לניהול מטבח | Food cost ועלות מנה</title>
-<link rel="manifest" href="manifest.json?v=2.18.5">
+<link rel="manifest" href="manifest.json?v=2.18.6">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2184,6 +2184,17 @@ html:has(body.has-bar:not(.has-tabbar)){scroll-padding-bottom:calc(58px + 40px +
 :root .seg button.is-pressed{transform:none;opacity:.7}
 :root .seg.mini{height:44px}
 .tools:has(> .seg){margin:0;padding:0}
+/* בורר החודשים בעמוד הנתונים: עד 12 חודשים ו"הכול" — רוחב מינימלי לכל כפתור, וגלילה לצד כשלא נכנס */
+:root .seg.mper{grid-auto-columns:minmax(76px,1fr);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}:root .seg.mper::-webkit-scrollbar{display:none}
+/* אותו אגודל גולש כמו בשאר הבוררים (F1), לכל מספר חודשים: --n כפתורים, --i הנבחר (מ-perPick). רוחב עמודה = max(76px, רוחב/--n).
+   width ו-transform עם !important כי כללי F1 ל-2/3/4 כפתורים (למטה) חלים גם כאן כשיש 2-4 כפתורים */
+:root .seg.mper{position:relative;isolation:isolate}
+:root .seg.mper > button{background-color:transparent;filter:none;position:relative;z-index:1}
+:root .seg.mper::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;inset-inline-start:4px;width:calc(max(76px,100% / var(--n,1)) - 8px)!important;border-radius:999px;
+  background:var(--grp2);box-shadow:0 2px 6px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);transition:transform 300ms var(--ease)}
+[dir="rtl"] .seg.mper::before{transform:translateX(calc((-100% - 8px) * var(--i,0)))!important}
+[dir="ltr"] .seg.mper::before{transform:translateX(calc((100% + 8px) * var(--i,0)))!important}
+@media (prefers-reduced-motion:reduce){:root .seg.mper::before{transition:none}}
 
 /* ---------- E2. נתונים: Food cost, החודש, קבלות לפי ספק, ושאר המקטעים כשורות עם שברון ---------- */
 .mcard{margin:0;padding:0;background:none}
@@ -3293,6 +3304,8 @@ body.has-tmini main::after{content:"";display:block;height:32px}
 .ent-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;font:600 15px/20px var(--e-ui);color:var(--e-ink);border-color:color-mix(in srgb,var(--e-tint) 45%,transparent)}
 .ent-hd .ent-chipw .ent-found{height:32px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--e-tint) 45%,transparent);color:var(--e-ink);font-weight:600}
 .ent-low{margin-top:auto;padding-top:32px;display:flex;flex-direction:column;position:relative;z-index:1}
+.auth.grp.ent .ent-hd h1{text-align:center} /* 12.12 גדי: הכותרת במרכז מתחת ללוגו (גבר עליה .auth.grp h1 start) */
+.ent-low.near{margin-top:40px;padding-top:0} /* 12.12 גדי: קוד המסעדה וכניסת בעלים — השדות צמודים לכותרת, בלי רווח ריק */
 .ent-code{height:64px;border-radius:16px;width:100%;text-align:center;direction:ltr;font:600 28px/34px ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:3px;color:var(--e-l1);padding:0 16px;outline:none}
 .ent-code::placeholder{color:var(--e-l3);letter-spacing:3px}
 .ent-code:focus{border-color:var(--e-tint);box-shadow:inset 0 1px 0 var(--e-hi),0 0 0 1px var(--e-tint),0 0 26px color-mix(in srgb,var(--e-tint) 28%,transparent)}
@@ -3506,7 +3519,12 @@ button.hm-card{cursor:pointer}
 .dwr-h{display:flex;align-items:baseline;gap:8px;margin:0 4px 8px}
 .dwr-h b{font:700 22px/1.2 var(--ui);letter-spacing:-.3px;color:var(--label)}
 .dwr-h span{font-size:15px;color:var(--label2)}
-.dwr-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+/* 6 עמודות, אריח = 2 (אותו רוחב כמו 3 עמודות). השורה האחרונה בלי חור: 1 = רוחב מלא, 2 בסוף = חצי-חצי, 4 בסוף = 2+2 */
+.dwr-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.dwr-g>.dwr-t{grid-column:span 2}
+.dwr-g>.dwr-t:only-child{grid-column:span 6}
+.dwr-g>.dwr-t:nth-child(3n+1):nth-last-child(2),.dwr-g>.dwr-t:nth-child(3n+1):nth-last-child(2)+.dwr-t,
+.dwr-g>.dwr-t:nth-child(3n+1):nth-last-child(4),.dwr-g>.dwr-t:nth-child(3n+1):nth-last-child(4)~.dwr-t{grid-column:span 3}
 .dwr-t{min-height:96px;padding:12px 8px;border:0;border-radius:16px;background:var(--dwr-card);box-shadow:inset 0 0 0 1px var(--dwr-edge);color:var(--label);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 13px/1.2 var(--ui);text-align:center;cursor:pointer;transition:transform var(--t-press,120ms) var(--ease)}
 .dwr-t:active{transform:scale(.96)}
@@ -4958,6 +4976,8 @@ Object.assign(I18N.ar, {"שם משתמש או קוד אישי שגויים": "ا
 /* v2-money: C1 "3 דברים לבדוק", C2 שורת הקבלה, C4 מספר אחד */
 Object.assign(I18N.en, {"על מה המספר מבוסס": "What the number is based on", "מבוסס על {n} קבלות": "Based on {n} receipts", "מבוסס על קבלה אחת": "Based on one receipt", "{n} ממתינות לאישור": "{n} awaiting approval", "אחת ממתינה לאישור": "One awaiting approval", "המספר = (רכש + קבלות בלי סכום) ÷ מכירות. בלי מע״מ.": "The number = (purchases + receipts without an amount) ÷ sales. Excl. VAT.", "המספר מבוסס על מה שנקלט. מה שכתוב כאן עוד חסר בו.": "The number is based on what was captured. What is listed here is still missing from it.", "{n} דברים לבדוק השבוע": "{n} things to check this week", "דבר אחד לבדוק השבוע": "One thing to check this week", "רק מציג ומוביל. שום מחיר, הזמנה או מסמך לא משתנים מכאן.": "View only. No price, order or document changes from here.", "לשורת הקבלה": "To the receipt line", "לקבלות": "To receipts", "לאישור": "To approval", "לנתונים": "To data", "משוער": "Estimated", "בקופסאות": "In boxes", "נבדק לפני ההתראה": "Checked before the alert", "שורת הקבלה": "Receipt line", "לקבלה המלאה": "Full receipt", "גודל האריזה השתנה": "Pack size changed", "מע״מ שונה בין הקבלות": "VAT differs between receipts", "הקבלה עוד לא אושרה": "The receipt is not approved yet", "מוצר": "Product", "יחידה": "Unit", "גודל אריזה": "Pack size", "מע״מ": "VAT", "זהה": "Same", "לא ידוע": "Unknown", "לא כתוב": "Not written", "לפני מע״מ": "Excl. VAT", "כמו סה״כ הקבלה": "Same as receipt total", "עד האישור לא נספרות": "Not counted until approved", "8 שבועות אחרונים": "Last 8 weeks", "7 ימים אחרונים": "Last 7 days", "השוואה ל־8 השבועות שלפני": "Compared with the 8 weeks before", "קבלת משלוח": "Delivery check-in", "רישום פחת": "Waste log", "הפרש בקבלה הזו": "Difference on this receipt", "חסר בערך": "Missing about"});
 Object.assign(I18N.ar, {"על מה המספר מבוסס": "على ماذا يعتمد الرقم", "מבוסס על {n} קבלות": "يعتمد على {n} إيصالات", "מבוסס על קבלה אחת": "يعتمد على إيصال واحد", "{n} ממתינות לאישור": "{n} بانتظار الموافقة", "אחת ממתינה לאישור": "واحد بانتظار الموافقة", "המספר = (רכש + קבלות בלי סכום) ÷ מכירות. בלי מע״מ.": "الرقم = (المشتريات + إيصالات بلا مبلغ) ÷ المبيعات. بدون ضريبة.", "המספר מבוסס על מה שנקלט. מה שכתוב כאן עוד חסר בו.": "الرقم يعتمد على ما تم إدخاله. ما هو مكتوب هنا لا يزال ناقصًا فيه.", "{n} דברים לבדוק השבוע": "{n} أمور للفحص هذا الأسبوع", "דבר אחד לבדוק השבוע": "أمر واحد للفحص هذا الأسبوع", "רק מציג ומוביל. שום מחיר, הזמנה או מסמך לא משתנים מכאן.": "عرض فقط. لا يتغير أي سعر أو طلب أو مستند من هنا.", "לשורת הקבלה": "إلى سطر الإيصال", "לקבלות": "إلى الإيصالات", "לאישור": "إلى الموافقة", "לנתונים": "إلى البيانات", "משוער": "تقديري", "בקופסאות": "بالعلب", "נבדק לפני ההתראה": "تم فحصه قبل التنبيه", "שורת הקבלה": "سطر الإيصال", "לקבלה המלאה": "الإيصال الكامل", "גודל האריזה השתנה": "تغير حجم العبوة", "מע״מ שונה בין הקבלות": "الضريبة مختلفة بين الإيصالات", "הקבלה עוד לא אושרה": "الإيصال لم تتم الموافقة عليه بعد", "מוצר": "المنتج", "יחידה": "الوحدة", "גודל אריזה": "حجم العبوة", "מע״מ": "الضريبة", "זהה": "مطابق", "לא ידוע": "غير معروف", "לא כתוב": "غير مكتوب", "לפני מע״מ": "قبل الضريبة", "כמו סה״כ הקבלה": "مثل مجموع الإيصال", "עד האישור לא נספרות": "لا تُحتسب حتى الموافقة", "8 שבועות אחרונים": "آخر 8 أسابيع", "7 ימים אחרונים": "آخر 7 أيام", "השוואה ל־8 השבועות שלפני": "مقارنة بالأسابيع الثمانية السابقة", "קבלת משלוח": "استلام الشحنة", "רישום פחת": "سجل الهدر", "הפרש בקבלה הזו": "الفرق في هذا الإيصال", "חסר בערך": "ينقص تقريبًا"});
+Object.assign(I18N.ar, {"אין קבלות בתקופה": "لا إيصالات في هذه الفترة"});
+Object.assign(I18N.en, {"אין קבלות בתקופה": "No receipts in this period"});
 
 
 startI18n();
@@ -5072,7 +5092,7 @@ const S = {
   user: null, profile: null, tab: null, day: null, q: "", onlyOrdered: false,
   catalog: null, order: null, prod: null, staff: [], settings: {}, today: null, pendingList: [], upcoming: {},
   authMode: "login", authErr: "", busy: false, sheet: null, sugg: {}, suggOff: {}, noteOpen: false,
-  range: 30, histAll: false, data: null, dataBusy: false, openRow: null, openDay: null, showDone: false, pushOn: false,
+  histAll: false, data: null, dataBusy: false, openRow: null, openDay: null, showDone: false, pushOn: false,
   authReady: false, landing: ABOUT_Q || (!IS_DEMO && !store("mizo-entered") && location.hash !== "#in") /* מבקר שלא מחובר: קודם נחיתה, ואז מסך הכניסה הקיים. מי שכבר נכנס פעם — ישר לכניסה */
 };
 let autoTimer = null, autoDay = null;
@@ -5588,13 +5608,13 @@ function viewEntry() {
   if (E.step === "wait") return viewPwrWait(E, en);
   if (E.step === "own") { /* כניסת בעלים: בלי קוד מסעדה. אחרי הכניסה נבדק שזה הבעלים הראשי, אחרת יציאה */
     return entWrap(`${entBack("entToCode", "חזרה")}<div class="ent-hd">${ELOGO}<h1>כניסת בעלים</h1></div>
-      <form class="ent-low" id="entO" novalidate><div class="ent-grp">${uFld(lsGet(OWN_U_K))}${pcFld("p", "קוד אישי", "current-password", E.show)}</div>${entErr(E)}
+      <form class="ent-low near" id="entO" novalidate><div class="ent-grp">${uFld(lsGet(OWN_U_K))}${pcFld("p", "קוד אישי", "current-password", E.show)}</div>${entErr(E)}
         <button class="ent-btn" type="submit" ${busy}>${E.busy ? `<span class="spin"></span>` : "כניסה"}</button>
       </form>`);
   }
   if (E.step === "code" || !en) {
     return entWrap(`${entBack("toSite", "לאתר")}<div class="ent-hd">${ELOGO}<h1>הזינו את קוד המסעדה</h1></div>
-      <form class="ent-low" id="entF" novalidate>
+      <form class="ent-low near" id="entF" novalidate>
         <input id="entC" class="ent-code${E.err ? " bad" : ""}" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" aria-label="קוד המסעדה" placeholder="kitchen7" enterkeyhint="go">
         <p class="ent-hint">חייב לכלול אות וספרה</p>${entErr(E)}
         <button class="ent-btn" type="submit" ${busy}>${E.busy ? `<span class="spin"></span>` : "המשך"}</button>
@@ -6529,26 +6549,51 @@ async function enablePush() {
 }
 
 /* ---------- analytics ---------- */
+/* היום הראשון עם נתונים במסעדה: ההזמנה הראשונה, או דוח הקופה הראשון למי שרואה כסף. עד 2 קריאות, פעם אחת לכל מסעדה (נשמר רק כשהקריאות הצליחו) */
+function firstDay() {
+  const k = S.site; if (S.dFirst && S.dFirst.site === k) return Promise.resolve(S.dFirst.k);
+  const one = (q, f) => getDocs(q).then((s) => (s.docs[0] ? String(f(s.docs[0]) || "").slice(0, 10) : ""), () => null); /* רק התאריך: מזהה עם תוספת אחרי התאריך לא מסתיר חודשים מהבורר */
+  return Promise.all([one(query(collection(db, CP("orders")), orderBy(documentId()), limit(1)), (d) => d.id), perm("money") ? one(query(collection(db, CP("days")), orderBy("date"), limit(1)), (d) => d.data().date) : ""])
+    .then((r) => { const f = r.filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || "")).sort()[0] || ""; if (S.site === k && !r.includes(null)) S.dFirst = { site: k, k: f }; return f; });
+}
+/* תקופת הנתונים לפי הבורר (חודש או "הכול"): from..pt לחישובים (עד היום), pe לרשימת ההזמנות (כולל הזמנות שכבר נשלחו לימים הבאים בחודש) */
+function dataPer() {
+  const per = moneyPer(), t = todayKey();
+  if (per === "all") return { per, from: allFrom(), pt: t, pe: "9999" };
+  const e = per + "-" + pad(new Date(+per.slice(0, 4), +per.slice(5), 0).getDate());
+  return { per, from: per + "-01", pt: e < t ? e : t, pe: e };
+}
 async function loadData() {
   if (!can.admin()) return;
   S.money = null; S.moneyForce = true; /* פתיחת הנתונים = רענון הכסף (אם לא נטען בדקה האחרונה) */
   S.dataBusy = true; render();
-  const to = dkey(addDays(new Date(), 7)), from = dkey(addDays(new Date(), -S.range + 1));
+  const fp = firstDay(); if (S.moneyYm === "all") await fp; /* "הכול" צריך לדעת מאיזה יום */
+  /* נקרא מתחילת התקופה, ותמיד גם 30 הימים האחרונים (מסך הבית, הסקירה, השבוע שעבר). "הכול" חסום ב-12 חודשים (allFrom) */
+  const P = dataPer(), to = dkey(addDays(new Date(), 7)), d30 = dkey(addDays(new Date(), -29)), from = P.from < d30 ? P.from : d30;
   try {
     const [qo, qw, qp] = await Promise.all([
       getDocs(query(collection(db, CP("orders")), where(documentId(), ">=", from), where(documentId(), "<=", to))),
       getDocs(query(collection(db, CP("waste")), where("day", ">=", from))),
-      getDocs(query(collection(db, CP("production")), where(documentId(), ">=", from), where(documentId(), "<=", to)))
+      getDocs(query(collection(db, CP("production")), where(documentId(), ">=", from), where(documentId(), "<=", to))),
+      fp
     ]);
     const prod = {}; qp.docs.forEach((d) => (prod[d.id] = d.data()));
     const orders = {}; qo.docs.forEach((d) => (orders[d.id] = d.data()));
     const waste = qw.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-    S.data = { from, to, today: dkey(new Date()), orders, waste, prod };
-  } catch (e) { toast("טעינת הנתונים נכשלה"); S.data = { from, to, orders: {}, waste: [], prod: {} }; }
+    S.data = Object.assign({ site: S.site, f0: from, to, today: dkey(new Date()), orders, waste, prod }, P);
+  } catch (e) { toast("טעינת הנתונים נכשלה"); S.data = Object.assign({ site: S.site, f0: from, to, today: dkey(new Date()), orders: {}, waste: [], prod: {} }, P); }
   S.dataBusy = false; render();
 }
-function stats() {
-  const D = S.data, past = Object.keys(D.orders).filter((k) => k <= D.today && k >= D.from).sort();
+/* הבורר השתנה: תקופה בתוך מה שכבר נקרא = בלי קריאות. אחרת טוענים (מחזיר true בזמן הטעינה) */
+function dataSync() {
+  const D = S.data, P = dataPer();
+  if (!D || (D.per === P.per && D.from === P.from && D.site === S.site)) return false;
+  if (D.site === S.site && D.f0 <= P.from) { Object.assign(D, P); return false; }
+  if (!S.dataBusy) { S.dataBusy = true; setTimeout(loadData, 0); }
+  return true;
+}
+function stats(win) { /* win = [מ, עד] (הסקירה: 30 יום). בלי win = התקופה שנבחרה */
+  const D = S.data, f = win ? win[0] : D.from, t = win ? win[1] : D.pt || D.today, past = Object.keys(D.orders).filter((k) => k <= t && k >= f).sort();
   const days = past.map((k) => ({ k, o: D.orders[k], q: qtySource(D.orders[k]) })).filter((x) => sum(x.q) > 0);
   const perItem = {}, wd = [0, 0, 0, 0, 0, 0, 0], wdN = [0, 0, 0, 0, 0, 0, 0];
   days.forEach(({ k, q, o }) => {
@@ -6574,7 +6619,7 @@ function stats() {
     if (keys.every((i) => its[i] && its[i].done && its[i].at && its[i].at <= dl)) onTimeOk++;
     if (Object.keys(shortsOf(P)).length) shortDays++;
   });
-  const waste = D.waste.filter((w) => w.day <= D.today);
+  const waste = D.waste.filter((w) => w.day <= t && w.day >= f);
   waste.forEach((w) => { const p = perItem[w.k] = perItem[w.k] || { k: w.k, tot: 0, n: 0, wd: [0, 0, 0, 0, 0, 0, 0], waste: 0, missing: 0 }; p.waste += +w.qty || 0; });
   const boxes = days.reduce((a, d) => a + sum(d.q), 0), wasteBoxes = waste.reduce((a, w) => a + (+w.qty || 0), 0);
   return {
@@ -6659,7 +6704,7 @@ async function doReset(pw) {
       names.slice(i, i + 400).forEach(([n, id]) => b.delete(doc(db, CP(n), id)));
       await b.commit();
     }
-    S.sheet = null; S.data = null; suggClear(); render(); loadData(); toast(`נמחקו ${names.length} רשומות. מתחילים נקי`);
+    S.sheet = null; S.data = null; S.dFirst = null; suggClear(); render(); loadData(); toast(`נמחקו ${names.length} רשומות. מתחילים נקי`);
   } catch (e) { sh.busy = false; sh.err = "המחיקה נכשלה, נסה שוב"; render(); }
 }
 function weekStats(from, to) {
@@ -6702,12 +6747,12 @@ function exportCSV(kind) {
       });
     });
   }
-  download(`mizo-${S.site}-${kind}-${D.from}_${D.today}.csv`, "﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\n"), "text/csv;charset=utf-8");
+  download(`mizo-${S.site}-${kind}-${D.from}_${D.pt || D.today}.csv`, "﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\n"), "text/csv;charset=utf-8");
 }
 function exportText(inc) {
   inc = inc || { dishes: true, receipts: true };
   const D = S.data, st = stats(), inYm = (d) => !inc.ym || String(d || "").startsWith(inc.ym); /* 2.17: ייצוא של חודש אחד */
-  let t = `נתוני הזמנות ${siteOf(S.site).f} ממטבח הייצור\nתקופה: ${D.from} עד ${D.today} (${st.days.length} ימי משלוח)\nיחידה: קופסת 4 ליטר\n${inc.ym ? `קבלות, ימי שירות וזיכויים: רק ${inc.ym}\n` : ""}\n`;
+  let t = `נתוני הזמנות ${siteOf(S.site).f} ממטבח הייצור\nתקופה: ${D.from} עד ${D.pt || D.today} (${st.days.length} ימי משלוח)\nיחידה: קופסת 4 ליטר\n${inc.ym ? `קבלות, ימי שירות וזיכויים: רק ${inc.ym}\n` : ""}\n`;
   t += `סיכום: ${st.boxes} קופסאות · ממוצע ${fmt(st.boxes / (st.days.length || 1))} ליום משלוח · פחת ${st.wasteBoxes} קופסאות · ${st.late} הזמנות אחרי הסגירה · ${st.changes} בקשות שינוי · ${st.missing} משלוחים עם חוסר\n\n`;
   t += `ייצור: ${st.onTimeOk} מתוך ${st.onTimeN} ימים הושלמו עד 16:30 · ${st.shortDays} ימים עם חוסר מהייצור\n\n`;
   t += `לפי הכנה (סה״כ | ממוצע כשהוזמן | פעמים | פחת | חסר מהייצור | חסר בקבלה | תוקף בימים):\n`;
@@ -7410,9 +7455,9 @@ function homeOwner() {
   if (fn("money") && perm("money")) {
     if (!S.hmL) { S.hmL = 1; setTimeout(() => { if (!S.data && !S.dataBusy) loadData(); else if (!S.money) loadMoney(); }, 0); } /* פעם אחת: loadData מרענן גם את הכסף */
     else if (S.data && !S.dataBusy && !S.money && !S.moneyBusy) setTimeout(loadMoney, 0);
-    const F = S.money ? rangeOf("8w").food : null, tg = tgtOf(S.settings).f, v = F ? F.best : null;
+    const F = S.money ? rangeOf(ymOf(new Date())).food : null, /* 12.12 גדי: הסקירה מציגה את החודש הנוכחי, כמו מסך הנתונים */ tg = tgtOf(S.settings).f, v = F ? F.best : null;
     const pos = (x) => Math.max(0, Math.min(100, (x / Math.max(tg * 2, 1)) * 100));
-    h += `<button class="hm-card hm-fc" data-go="data"><span class="hm-tt">Food cost · 8 שבועות</span><b class="hm-fcn${v == null ? " none" : ""}" dir="ltr">${v == null ? "—" : fmt(v) + "%"}</b>${v == null ? "" : `<i class="hm-bar fc${v <= tg ? "" : " bad"}" style="--p:${pos(v)}%;--t:${pos(tg)}%" aria-hidden="true"><em></em></i>`}<span class="hm-fcf"><span class="${v == null ? "" : v <= tg ? "ok" : "bad"}">${v == null ? (S.money ? "אין מספיק נתונים" : "טוען…") : v <= tg ? "בתוך היעד" : "מעל היעד"}</span><span dir="rtl">יעד ${fmt(tg)}%</span></span></button>`;
+    h += `<button class="hm-card hm-fc" data-go="data"><span class="hm-tt">Food cost · <span>${HMN[new Date().getMonth()]}</span></span><b class="hm-fcn${v == null ? " none" : ""}" dir="ltr">${v == null ? "—" : fmt(v) + "%"}</b>${v == null ? "" : `<i class="hm-bar fc${v <= tg ? "" : " bad"}" style="--p:${pos(v)}%;--t:${pos(tg)}%" aria-hidden="true"><em></em></i>`}<span class="hm-fcf"><span class="${v == null ? "" : v <= tg ? "ok" : "bad"}">${v == null ? (S.money ? "אין מספיק נתונים" : "טוען…") : v <= tg ? "בתוך היעד" : "מעל היעד"}</span><span dir="rtl">יעד ${fmt(tg)}%</span></span></button>`;
     const wk = dkey(addDays(new Date(), -6)), rec = S.money ? (S.money.rec || []).filter((p) => p.kind === "r" && (p.day || "") >= wk).length : null, rv = S.money ? revList().length : 0;
     const ws = S.data ? weekStats(wk, todayKey()) : null;
     h += `<div class="hm-grid"><button class="hm-card hm-tile" data-tool="photos"><span class="hm-tt">קבלות השבוע</span><b class="hm-num">${rec == null ? "—" : num(rec)}</b><small>${rv ? `${num(rv)} לבדיקה` : ""}</small></button><button class="hm-card hm-tile" data-go="data"><span class="hm-tt">פחת השבוע</span><b class="hm-num" dir="ltr">${ws ? fmt(ws.wp) + "%" : "—"}</b><small>${ws && ws.short ? `${num(ws.short)} חוסר במשלוח` : ""}</small></button></div>`;
@@ -7479,11 +7524,11 @@ const MCACHE = {}, MTTL = 10 * 60000;
 /* סבב 1: רענון ידני (משיכה למטה בסקירה / בנתונים, "רענון" בדוחות) = קריאה מלאה מהשרת, בלי העותק שבטלפון */
 function moneyFull(ks) { (ks || []).forEach((k) => { delete MCACHE[k]; try { localStorage.removeItem(MLS + k); } catch (e) {} }); }
 function moneyDirty() { delete MCACHE[S.site]; if (S.money) { S.money = null; renderSoon(); } }
-function moneyOf(k, force) {
-  const c = MCACHE[k];
-  if (c && c.p) return c.p;
-  if (c && c.d && !force && Date.now() - c.at < MTTL) return Promise.resolve(c.d);
-  const p = fetchMoney(k).then((d) => { MCACHE[k] = { at: Date.now(), d }; return d; }, (e) => { if (c && c.d) MCACHE[k] = c; else delete MCACHE[k]; throw e; });
+function moneyOf(k, force, since) { /* since: מאיזה יום צריך נתונים (חודש ישן או "הכול" בעמוד הנתונים). בלי = כמו תמיד */
+  const c = MCACHE[k], short = (d) => !!since && !!d && !!d.h && d.h > since;
+  if (c && c.p) return c.p.then((d) => (short(d) ? moneyOf(k, false, since) : d));
+  if (c && c.d && !force && !short(c.d) && Date.now() - c.at < MTTL) return Promise.resolve(c.d);
+  const p = fetchMoney(k, since).then((d) => { MCACHE[k] = { at: Date.now(), d }; return d; }, (e) => { if (c && c.d) MCACHE[k] = c; else delete MCACHE[k]; throw e; });
   MCACHE[k] = Object.assign({}, c || {}, { p }); return p;
 }
 /* 2.17 חיסכון בקריאות: הקריאה המלאה (קבלות וימים מ-111 יום ומעלה, חודשים) פעם ביום לכל מסעדה בכל טלפון. אחריה, עד סוף היום:
@@ -7493,14 +7538,16 @@ const MLS = "mz-money|", MLS_TTL = 12 * 3600000, MLS_RECENT = 14;
 const mlsGet = (k) => { try { return JSON.parse(localStorage.getItem(MLS + k) || "null"); } catch (e) { return null; } };
 const mlsSet = (k, v) => { try { localStorage.setItem(MLS + k, JSON.stringify(v)); } catch (e) {} };
 const mlsWarm = (L, hist) => !!(L && L.n && L.d === todayKey() && L.h === hist && Date.now() >= +L.at && Date.now() - +L.at < MLS_TTL);
-async function fetchMoney(k) {
+async function fetchMoney(k, since) {
   const now = new Date(), start = dkey(new Date(now.getFullYear(), now.getMonth() - 1, 1));
   /* לטווח (moneyRange): 8 שבועות היסטוריה לפני התקופה — לפני החודש הקודם, ולפני תצוגת 8 השבועות */
-  const hist = dkey(new Date(Math.min(addDays(new Date(now.getFullYear(), now.getMonth() - 1, 1), -56).getTime(), addDays(now, -111).getTime())));
+  const hist0 = dkey(new Date(Math.min(addDays(new Date(now.getFullYear(), now.getMonth() - 1, 1), -56).getTime(), addDays(now, -111).getTime())));
+  /* חודש ישן או "הכול" (since מוקדם יותר): קריאה מלאה מאותו יום, בלי לגעת בעותק שבטלפון (הוא נשאר של הקריאה הרגילה) */
+  const hist = since && since < hist0 ? since : hist0, wide = hist !== hist0;
   const Qd = query(collection(db, SCP(k, "days")), where("date", ">=", hist)), Qp = query(collection(db, SCP(k, "photos")), where("day", ">=", hist)), Qm = collection(db, SCP(k, "months"));
   const pu = getDocs(query(collection(db, SCP(k, "uploads")), where("ym", ">=", start.slice(0, 7)))).catch(() => ({ docs: [] }));
   let L = mlsGet(k), qd = null, qp = null, qm = null;
-  if (mlsWarm(L, hist)) {
+  if (!wide && mlsWarm(L, hist)) {
     try {
       const fr = dkey(addDays(now, -MLS_RECENT));
       /* סבב 1: חודשים (עובדים, מלאי, הנהלת חשבונות) תמיד מהשרת. העותק נבדק: לא פחות מסמכים מבקריאה המלאה, וכל מה שהגיע עכשיו מהשרת נמצא בו */
@@ -7512,20 +7559,21 @@ async function fetchMoney(k) {
   }
   if (!qd) {
     [qd, qp, qm] = await Promise.all([getDocs(Qd), getDocs(Qp).catch(() => null), getDocs(Qm)]);
-    L = qp ? { d: todayKey(), h: hist, at: Date.now(), n: { d: qd.docs.length, p: qp.docs.length, m: qm.docs.length } } : null;
+    L = qp && !wide ? { d: todayKey(), h: hist, at: Date.now(), n: { d: qd.docs.length, p: qp.docs.length, m: qm.docs.length } } : null;
     if (L) mlsSet(k, L); qp = qp || { docs: [] };
   }
-  const days = {}, rec = [], months = {}, up = {}, qu = await pu;
+  /* קריאה רחבה: מה שכל המסכים רואים (days, rec, revs) נשאר בדיוק כמו בקריאה הרגילה, והכול נשמר בנפרד ב-x לתקופה שנבחרה (perM) */
+  const days = {}, rec = [], months = {}, up = {}, qu = await pu, x = wide ? { days: {}, rec: [], revs: [] } : null, inN = (d) => !wide || String(d || "") >= hist0;
   qu.docs.forEach((d) => { const u = d.data(); if (u.kind === "tabit" && (!up[u.ym] || u.at > up[u.ym].at)) up[u.ym] = Object.assign({ id: d.id }, u); });
-  qd.docs.forEach((d) => (days[d.id] = d.data()));
-  const revs = []; qp.docs.forEach((d) => { const p = Object.assign({ id: d.id }, d.data()); if (p.kind === "r" && !heldR(p)) rec.push(p); if (p.review && p.review.length && !p.reviewOk) revs.push(p); });
+  qd.docs.forEach((d) => { const v = d.data(); if (x) x.days[d.id] = v; if (inN(v.date || d.id)) days[d.id] = v; });
+  const revs = []; qp.docs.forEach((d) => { const p = Object.assign({ id: d.id }, d.data()), n = inN(p.day); if (p.kind === "r" && !heldR(p)) { if (x) x.rec.push(p); if (n) rec.push(p); } if (p.review && p.review.length && !p.reviewOk) { if (x) x.revs.push(p); if (n) revs.push(p); } });
   qm.docs.forEach((d) => (months[d.id] = d.data()));
   const set = await getDoc(doc(db, SCP(k, "settings"), "app")).then((d) => (d.exists() ? (({ foodTarget, primeTarget, offDays, priceMute }) => ({ foodTarget, primeTarget, offDays, priceMute }))(d.data()) : null)).catch(() => null);
   const bal = await getDoc(doc(db, SCP(k, "insights"), "balance")).then((d) => (d.exists() ? d.data() : null)).catch(() => null);
   /* מאזן חומרי גלם (הזמנות 30 יום ומתכונים): רק למסעדה שפתוחה במסך (balExtra), לא לכל מסעדה בסקירה */
-  return { days, rec, months, up, bal, revs, set };
+  return { days, rec, months, up, bal, revs, set, h: hist, h0: hist0, x };
 }
-/* מאזן חומרי גלם: תמיד 30 יום, בלי קשר לבחירת 14/30/90 בעמוד. מתכונים: לחלוקת חומר הגלם לפי המשקלים (רק שם ורכיבים).
+/* מאזן חומרי גלם: תמיד 30 יום, בלי קשר לחודש שנבחר בעמוד. מתכונים: לחלוקת חומר הגלם לפי המשקלים (רק שם ורכיבים).
    המתכונים מהעותק שבטלפון אחרי הקריאה המלאה של היום (אותו כלל כמו fetchMoney) */
 function balExtra(k, M) {
   if (!M || !M.bal || M.bo) return Promise.resolve(false);
@@ -7546,7 +7594,7 @@ async function loadMoney() {
   if (!perm("money") || S.moneyBusy) return;
   S.moneyBusy = true;
   const c = MCACHE[S.site], force = !!S.moneyForce && !(c && c.d && Date.now() - c.at < 60000); S.moneyForce = false;
-  try { const k = S.site, M = await moneyOf(k, force); await balExtra(k, M); S.money = M; } catch (e) { S.money = { days: {}, rec: [], months: {}, up: {} }; }
+  try { const k = S.site, M = await moneyOf(k, force, moneyNeed()); await balExtra(k, M); S.money = M; } catch (e) { S.money = { days: {}, rec: [], months: {}, up: {} }; }
   S.moneyBusy = false; renderSoon();
 }
 /* סקריפט מ-CDN עם בדיקת שלמות (SRI): קובץ ששונה בדרך לא נטען */
@@ -7614,6 +7662,7 @@ async function uploadTabit(file) {
         await setDoc(doc(db, CP("months"), lym), { laborTabit: Object.assign(L, { at: Date.now(), by: myName(), file: String(file.name || "").slice(0, 80) }), laborAI: { state: "pending", at: Date.now() } }, { merge: true });
         try { await setDoc(doc(db, CP("uploads"), "lb" + Date.now().toString(36)), { kind: "labor", ym: lym, at: Date.now(), by: myName(), ai: "pending" }); } catch (e) {}
         act("photo", `שעות עובדים מטאביט ${lym.slice(5)}/${lym.slice(0, 4)}`);
+        if (S.dFirst && S.dFirst.site === S.site && (!S.dFirst.k || lym + "-01" < S.dFirst.k)) S.dFirst.k = lym + "-01"; /* החודש של הקובץ נכנס לבורר החודשים */
         S.moneyYm = lym; S.money = null; S.moneyForce = true; delete MCACHE[S.site]; loadMoney(); toast(`עלות עובדים ${HMN[+lym.slice(5) - 1]} נקלטה ✓ ${ils(L.cost)}`); return;
       }
     } catch (e) { toast("לא הצלחתי לקרוא את הקובץ"); return; }
@@ -7646,32 +7695,43 @@ function moneyStats(ym, M = S.money) {
   const labor = cur && lsrc !== "tabitL" && src !== "tabit" ? (laborM * elapsed) / dim : laborM;
   return { ym, cur, dim, elapsed, sales, salesDays, src, T, LT, lsrc, covers, perCover: covers && sales ? sales / covers : null, food, other, byCat, byCatN, laborM, labor, salesN, fc: salesN ? (food / salesN) * 100 : null, pc: salesN && laborM ? ((food + labor) / salesN) * 100 : null };
 }
-/* תקופה בכרטיס העלויות: "8w" (8 שבועות אחרונים) או חודש "YYYY-MM". כל מספר כסף (כרטיס, סקירה, חדר בקרה) עובר דרך moneyRange */
-const moneyYmOf = () => (S.moneyYm && S.moneyYm !== "8w" ? S.moneyYm : ymOf(new Date()));
-const moneyPer = () => { const now = new Date(), yms = [ymOf(now), ymOf(new Date(now.getFullYear(), now.getMonth() - 1, 1))]; return S.moneyYm && yms.includes(S.moneyYm) ? S.moneyYm : "8w"; };
+/* תקופה בעמוד הנתונים (גדי 12.12: רק חודשים, ו"הכול"): בורר אחד להזמנות ולכסף. S.moneyYm = חודש "YYYY-MM" או "all". ברירת מחדל: החודש הנוכחי (עד היום).
+   "הכול" = מהיום הראשון עם נתונים במסעדה (firstDay), ולכל היותר 12 חודשים אחורה, כדי שהקריאות יישארו חסומות.
+   "8w" (8 שבועות אחרונים) נשאר רק לסקירה, למסך הבית ולגרף Food cost לפי שבוע. כל מספר כסף עובר דרך moneyRange */
+const ALL_MAX_M = 12;
+const allFrom = () => { const n = new Date(), cap = dkey(new Date(n.getFullYear(), n.getMonth() - ALL_MAX_M + 1, 1)), f = S.dFirst && S.dFirst.site === S.site ? S.dFirst.k || dkey(new Date(n.getFullYear(), n.getMonth(), 1)) : ""; return f && f > cap ? f : cap; }; /* עוד בלי שום נתון = החודש הנוכחי */
+/* החודשים שיש בהם נתונים, מהחדש לישן: מהחודש של היום הראשון עם נתונים ועד החודש הנוכחי */
+function dataMonths() { const n = new Date(), a = allFrom().slice(0, 7), L = []; for (let i = 0; i < ALL_MAX_M; i++) { const ym = ymOf(new Date(n.getFullYear(), n.getMonth() - i, 1)); if (i && ym < a) break; L.push(ym); } return L; }
+const moneyPer = () => (S.moneyYm === "all" ? "all" : dataMonths().includes(S.moneyYm) ? S.moneyYm : ymOf(new Date()));
+const moneyYmOf = () => { const p = moneyPer(); return p === "all" ? ymOf(new Date()) : p; };
+/* מאיזה יום הכסף צריך נתונים לתקופה: 8 שבועות היסטוריה לפני חודש (כמו תמיד), ומתחילת "הכול" */
+const moneyNeed = () => { const p = moneyPer(); return p === "all" ? allFrom() : dkey(addDays(parse(p + "-01"), -56)); };
+/* הכסף לתקופה שנבחרה: חודש ישן או "הכול" = הקבלות והימים מהקריאה הרחבה (x). אחרת בדיוק מה שכל המסכים רואים */
+const perM = (M = S.money) => (M && M.x && moneyNeed() < M.h0 ? Object.assign({}, M, M.x) : M);
 /* "היינו סגורים": הימים שהמספר הוערך בגללם, והימים שסומנו ביד. הסימון = days/<יום>.closed, אותו שדה שמבצע moneyRange כבר מכבד (shut) */
 const noSalesDays = (R) => [...new Set(R.reasons.filter((x) => (x.k === "days" || x.k === "unk") && Array.isArray(x.ks)).flatMap((x) => x.ks))].sort();
 function closedMarked(per) {
-  const D = (S.money && S.money.days) || {}, from = per === "8w" ? dkey(addDays(new Date(), -55)) : per + "-01", to = per === "8w" ? todayKey() : per + "-31";
+  const D = (perM() && perM().days) || {}, from = per === "8w" ? dkey(addDays(new Date(), -55)) : per === "all" ? allFrom() : per + "-01", to = per === "8w" || per === "all" ? todayKey() : per + "-31";
   return Object.keys(D).filter((k) => k >= from && k <= to && D[k] && D[k].closed === true && !D[k].holiday && !(+D[k].salesTotal > 0)).sort();
 }
 function setClosedDay(k, on) {
   if (!can.admin() || IS_DEMO || !S.money || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
-  const D = S.money.days, old = D[k];
+  const X = S.money.x, D = X && k < S.money.h0 ? X.days : S.money.days, old = D[k];
+  const mir = () => { if (X && D !== X.days) { if (D[k]) X.days[k] = D[k]; else delete X.days[k]; } }; /* קריאה רחבה (חודש ישן / "הכול"): אותו יום גם ברשימה של התקופה */
   if (on) { if (old && +old.salesTotal > 0) return; D[k] = Object.assign({}, old || {}, { date: k, closed: true }); }
   else if (old) { D[k] = Object.assign({}, old); delete D[k].closed; }
-  delete MCACHE[S.site]; render(); /* כמו כל כתיבה מקומית שמשנה את הכסף: הזיכרון נמחק, והכרטיס והגיליון מתרעננים מיד */
+  mir(); delete MCACHE[S.site]; render(); /* כמו כל כתיבה מקומית שמשנה את הכסף: הזיכרון נמחק, והכרטיס והגיליון מתרעננים מיד */
   setDoc(doc(db, CP("dayInfo"), k), on ? { date: k, closed: true } : { closed: deleteField() }, { merge: true }).catch(() => {}); /* A8: הצעת ההזמנה (כל עובד) קוראת "היינו סגורים" מכאן */
   setDoc(doc(db, CP("days"), k), on ? { date: k, closed: true } : { closed: deleteField() }, { merge: true })
     .then(() => act("settings", `${on ? "יום סגור" : "ביטול יום סגור"} · ${ddmm(parse(k))}`))
-    .catch(() => { if (old === undefined) delete D[k]; else D[k] = old; delete MCACHE[S.site]; render(); toast("לא נשמר"); });
+    .catch(() => { if (old === undefined) delete D[k]; else D[k] = old; mir(); delete MCACHE[S.site]; render(); toast("לא נשמר"); });
 }
-function rangeOf(per, M = S.money, win) { /* win = [מ, עד]: חלון בתוך 8 השבועות (גרף Food cost לפי שבוע). בלי win = הכרטיס כמו תמיד */
+function rangeOf(per, M = S.money, win) { /* win = [מ, עד]: חלון בתוך 8 השבועות (גרף Food cost לפי שבוע). בלי win = הכרטיס כמו תמיד. "all" = אותו חישוב כמו 8 השבועות, מתחילת "הכול" עד היום */
   const now = new Date(), today = dkey(now), od = M.set && Array.isArray(M.set.offDays) && M.set.offDays.length < 7 ? M.set.offDays : [5, 6];
   const labM = (ym) => { const X = (M.months || {})[ym] || {}; return +X.labor || +((X.laborTabit || {}).cost) || +((X.tabit || {}).labor) || 0; };
   /* עובדים: עלות החודש מחולקת לימים מיום הפתיחה עד סוף החודש (בתוך moneyRange). קובץ שעות מטאביט / טאביט חודשי = עלות ידועה לתקופה */
   let from, to = today, labor = 0, laborM = {}, fixed = null;
-  if (per === "8w") { from = win ? win[0] : dkey(addDays(now, -55)); if (win) to = win[1]; for (let d = parse(from); dkey(d) <= to; d = addDays(d, 1)) laborM[ymOf(d)] = labM(ymOf(d)); }
+  if (per === "8w" || per === "all") { from = win ? win[0] : per === "all" ? allFrom() : dkey(addDays(now, -55)); if (win) to = win[1]; for (let d = parse(from); dkey(d) <= to; d = addDays(d, 1)) laborM[ymOf(d)] = labM(ymOf(d)); }
   else { const x = moneyStats(per, M); from = per + "-01"; if (!x.cur) to = per + "-" + pad(x.dim); if (x.lsrc === "tabitL" || x.src === "tabit") labor = x.laborM ? x.labor : 0; else laborM[per] = x.laborM; if (x.src === "tabit") fixed = { gross: x.sales, net: x.T.salesNet }; }
   const stock = Object.values(M.months || {}).map((m) => m && m.stock).filter((v) => v && v.day);
   const books = {}; Object.entries(M.months || {}).forEach(([ym, m]) => { if (m && m.books && +m.books.v > 0) books[ym] = +m.books.v; });
@@ -8101,48 +8161,60 @@ function fcWeekChart(R8) {
 }
 function moneyCard(inSec) {
   if (!perm("money")) return "";
-  if (!S.money) { loadMoney(); return ""; }
-  const now = new Date(), yms = [ymOf(now), ymOf(new Date(now.getFullYear(), now.getMonth() - 1, 1))], per = S.moneyYm && yms.includes(S.moneyYm) ? S.moneyYm : "8w", w8 = per === "8w", ym = w8 ? yms[0] : per, x = moneyStats(ym);
-  const MN = HMN, mL = w8 ? "8 שבועות" : MN[+ym.slice(5) - 1], R = rangeOf(per), F = R.food, inPer = (d) => (w8 ? !!d && d >= R.from && d <= R.to : (d || "").startsWith(ym));
+  if (!S.money || (S.money.h && moneyNeed() < S.money.h)) { loadMoney(); return ""; } /* חודש ישן או "הכול": קודם טוענים מספיק נתונים */
+  /* התקופה = הבורר היחיד בראש עמוד הנתונים (perPick): חודש או "הכול" */
+  const per = moneyPer(), all = per === "all", ym = all ? ymOf(new Date()) : per, M = perM(), x = moneyStats(ym, M);
+  const MN = HMN, mL = all ? "כל התקופה" : MN[+ym.slice(5) - 1], R = rangeOf(per, M), F = R.food, inPer = (d) => (all ? !!d && d >= R.from && d <= R.to : (d || "").startsWith(ym));
   const pv = (v) => (v == null ? "—" : (Math.round(v * 10) / 10) + "%");
   const TG = tgtOf(S.settings), r1 = (v) => Math.round(v * 10) / 10;
-  let h = `<section class="money mcard"><div class="seg mseg" role="group" aria-label="תקופה"><button data-mym="8w" aria-pressed="${w8}">8 שבועות</button>${yms.map((k) => `<button data-mym="${k}" aria-pressed="${k === per}">${MN[+k.slice(5) - 1]}</button>`).join("")}</div>`;
+  let h = `<section class="money mcard">`;
   /* מספר אחד גדול: Food cost (הערכה זהירה), על מה הוא מבוסס (C4: בלי טווח), משפט מול היעד, ומה חסר. לחיצה על המספר: "על מה המספר מבוסס" */
   const pcV = R.prime ? R.prime.best : null, pImp = R.prime && R.prime.implausible, bh = !!R.capture && R.capture.pct < 60 && R.reasons.some((r) => r.k === "bookhi"), wd = !!(F && F.wide), pwd = !!(R.prime && R.prime.wide);
   /* 2.9 (א): מה שעוד לא אושר נספר כרגיל; רק שורה קטנה. קבלות = מה שנכנס ל-Food cost (מזון, בלי מע״מ). מכירות בנפרד */
   const unOk = (p) => Array.isArray(p.review) && p.review.length && !p.reviewOk;
-  const unR = (S.money.rec || []).filter((r) => inPer(r.day) && +r.amt > 0 && r.cat !== "אחר" && unOk(r)).reduce((a, r) => a + netAmt(r.amt, r.cat, r.aiData && r.aiData.vat), 0);
-  const unZ = (S.money.revs || []).filter((p) => p.kind === "z" && !zProp(p) && p.ai !== "ok" && inPer(p.day) && unOk(p) && p.aiData && +p.aiData.total > 0).reduce((a, p) => a + netSales(p.aiData.total), 0);
+  const unR = (M.rec || []).filter((r) => inPer(r.day) && +r.amt > 0 && r.cat !== "אחר" && unOk(r)).reduce((a, r) => a + netAmt(r.amt, r.cat, r.aiData && r.aiData.vat), 0);
+  const unZ = (M.revs || []).filter((p) => p.kind === "z" && !zProp(p) && p.ai !== "ok" && inPer(p.day) && unOk(p) && p.aiData && +p.aiData.total > 0).reduce((a, p) => a + netSales(p.aiData.total), 0);
   /* 2.16: הצעות של Claude שלא אושרו — לא נספרו. שורה קטנה, כדי שיהיה ברור למה המספר נמוך */
-  const hR = (S.money.revs || []).filter((p) => p.kind === "r" && heldR(p) && inPer(p.day) && +p.amt > 0 && p.cat !== "אחר").reduce((a, p) => a + netAmt(p.amt, p.cat, p.aiData && p.aiData.vat), 0);
-  const hZ = (S.money.revs || []).filter((p) => (zProp(p) || p.ai === "ok") && inPer((p.prop && p.prop.day) || p.day) && p.prop && +p.prop.total > 0).reduce((a, p) => a + netSales(p.prop.total), 0);
+  const hR = (M.revs || []).filter((p) => p.kind === "r" && heldR(p) && inPer(p.day) && +p.amt > 0 && p.cat !== "אחר").reduce((a, p) => a + netAmt(p.amt, p.cat, p.aiData && p.aiData.vat), 0);
+  const hZ = (M.revs || []).filter((p) => (zProp(p) || p.ai === "ok") && inPer((p.prop && p.prop.day) || p.day) && p.prop && +p.prop.total > 0).reduce((a, p) => a + netSales(p.prop.total), 0);
   const unH = (Math.round(hR) > 0 ? `<span class="say warnt munok">קבלות ${ils(hR)} מחכות לאישור, לא נספרו</span>` : "") + (Math.round(hZ) > 0 ? `<span class="say warnt munok">מכירות ${ils(hZ)} מחכות לאישור, לא נספרו</span>` : "");
   const unL = Math.round(unR) > 0 ? `<span class="say warnt munok">כולל ${ils(unR)} שלא אושרו</span>` : "", unS = Math.round(unZ) > 0 ? `<span class="say warnt munok">מכירות ${ils(unZ)} שלא אושרו</span>` : "";
   const gaps = (bh ? `<li>${whyLine(withCap({ k: "bookhi" }, R))}</li>` : R.capture ? `<li class="mcap">צולמו <span dir="ltr">${num(R.capture.pct)}%</span> מהרכש</li>` : "") || R.reasons.filter((r) => ["wait", "noamt", "failed", "sup", "supw", "capx", "days", "unk", "hol", "clo", "noanchor", "booklo", "bookhi", "credit"].includes(r.k) && !(bh && r.k === "bookhi")).slice(0, 1).map((r) => `<li>${whyLine(r)}</li>`).join(""), imp = /* 2.15: הערה אחת מתחת לכרטיס (הראשונה), השאר בגיליון "למה הטווח" */ R.reasons.find((r) => r.k === "implausible");
-  h += `<div class="card metric mhero"><span class="lbl"><span>Food cost</span>${!w8 && x.covers ? `<span><span dir="ltr">${num(x.covers)}</span> סועדים</span>` : ""}</span>${F == null || !(R.buy > 0 || R.est > 0) ? `<b class="big">—</b><span class="say">${F == null ? "חסרות מכירות לחישוב" : w8 ? "אין קבלות ב-8 השבועות" : "אין קבלות בחודש הזה"}</span>` : `${imp ? `<span class="say badt mimp">${whyLine(imp)}</span>` : ""}<button class="mfig" id="fcWhy" aria-label="על מה המספר מבוסס"><b class="big${imp || wd ? " dim" : ""}" dir="ltr"><span data-cnt="${r1(F.best)}" data-dec="1">${fmt(r1(F.best))}</span><small>%</small></b>${!F.exact && wd ? `<span class="mconf mwide">${WIDE_TXT}</span>` : ""}${basisTxt(fcBasis(S.money, R.from, R.to)) ? `<span class="mbase">${basisTxt(fcBasis(S.money, R.from, R.to))}</span>` : ""}</button>${R.young ? `<span class="say warnt myoung">עוד לא אמין, פחות מ-4 שבועות נתונים</span>` : ""}${imp ? "" : tgtSay(F, TG.f)}${imp ? "" : fcGauge(F.best, TG.f, !praiseOf(F, TG.f))}`}${unL}${unS}${unH}${gaps ? `<ul class="mgap">${gaps}</ul>` : ""}</div>`;
-  h += fcWeekChart(w8 ? R : rangeOf("8w"));
+  h += `<div class="card metric mhero"><span class="lbl"><span>Food cost</span>${!all && x.covers ? `<span><span dir="ltr">${num(x.covers)}</span> סועדים</span>` : ""}</span>${F == null || !(R.buy > 0 || R.est > 0) ? `<b class="big">—</b><span class="say">${F == null ? "חסרות מכירות לחישוב" : all ? "אין קבלות בתקופה" : "אין קבלות בחודש הזה"}</span>` : `${imp ? `<span class="say badt mimp">${whyLine(imp)}</span>` : ""}<button class="mfig" id="fcWhy" aria-label="על מה המספר מבוסס"><b class="big${imp || wd ? " dim" : ""}" dir="ltr"><span data-cnt="${r1(F.best)}" data-dec="1">${fmt(r1(F.best))}</span><small>%</small></b>${!F.exact && wd ? `<span class="mconf mwide">${WIDE_TXT}</span>` : ""}${basisTxt(fcBasis(M, R.from, R.to)) ? `<span class="mbase">${basisTxt(fcBasis(M, R.from, R.to))}</span>` : ""}</button>${R.young ? `<span class="say warnt myoung">עוד לא אמין, פחות מ-4 שבועות נתונים</span>` : ""}${imp ? "" : tgtSay(F, TG.f)}${imp ? "" : fcGauge(F.best, TG.f, !praiseOf(F, TG.f))}`}${unL}${unS}${unH}${gaps ? `<ul class="mgap">${gaps}</ul>` : ""}</div>`;
+  h += fcWeekChart(rangeOf("8w")); /* הגרף נשאר 8 שבועות, בלי קשר לתקופה */
   const U = (S.money.up || {})[ym], tb = U && U.ai === "pending" ? `<span class="spin"></span>${aiWait()}` : U && U.ai === "error" ? `<span class="badt">לא נקרא · שוב</span>` : U && U.ai === "review" ? `<span class="warnt">לבדיקה · באישורים נדרשים</span>` : U && U.ai === "rejected" ? `<span class="badt">נדחה · להעלות שוב</span>` : "";
   /* מכירות = הקובץ מטאביט (העלאה בלחיצה על השורה). המקור כתוב בשורה השנייה */
   h += `<h4 class="gh"><span>${mL}</span><span>בלי מע״מ</span></h4><div class="grp mgrp">
-    <div class="srow tall"><span class="st"><b>Prime cost</b>${pImp ? `<small class="badt mimp">${whyLine({ k: "implausible", dir: pImp, m: "food" })}</small>` : `<small>יעד <span dir="ltr">${fmt(TG.p)}%</span></small>`}${unL && R.prime ? `<small class="warnt munok">כולל ${ils(unR)} שלא אושרו</small>` : ""}${R.prime && !R.prime.exact ? (pwd ? `<small class="mconf mwide">${WIDE_TXT}</small>` : `<small class="mconf ${CONFC[R.prime.conf]}">${CONFW[R.prime.conf]}</small>`) : ""}</span><span class="sv ${pImp || pwd ? "pdim" : ""} ${{ good: "", warn: "warnt", bad: "badt" }[pctCls(pcV, TG.p, TG.p + 5)] || ""}" dir="ltr">${(w8 ? R.labor : x.laborM) ? (R.prime ? pv(R.prime.best) : "—") : "חסרה עלות עובדים"}</span></div>
-    <label class="srow tall" for="fileTabit"><span class="st"><b>מכירות</b><small>${tb || (!w8 && x.src === "tabit" ? `מקובץ מכירות${x.T && x.T.at ? `, נקרא ${ddmm(new Date(x.T.at))}` : ""}` : R.zDays ? `${R.zTab === R.zDays ? "מקובץ מכירות" : R.zTab ? "מדוחות קופה ומקובץ מכירות" : "מדוחות קופה"} · <span dir="ltr">${num(R.zDays)}</span> מתוך <span dir="ltr">${num(R.openDays)}</span> ימים` : "העלאת קובץ מכירות")}</small></span><span class="sv lab" dir="ltr">${(w8 ? R.sales : x.sales) ? ils(w8 ? R.sales : x.salesN) : "—"}</span><span class="schev"></span></label>
-    <div class="srow tall"><span class="st"><b>רכש מזון</b><small>מהקבלות, בלי ״אחר״</small></span><span class="sv" dir="ltr">${ils(w8 ? R.buy : x.food)}</span></div>
-    <button class="srow tall" id="laborBtn"><span class="st"><b>עלות עובדים</b>${x.lsrc === "tabitL" ? `<small><span dir="ltr">${num(Math.round(x.LT.hours))}</span> שעות, לפי טאביט</small>` : x.lsrc === "tabit" ? "<small>לפי טאביט</small>" : ""}</span><span class="sv lab" dir="ltr">${(w8 ? R.labor : x.laborM) ? ils(w8 ? R.labor : x.laborM) : "＋ הוסף"}</span><span class="schev"></span></button>
+    <div class="srow tall"><span class="st"><b>Prime cost</b>${pImp ? `<small class="badt mimp">${whyLine({ k: "implausible", dir: pImp, m: "food" })}</small>` : `<small>יעד <span dir="ltr">${fmt(TG.p)}%</span></small>`}${unL && R.prime ? `<small class="warnt munok">כולל ${ils(unR)} שלא אושרו</small>` : ""}${R.prime && !R.prime.exact ? (pwd ? `<small class="mconf mwide">${WIDE_TXT}</small>` : `<small class="mconf ${CONFC[R.prime.conf]}">${CONFW[R.prime.conf]}</small>`) : ""}</span><span class="sv ${pImp || pwd ? "pdim" : ""} ${{ good: "", warn: "warnt", bad: "badt" }[pctCls(pcV, TG.p, TG.p + 5)] || ""}" dir="ltr">${(all ? R.labor : x.laborM) ? (R.prime ? pv(R.prime.best) : "—") : "חסרה עלות עובדים"}</span></div>
+    <label class="srow tall" for="fileTabit"><span class="st"><b>מכירות</b><small>${tb || (!all && x.src === "tabit" ? `מקובץ מכירות${x.T && x.T.at ? `, נקרא ${ddmm(new Date(x.T.at))}` : ""}` : R.zDays ? `${R.zTab === R.zDays ? "מקובץ מכירות" : R.zTab ? "מדוחות קופה ומקובץ מכירות" : "מדוחות קופה"} · <span dir="ltr">${num(R.zDays)}</span> מתוך <span dir="ltr">${num(R.openDays)}</span> ימים` : "העלאת קובץ מכירות")}</small></span><span class="sv lab" dir="ltr">${(all ? R.sales : x.sales) ? ils(all ? R.sales : x.salesN) : "—"}</span><span class="schev"></span></label>
+    <div class="srow tall"><span class="st"><b>רכש מזון</b><small>מהקבלות, בלי ״אחר״</small></span><span class="sv" dir="ltr">${ils(all ? R.buy : x.food)}</span></div>
+    <button class="srow tall" id="laborBtn"><span class="st"><b>עלות עובדים</b>${x.lsrc === "tabitL" ? `<small><span dir="ltr">${num(Math.round(x.LT.hours))}</span> שעות, לפי טאביט</small>` : x.lsrc === "tabit" ? "<small>לפי טאביט</small>" : ""}</span><span class="sv lab" dir="ltr">${(all ? R.labor : x.laborM) ? ils(all ? R.labor : x.laborM) : "＋ הוסף"}</span><span class="schev"></span></button>
   </div><input type="file" id="fileTabit" accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>`;
   /* קבלות לפי ספק: פס דק יחסי לסכום */
   const bySup = {}; let tot = 0, nR = 0;
-  (S.money.rec || []).forEach((r) => { if (!inPer(r.day) || !(+r.amt > 0)) return; const k = String(r.sup || "").trim() || "בלי ספק"; bySup[k] = (bySup[k] || 0) + +r.amt; tot += +r.amt; nR++; });
+  (M.rec || []).forEach((r) => { if (!inPer(r.day) || !(+r.amt > 0)) return; const k = String(r.sup || "").trim() || "בלי ספק"; bySup[k] = (bySup[k] || 0) + +r.amt; tot += +r.amt; nR++; });
   const L = Object.entries(bySup).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = L.length ? L[0][1] : 1;
   if (L.length) h += `<h4 class="gh"><span>קבלות לפי ספק, כולל מע״מ</span><span>${nR === 1 ? "קבלה אחת" : `<span dir="ltr">${num(nR)}</span> קבלות`}, <span dir="ltr">${ils(tot)}</span></span></h4><div class="grp supg">${L.map(([n, v]) => `<div class="srow sup"><span class="st"><b>${esc(n)}</b></span><span class="sv lab" dir="ltr">${ils(v)}</span><span class="sbar" style="--w:${Math.max(4, Math.round((v / mx) * 100))}%" aria-hidden="true"></span></div>`).join("")}</div>`;
   return h + `</section>`;
 }
+/* בורר התקופה היחיד בעמוד (גדי 12.12: "רק חודשים"): החודשים שיש בהם נתונים, מהחדש לישן, ואחריהם "הכול". ההזמנות והכסף הולכים לפיו.
+   השנה נכתבת רק אם אותו חודש מופיע פעמיים. בטעינה הראשונה, לפני שידוע היום הראשון עם נתונים — בלי בורר */
+function perPick() {
+  if (!(S.dFirst && S.dFirst.site === S.site) && !(S.data && !S.dataBusy)) return "";
+  const L = dataMonths(), p = moneyPer(), two = new Set(L.map((m) => m.slice(5))).size < L.length;
+  return `<div class="tools"><div class="seg mseg mper" role="group" aria-label="תקופה" style="--n:${num(L.length + 1)};--i:${num(p === "all" ? L.length : Math.max(0, L.indexOf(p)))}">${L.map((k) => `<button data-mym="${k}" aria-pressed="${k === p}">${HMN[+k.slice(5) - 1]}${two ? " " + k.slice(0, 4) : ""}</button>`).join("")}<button data-mym="all" aria-pressed="${p === "all"}">הכול</button></div></div>`;
+}
 function viewData() {
-  let h = `<div class="tools"><div class="seg" role="group" aria-label="תקופה">${[14, 30, 90].map((r) => `<button data-range="${r}" aria-pressed="${S.range === r}">${r} ימים</button>`).join("")}</div></div>`;
-  if (!S.data || S.dataBusy) return h + SKEL;
-  if (!S.catalog) return h + SKEL;
+  const pk = perPick();
+  let h = "";
+  if (!S.data || S.dataBusy) return pk + SKEL;
+  if (!S.catalog || dataSync()) return pk + SKEL;
   const st = stats(), nd = st.days.length || 1, D = S.data;
   const dsec = (k, title, meta, body) => `<section class="card dsec"><button class="dsh" data-dsec="${k}" aria-expanded="${!!(S.dsec || {})[k]}"><b>${title}</b><small>${meta}</small><span class="schev" aria-hidden="true"></span></button>${(S.dsec || {})[k] ? `<div class="dsb">${body()}</div>` : ""}</section>`;
-  if (!st.days.length) return h + `<div class="empty"><b>עוד אין נתונים בתקופה הזו</b></div>` + (perm("money") ? moneyCard() : "");
+  const exp = () => dsec("export", "ייצוא", "לצ׳אט ולאקסל", () => `<div class="pad">
+    <div class="ebtns"><button class="btn" id="expText">העתק לניתוח בצ׳אט</button><button class="btn ghost" id="expOrders">הזמנות לאקסל (CSV)</button><button class="btn ghost" id="expWaste">פחת לאקסל (CSV)</button></div></div>`);
+  /* חודש בלי הזמנות (למשל בתחילת החודש): "אישורים נדרשים" והייצוא נשארים. הם לא תלויים בחודש שנבחר */
+  if (!st.days.length) return pk + `<div class="empty"><b>עוד אין נתונים בתקופה הזו</b></div>` + (perm("money") ? moneyCard() + (S.money ? revRow() : "") : "") + exp();
   const wpct = st.boxes ? Math.round((st.wasteBoxes / st.boxes) * 1000) / 10 : 0;
   const onT = st.onTimeN ? Math.round((st.onTimeOk / st.onTimeN) * 100) : null;
   /* חוסרים: מהייצור (סומן חסר) + בקבלה מעבר לזה */
@@ -8153,7 +8225,7 @@ function viewData() {
   const K = [["הזמנות", st.days.length, (st.changes === 1 ? "שינוי אחד" : `${num(st.changes)} שינויים`), ""], ["קופסאות", num(st.boxes), `${fmt(st.boxes / nd)} בהזמנה`, ""], ["חוסרים", shortN, shortN ? (shortD.size === 1 ? "ביום אחד" : `ב-${shortD.size} ימים`) : "אין", shortN ? "badt" : "okt"],
     hasCut() ? ["בזמן", onT == null ? "—" : onT + "%", "עד 16:30", onT == null ? "" : onT >= 90 ? "okt" : onT >= 75 ? "warnt" : "badt"] : ["פחת", st.wasteBoxes > 0 ? wpct + "%" : "לא נרשם", st.wasteBoxes > 0 ? `${fmt(st.wasteBoxes)} קופסאות` : "", wpct >= 8 ? "warnt" : ""]];
   h += `<div class="kpi4">${K.map(([l, v, sub, c]) => `<div class="kp"><small>${l}</small><b class="${c}">${v}</b><span>${sub}</span></div>`).join("")}</div>`;
-  const all = []; for (let d = parse(D.from); dkey(d) <= D.today; d = addDays(d, 1)) if (!isOff(d)) all.push(dkey(d));
+  const all = []; for (let d = parse(D.from); dkey(d) <= D.pt; d = addDays(d, 1)) if (!isOff(d)) all.push(dkey(d));
   const byDay = {}; st.days.forEach((d) => (byDay[d.k] = sum(d.q)));
   h += `<section class="card pad dchart"><h3>קופסאות לפי יום</h3>${barChart(all.map((k) => byDay[k] || 0), all.map((k) => ddmm(parse(k))), { title: "קופסאות לפי יום", maxLabels: 6 })}</section>`;
   /* דורש תשומת לב: רק דברים שצריך לעשות איתם משהו */
@@ -8200,7 +8272,7 @@ function viewData() {
     });
     return h + `</div>`; });
   // history
-  const hist = Object.keys(S.data.orders).filter((k) => S.data.orders[k].sentAt || sum(S.data.orders[k].items)).sort().reverse();
+  const hist = Object.keys(S.data.orders).filter((k) => k >= D.from && k <= D.pe && (S.data.orders[k].sentAt || sum(S.data.orders[k].items))).sort().reverse();
   h += dsec("hist", "היסטוריית הזמנות", `${hist.length} הזמנות`, () => { let h = `<div class="hist">`;
   if (!hist.length) h += `<p class="hint pad-x">אין הזמנות בתקופה.</p>`;
   hist.slice(0, S.histAll ? 999 : 10).forEach((k) => {
@@ -8216,9 +8288,8 @@ function viewData() {
   });
   if (hist.length > 10 && !S.histAll) h += `<button class="more" id="histAll">הצג את כל ${hist.length} ההזמנות</button>`;
   h += `</div>`; return h; });
-  h += dsec("export", "ייצוא", "לצ׳אט ולאקסל", () => `<div class="pad">
-    <div class="ebtns"><button class="btn" id="expText">העתק לניתוח בצ׳אט</button><button class="btn ghost" id="expOrders">הזמנות לאקסל (CSV)</button><button class="btn ghost" id="expWaste">פחת לאקסל (CSV)</button></div></div>`);
-  return h;
+  h += exp();
+  return pk + h;
 }
 /* ---------- כרטיסיות מנה (מנהל בלבד) ---------- */
 async function loadDishes() {
@@ -8378,7 +8449,7 @@ function icardSheet(sh) {
     <div class="sbtns"><button class="btn" id="icSave">שמור</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
 }
 /* ---------- הגדרות (☰) ---------- */
-const APP_VER = "2.18.5";
+const APP_VER = "2.18.6";
 const SVG = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ICB = (c, p) => `<span class="ib" style="background:${c}">${SVG(p)}</span>`;
 /* מהירות: זמן טעינה עד המסך הראשון, וזמן בניית מסך (ממוצע ומקסימום) */
@@ -9724,7 +9795,7 @@ function viewRoom() {
     c.push(card("פחת", s.wBoxes ? `${fmt(s.wPct)}%` : "לא נרשם", s.wBoxes ? `נזרקו ${fmt(s.wBoxes)} קופסאות${s.topW[0] ? ` · הכי הרבה ${esc(s.topW[0].n)}` : ""}.` : "לא נרשם פחת השבוע.", s.wPct >= 8 ? "warnt" : ""));
     c.push(card("חוסרים", num(s.shortN), s.shortN ? `חסר משהו ב-${s.shortDays === 1 ? "יום אחד" : num(s.shortDays) + " ימים"}.` : "כל המשלוחים הגיעו מלאים.", s.shortN ? "badt" : ""));
     const M = s.money, TG = tgtOf(M && M.set);
-    if (M && M.fc != null) c.push(card("Food cost · 8 שבועות", `<span class="rfc" dir="ltr">${fmt(M.fc)}%</span>`, (M.fc <= TG.f ? `בתוך היעד של ${fmt(TG.f)}%.` : `${fmt(M.fc - TG.f)} נקודות מעל היעד של ${fmt(TG.f)}%.`) + (M.fr && !M.fr.exact && M.fr.wide ? ` <span class="rconf">${WIDE_TXT}</span>` : M.fb && basisTxt(M.fb) ? ` <span class="rconf">${basisTxt(M.fb)}</span>` : ""), praiseOf(M.fr, TG.f) || M.fc > TG.f ? pctCls(M.fc, TG.f, TG.f + 5) : ""));
+    if (M && M.fc != null) c.push(card(`Food cost · <span>${HMN[new Date().getMonth()]}</span>`, `<span class="rfc" dir="ltr">${fmt(M.fc)}%</span>`, (M.fc <= TG.f ? `בתוך היעד של ${fmt(TG.f)}%.` : `${fmt(M.fc - TG.f)} נקודות מעל היעד של ${fmt(TG.f)}%.`) + (M.fr && !M.fr.exact && M.fr.wide ? ` <span class="rconf">${WIDE_TXT}</span>` : M.fb && basisTxt(M.fb) ? ` <span class="rconf">${basisTxt(M.fb)}</span>` : ""), praiseOf(M.fr, TG.f) || M.fc > TG.f ? pctCls(M.fc, TG.f, TG.f + 5) : ""));
     if (x.k === S.site && perm("money") && S.money) {
       const b = kitchenBalance();
       if (b && !b.empty && b.T.bought) c.push(card("פער בחומר גלם", `${Math.round((b.T.waste / b.T.bought) * 100)}%`, `בערך ${ils(Math.round(b.T.wasteIls))} בין מה שנקנה למה שיצא · הערכה.`));
@@ -9797,7 +9868,7 @@ function top3(s) {
   (M.rise || []).forEach((x) => L.push(x.st === "chk"
     ? { id: "rise", ref: x.k, t: `${x.n} · לבדיקה`, per: `${dmOf(x.pday)}–${dmOf(x.day)}`, src: `קבלה מ־${dmOf(x.day)}, ${x.sup}`, note: RISE_WHY[x.why] || "", act: "לשורת הקבלה", ev: "לבדיקה", q: 1, imp: x.imp > 0 ? x.imp : null, c: 1 } /* בלי סכום מוצג: ההשוואה לא הוגנת */
     : { id: "rise", ref: x.k, t: `${x.n} עלה ב־${x.d}%`, per: `${dmOf(x.pday)}–${dmOf(x.day)}`, src: `קבלה מ־${dmOf(x.day)}, ${x.sup}`, note: "", act: "לשורת הקבלה", ev: "משוער", q: 3, imp: x.imp > 0 ? x.imp : null, amtL: "הפרש בקבלה הזו", c: 1 }));
-  (M.miss || []).forEach((x) => L.push({ id: "photos", t: `חסרות קבלות מ־${x.sup}`, per: "8 שבועות אחרונים", src: "השוואה ל־8 השבועות שלפני", note: "", act: "לקבלות", ev: "משוער", q: 1, imp: x.est > 0 ? x.est : null, amtL: "חסר בערך", c: 1 }));
+  (M.miss || []).forEach((x) => L.push({ id: "photos", t: `חסרות קבלות מ־${x.sup}`, per: "החודש", src: "השוואה לשבועות שלפני", note: "", act: "לקבלות", ev: "משוער", q: 1, imp: x.est > 0 ? x.est : null, amtL: "חסר בערך", c: 1 }));
   if (s && s.rvN > 0) L.push({ id: "rev", t: s.rvN === 1 ? "קבלה אחת מחכה לאישור" : `${s.rvN} קבלות מחכות לאישור`, per: "השבוע", src: "קבלות שClaude קרא", note: "עד האישור לא נספרות", act: "לאישור", ev: "לבדיקה", q: 2, imp: null, c: 3 });
   if (s && s.shortN > 0) L.push({ id: "data", t: s.shortN === 1 ? "חוסר אחד במשלוחים" : `${s.shortN} חוסרים במשלוחים`, per: "7 ימים אחרונים", src: "קבלת משלוח", note: "", act: "לנתונים", ev: "", q: 2, imp: null, c: 2 });
   ((s && s.topW) || []).slice(0, 1).forEach((w) => L.push({ id: "data", t: `פחת ${w.p}% · ${w.n}`, per: "7 ימים אחרונים", src: "רישום פחת", note: "", act: "לנתונים", ev: "בקופסאות", q: 2, imp: null, c: 1 }));
@@ -9882,7 +9953,7 @@ function viewOverview() {
   if (M && M.fc != null) {
     const d = r1(M.fc - TG.f), pt = M.sales > 0 ? ils(Math.round((M.salesN || M.sales) / 100)) : ""; /* נקודת Food cost = 1% מהמכירות נטו */
     const say = !d ? "בדיוק ביעד." : `<span dir="ltr">${fmt(Math.abs(d))}</span> נקודות ${d > 0 ? "מעל היעד" : "מתחת ליעד"}.${pt ? ` כל נקודה היא בערך <span dir="ltr">${pt}</span> בחודש.` : ""}`;
-    h += `<${here && can.admin() ? 'button class="card ovhero metric" data-go="data"' : 'div class="card ovhero metric"'}><span class="lbl"><span>Food cost · 8 שבועות</span>${here && can.admin() ? CH : ""}</span><b class="big${M.fr && (M.fr.implausible || M.fr.wide) ? " dim" : ""}" dir="ltr"><span data-cnt="${r1(M.fc)}" data-dec="1">${fmt(r1(M.fc))}</span><small>%</small></b>${M.fr && !M.fr.exact && M.fr.wide ? `<span class="mconf mwide">${WIDE_TXT}</span>` : ""}${M.fb && basisTxt(M.fb) ? `<span class="mbase">${basisTxt(M.fb)}</span>` : ""}${M.young ? `<span class="say warnt myoung">עוד לא אמין, פחות מ-4 שבועות נתונים</span>` : ""}${M.fr && M.fr.implausible ? `<span class="say badt mimp">${whyLine({ k: "implausible", dir: M.fr.implausible, m: "food" })}</span>` : `${praiseOf(M.fr, TG.f) ? `<span class="say">${say}</span>` : tgtSay(M.fr, TG.f)}${gauge(M.fc, TG.f, !praiseOf(M.fr, TG.f))}`}</${here && can.admin() ? "button" : "div"}>`;
+    h += `<${here && can.admin() ? 'button class="card ovhero metric" data-go="data"' : 'div class="card ovhero metric"'}><span class="lbl"><span>Food cost · <span>${HMN[new Date().getMonth()]}</span></span>${here && can.admin() ? CH : ""}</span><b class="big${M.fr && (M.fr.implausible || M.fr.wide) ? " dim" : ""}" dir="ltr"><span data-cnt="${r1(M.fc)}" data-dec="1">${fmt(r1(M.fc))}</span><small>%</small></b>${M.fr && !M.fr.exact && M.fr.wide ? `<span class="mconf mwide">${WIDE_TXT}</span>` : ""}${M.fb && basisTxt(M.fb) ? `<span class="mbase">${basisTxt(M.fb)}</span>` : ""}${M.young ? `<span class="say warnt myoung">עוד לא אמין, פחות מ-4 שבועות נתונים</span>` : ""}${M.fr && M.fr.implausible ? `<span class="say badt mimp">${whyLine({ k: "implausible", dir: M.fr.implausible, m: "food" })}</span>` : `${praiseOf(M.fr, TG.f) ? `<span class="say">${say}</span>` : tgtSay(M.fr, TG.f)}${gauge(M.fc, TG.f, !praiseOf(M.fr, TG.f))}`}</${here && can.admin() ? "button" : "div"}>`;
     /* השבוע: Food cost, Prime cost וקניות כשורות ברשימה, עם קו קטן של 8 שבועות. ערך 7 הימים האחרונים (עד אתמול) ומשפט מול השבוע שעבר. הכרטיס נשאר: מספר, יעד ומד */
     const kr = [], go = here && can.admin(), FC = W8 && W8.fc, PC = W8 && W8.pc, BY = W8 && W8.buy;
     const kv = (t, s, sp, v) => `<${go ? 'button data-go="data"' : "div"} class="srow tall kpr"><span class="st"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span><span class="kv">${sp}<span class="v" dir="ltr">${v}</span></span>${go ? CH : ""}</${go ? "button" : "div"}>`;
@@ -9900,7 +9971,7 @@ function viewOverview() {
   /* קופסאות לפי יום (מהנתונים של המסעדה הפעילה), או רכש לפי שבוע למסעדה אחרת */
   if (here && can.admin()) {
     if (!S.data && !S.dataBusy) loadData();
-    if (S.data && S.catalog) { const st = stats(), D = S.data, all = [], byDay = {}; for (let dd = parse(D.from); dkey(dd) <= D.today; dd = addDays(dd, 1)) if (!isOff(dd)) all.push(dkey(dd));
+    if (S.data && S.catalog) { const D = S.data, f30 = dkey(addDays(parse(D.today), -29)), st = stats([f30, D.today]), all = [], byDay = {}; for (let dd = parse(f30); dkey(dd) <= D.today; dd = addDays(dd, 1)) if (!isOff(dd)) all.push(dkey(dd)); /* תמיד 30 יום, בלי קשר לתקופה שנבחרה בעמוד הנתונים */
       st.days.forEach((x) => (byDay[x.k] = sum(x.q)));
       if (st.days.length) h += `<div class="shrow"><h2 class="sh">קופסאות לפי יום</h2><button class="tlink" data-go="data">נתונים</button></div><div class="card ovchart"><div class="chead"><b dir="ltr" data-cnt="${r1(st.boxes / (st.days.length || 1))}" data-dec="1">${fmt(r1(st.boxes / (st.days.length || 1)))}</b><span>ממוצע להזמנה, ${all.length} יום</span></div>${barChart(all.map((x) => byDay[x] || 0), all.map((x) => ddmm(parse(x))), { title: `קופסאות לפי יום. ממוצע ${fmt(r1(st.boxes / (st.days.length || 1)))}`, maxLabels: 2 })}</div>`; }
   } else { const W = (M && M.wk) || [];
@@ -9939,7 +10010,7 @@ function grpSum(x, qo, qp, qw, cat, rep, money, from, today) {
   let nd = addDays(new Date(), 1); for (let i = 0; i < 7 && isOff(nd); i++) nd = addDays(nd, 1); /* המשלוח הבא: מדלגים על ימים סגורים */
   const tk = x.noCut && new Date().getHours() < 6 ? today : dkey(nd), t = orders[tk] || {};
   const tomSt = t.status === "approved" ? "אושרה" : t.status === "pending" ? "ממתינה לאישור" : t.status === "rejected" ? "נדחתה" : t.status === "cancelled" ? "בוטלה" : t.sentAt ? "נשלחה" : "לא נשלחה";
-  const ms = money ? moneyStats(ymOf(new Date()), money) : null, mr = money ? rangeOf("8w", money) : null, now = new Date(), pm = new Date(now.getFullYear(), now.getMonth() - 1, 1); /* אותה פונקציה כמו כרטיס העלויות (moneyRange) */
+  const ms = money ? moneyStats(ymOf(new Date()), money) : null, mr = money ? rangeOf(ymOf(new Date()), money) : null, /* 12.12 גדי: החודש הנוכחי, כמו מסך הנתונים */ now = new Date(), pm = new Date(now.getFullYear(), now.getMonth() - 1, 1); /* אותה פונקציה כמו כרטיס העלויות (moneyRange) */
   /* החודש הקודם עד אותו יום בחודש (השוואה הוגנת לחודש חלקי) */
   const dom = pad(now.getDate()), pmy = ymOf(pm), cut = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !k.startsWith(pmy) || k.slice(8, 10) <= dom));
   const msP = money ? moneyStats(pmy, { days: cut(money.days), rec: (money.rec || []).filter((r) => !(r.day || "").startsWith(pmy) || r.day.slice(8, 10) <= dom), months: {}, up: {} }) : null, wk = [];
@@ -10025,7 +10096,7 @@ function viewGroup() {
     const al = grpAlerts(s), M = s.money;
     h += `<section class="card scard s-${esc(x.k)}"><div class="schd"><h3><i class="sdot"></i>${esc(x.f)}</h3><small>7 ימים</small></div>
       <div class="sk"><div><b>${num(s.orders)}</b><span>הזמנות</span></div><div><b>${num(s.boxes)}</b><span>קופסאות</span></div><div><b class="${s.shortN ? "badt" : ""}">${num(s.shortN)}</b><span>חוסרים</span></div><div>${s.noCut ? `<b class="${s.wPct >= 8 ? "warnt" : ""}">${s.wBoxes ? fmt(s.wPct) + "%" : "לא נרשם"}</b><span>פחת</span>` : `<b class="${s.late ? "warnt" : ""}">${num(s.late)}</b><span>איחורים</span>`}</div></div>
-      ${M ? `<div class="sm"><div><small>מכירות החודש, בלי מע״מ</small><b>${M.sales ? ils(M.salesN != null ? M.salesN : netSales(M.sales)) : "—"}</b></div><div><small>Food cost ל־8 שבועות</small><b class="${praiseOf(M.fr, tgtOf(M.set).f) || M.fc > tgtOf(M.set).f ? pctCls(M.fc, tgtOf(M.set).f, tgtOf(M.set).f + 5) : ""}">${M.fc == null ? "—" : fmt(M.fc) + "%"}</b>${M.fr && M.fr.wide ? `<small class="srng">${WIDE_TXT}</small>` : ""}<em>יעד ${fmt(tgtOf(M.set).f)}%</em></div><div><small>Prime cost ל־8 שבועות</small><b class="${sureOf(M.pr) || M.pc > tgtOf(M.set).p ? pctCls(M.pc, tgtOf(M.set).p, tgtOf(M.set).p + 5) : ""}">${M.pc == null ? "—" : fmt(M.pc) + "%"}</b>${M.pr && !M.pr.exact ? `<small class="srng">${M.pr.wide ? WIDE_TXT : CONFW[M.pr.conf]}</small>` : ""}<em>יעד ${fmt(tgtOf(M.set).p)}%</em></div></div>` : ""}
+      ${M ? `<div class="sm"><div><small>מכירות החודש, בלי מע״מ</small><b>${M.sales ? ils(M.salesN != null ? M.salesN : netSales(M.sales)) : "—"}</b></div><div><small>Food cost · <span>${HMN[new Date().getMonth()]}</span></small><b class="${praiseOf(M.fr, tgtOf(M.set).f) || M.fc > tgtOf(M.set).f ? pctCls(M.fc, tgtOf(M.set).f, tgtOf(M.set).f + 5) : ""}">${M.fc == null ? "—" : fmt(M.fc) + "%"}</b>${M.fr && M.fr.wide && !M.fr.implausible ? `<small class="srng">${WIDE_TXT}</small>` : ""}<em>יעד ${fmt(tgtOf(M.set).f)}%</em></div><div><small>Prime cost · <span>${HMN[new Date().getMonth()]}</span></small><b class="${sureOf(M.pr) || M.pc > tgtOf(M.set).p ? pctCls(M.pc, tgtOf(M.set).p, tgtOf(M.set).p + 5) : ""}">${M.pc == null ? "—" : fmt(M.pc) + "%"}</b>${M.pr && !M.pr.exact ? `<small class="srng">${M.pr.wide ? WIDE_TXT : CONFW[M.pr.conf]}</small>` : ""}<em>יעד ${fmt(tgtOf(M.set).p)}%</em></div></div>` : ""}
       <div class="stom"><span>הזמנה הבאה</span><b>${esc(s.tomSt)}</b>${s.tomBoxes ? `<small>${num(s.tomBoxes)} קופסאות</small>` : ""}</div>
       ${al.length ? `<ul class="sal">${al.map(([c, t]) => `<li class="${c}"><i></i>${esc(t)}</li>`).join("")}</ul>` : moneyUnsure(M) ? `<p class="sok neu">אין עדיין מספיק נתונים</p>` : `<p class="sok">✓ הכול תקין</p>`}
       ${s.reps[0] ? `<button class="srow srep" data-grep="${esc(x.k)}|${esc(s.reps[0].id)}">${ICB((REP_K[s.reps[0].kind] || [, "#8E8E93"])[1], IC.doc)}<span class="st"><b>${esc(s.reps[0].title || "דוח")}</b><small>${esc(s.reps[0].headline || "")}</small></span><span class="schev">‹</span></button>` : ""}
@@ -10215,9 +10286,9 @@ function viewSheet() {
     b = `<h3>למחוק את ${esc(u.name || u.username || "")}?</h3><p class="cmeta">החשבון והקוד האישי <span dir="ltr">${esc(u.username || "")}</span> יימחקו לגמרי. ההזמנות והפעולות שלו נשארות.</p>
       <div class="sbtns"><button class="btn badb" id="udOk">מחק לגמרי</button><button class="btn ghost" id="sClose">ביטול</button></div>`;
   } else if (sh.type === "why") {
-    const R = S.money ? rangeOf(sh.per) : null, F = R && R.food;
+    const R = S.money ? rangeOf(sh.per, perM()) : null, F = R && R.food;
     const canClose = !!R && can.admin() && !IS_DEMO, cand = canClose ? noSalesDays(R) : [], marked = canClose ? closedMarked(sh.per) : [];
-    b = `<h3>על מה המספר מבוסס</h3>${F ? `<p class="cmeta"><bdi dir="ltr">Food cost ${fmt(F.best)}%</bdi>${!F.exact && F.wide ? ` · ${WIDE_TXT}` : ""}${basisTxt(fcBasis(S.money, R.from, R.to)) ? ` · ${basisTxt(fcBasis(S.money, R.from, R.to))}` : ""}</p>` : ""}
+    b = `<h3>על מה המספר מבוסס</h3>${F ? `<p class="cmeta"><bdi dir="ltr">Food cost ${fmt(F.best)}%</bdi>${!F.exact && F.wide ? ` · ${WIDE_TXT}` : ""}${basisTxt(fcBasis(perM(), R.from, R.to)) ? ` · ${basisTxt(fcBasis(perM(), R.from, R.to))}` : ""}</p>` : ""}
       <div class="grp">${R && R.reasons.length ? R.reasons.map((x) => (canClose && (x.k === "days" || x.k === "unk") && x.ks && x.ks.length ? `<button class="srow whyl whyb" data-whydays aria-expanded="${!!sh.open}"><span class="st">${whyLine(withCap(x, R), true)}</span><span class="schev" aria-hidden="true">‹</span></button>` : `<div class="srow whyl"><span class="st">${whyLine(withCap(x, R), true)}</span></div>`)).join("") : `<div class="srow whyl"><span class="st">לא מצאנו חוסרים בנתונים</span></div>`}</div>
       ${canClose && !cand.length && marked.length ? `<div class="grp"><button class="srow whyl whyb" data-whydays aria-expanded="${!!sh.open}"><span class="st">${marked.length === 1 ? "יום אחד סומן סגור" : `${num(marked.length)} ימים סומנו סגורים`}</span><span class="schev" aria-hidden="true">‹</span></button></div>` : ""}
       ${canClose && sh.open && cand.length ? `<h4 class="gh">ימים בלי מכירות</h4><div class="grp">${cand.map((k) => `<div class="srow wday"><span class="st"><b>${esc(DN[parse(k).getDay()])} <bdi dir="ltr">${esc(ddmm(parse(k)))}</bdi></b></span><button class="chip" data-closeday="${esc(k)}">היינו סגורים</button></div>`).join("")}</div>` : ""}
@@ -10287,8 +10358,8 @@ function viewSheet() {
     const th = themePref(), pn = mgrTeamOn() ? teamMgrList().pend.length : 0;
     /* v2: כל מה שהיה במסך ההגדרות — כאן. אותם מזהים, אותן בדיקות הרשאה כמו ב-viewSettings שהיה */
     const own = fnRole() === "owner" && !IS_DEMO, lg = (LANGS.find((x) => x[0] === LANG) || LANGS[0])[1];
+    /* החלפת מסעדה: רק בכפתור שליד השם למעלה. הגרסה: רק בשורה שמתחת ל"יציאה" (מופיעה גם בדמו) */
     const mgr = sec("ניהול", many ? "" : esc(siteOf(S.site).f), [
-      many ? row({ data: 'data-sitesw="1"', icon: ib(IC.users), t: "החלפת מסעדה", v: esc(siteOf(S.site).f), chev: true }) : "",
       can.group() ? row({ id: "ctlBtn", icon: ib(IC.shield), t: "חדר בקרה", chev: true }) : "",
       (can.admin() || can.group()) && !ovOn() ? row({ data: 'data-setp="room"', icon: ib(IC.speed), t: "נתונים", chev: true }) : "",
       mgrTeamOn() ? row({ data: 'data-setp="team"', icon: ib(IC.users), t: "צוות", right: pn ? `<i class="dwr-n" aria-label="${num(pn)} ממתינים">${num(pn)}</i>` : "", chev: true }) : "",
@@ -10312,7 +10383,7 @@ function viewSheet() {
       IS_DEMO ? "" : row({ id: "ideaBtn", icon: ib(IC.idea), t: "הצעה לשיפור", chev: true }),
       row({ id: "legalGo", icon: ib(IC.lock), t: "פרטיות ותנאי שימוש", chev: true }),
       IS_DEMO ? "" : row({ id: "aboutMizo", icon: ib(IC.info), t: "על מיזו", s: "מה מיזו עושה ולמי", chev: true }),
-      IS_DEMO ? "" : row({ data: 'data-setp="about"', icon: ib(IC.info), t: "אודות", v: `mizo ${APP_VER}`, chev: true }),
+      IS_DEMO ? "" : row({ data: 'data-setp="about"', icon: ib(IC.info), t: "אודות", chev: true }),
       ...(IS_DEMO ? [row({ id: "demoWa", icon: ib(IC.spark || IC.ai), t: "רוצים את זה במסעדה שלכם?", s: "דברו איתנו בוואטסאפ", chev: true })] : [])]); /* מערך: בניית הדמו מוסיפה לפניה את "החלפת תפקיד" */
     b = `<h3 class="sht">תפריט</h3>
       <div class="dwr-me"><span class="dwr-av" aria-hidden="true">${esc(initials(myName()))}</span><span class="dwr-who"><b>${esc(myName())}</b><small>${can.owner() ? "בעלים" : esc(roleLabel(S.profile, S.site))}${many ? "" : `, ${esc(siteOf(S.site).f)}`}</small></span>${many ? `<button class="dwr-site" data-sitesw="1" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : ""}</div>
@@ -10433,8 +10504,8 @@ function viewPmode() {
   /* מוכן עם חוסר: מציגים מה שהוכן באמת ו"חסר N" (לא את היעד בירוק) */
   const r = (it, g) => { const p = P[it.k] || {}, ms = madeSoFar(it.k), v = prodQty(it.k), cap = [g && p.short ? `<em>חסר ${num(p.short)}</em>` : "", !g && ms ? `הוכנו ${num(ms)}` : "", p.by && (ms || p.done) ? `<span>עודכן ע״י</span> ${esc(whoN(p.by))}` : ""].filter(Boolean).join(", ");
     return `<div class="pm-r${g ? (p.short ? " done short" : " done") : ""}" data-key="${esc(it.k)}"><span class="pm-n"><b>${esc(it.n)}</b>${cap ? `<small>${cap}</small>` : ""}</span><span class="pm-q">${num(g ? (p.made ?? v) : v - ms)}</span></div>`; };
-  let h = `<div class="pmode"><header class="pm-h"><div class="pm-ht"><b>${list.length && todo.length ? `נשארו ${todo.length}` : "ייצור"}</b><small>${esc(SN())}, ${dayName(S.day)} ${ddmm(parse(S.day))}${list.length ? `, ${done.length} מתוך ${list.length} מוכנות` : ""}</small></div>${S.pmQ ? `<div class="pm-q2" role="group" aria-label="לצאת ממסך ייצור?"><span>לצאת ממסך ייצור?</span><button class="pm-x" id="pmYes">יציאה</button><button class="pm-x" id="pmNo">ביטול</button></div>` : `<button class="pm-x" id="pmExit" aria-label="יציאה ממסך ייצור">יציאה</button>`}${list.length ? `<i class="pm-bar" style="--p:${Math.round((done.length / list.length) * 100)}%" aria-hidden="true"></i>` : ""}</header>`;
-  if (!ok) h += `<p class="pm-e">${S.order === null ? "טוען…" : `אין הזמנה מאושרת ליום הזה<button class="pm-x pm-go" id="pmOut">חזרה לייצור</button>`}</p>`;
+  let h = `<div class="pmode"><header class="pm-h"><div class="pm-ht"><b>${list.length && todo.length ? `נשארו ${todo.length}` : "ייצור"}</b><small>${esc(SN())}, ${dayName(S.day)} ${ddmm(parse(S.day))}${list.length ? `, ${done.length} מתוך ${list.length} מוכנות` : ""}</small></div>${S.pmQ ? `<div class="pm-q2" role="group" aria-label="לצאת ממסך ייצור?"><span>לצאת ממסך ייצור?</span><button class="pm-x" id="pmYes">יציאה</button><button class="pm-x" id="pmNo">ביטול</button></div>` : `<button class="pm-x" id="pmExit" ${ok ? "" : 'data-pmnow="1"'} aria-label="יציאה ממסך ייצור">יציאה</button>`}${list.length ? `<i class="pm-bar" style="--p:${Math.round((done.length / list.length) * 100)}%" aria-hidden="true"></i>` : ""}</header>`;
+  if (!ok) h += `<p class="pm-e">${S.order === null ? "טוען…" : `אין הזמנה מאושרת ליום הזה`}</p>`;
   else if (!todo.length) h += `<p class="pm-e">הכול מוכן למשלוח</p>`;
   grouped(todo, PROD_SEQ).forEach(([cat, rows]) => { h += `<h2 class="pm-c">${esc(cat)}</h2><div class="pm-l">${rows.map((it) => r(it, false)).join("")}</div>`; });
   if (done.length) h += `<h2 class="pm-c">מוכן</h2><div class="pm-l">${done.map((it) => r(it, true)).join("")}</div>`;
@@ -10481,10 +10552,11 @@ function viewApp() {
   const bk = S.tab === "dishes" && S.lab === "book" && perm("book") && !S.re;
   const RS = S.tab === "room" ? roomSites() : [], rk = roomK(RS);
   const rkSw = RS.length > 1 ? `<span class="popwrap"><button class="glassbtn cap" id="rkBtn" data-pop="rk" aria-haspopup="menu" aria-expanded="${S.pop === "rk"}">${esc((RS.find((x) => x.k === rk) || {}).f || "")} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>${S.pop === "rk" ? `<div class="pop" role="menu" aria-label="מסעדה">${RS.map((x) => `<button role="menuitemradio" data-rk="${esc(x.k)}" aria-pressed="${x.k === rk}">${esc(x.f)}</button>`).join("")}</div>` : ""}</span>` : "";
+  const ownDataTop = S.tab === "data" && homeOn() && fnRole() === "owner"; /* 12.12 גדי: בנתונים של הבעלים אותו פס עליון כמו בסקירה, עם הלוגו ותג "בעלים" */
   const sub2 = bk && S.rv ? (S.book && S.book[S.rv] && S.book[S.rv].ai === "review" && !canReview() ? "" : `<button class="navedit" id="rvEdit">עריכה</button>`) : bk && S.book && Object.keys(S.book).length ? `<button class="navedit" id="bNew">＋ חדש</button>` : S.tab === "settings" || S.tab === "control" || S.tab === "dishes" ? "" : `<span class="navend"><button class="avatar" id="menu" aria-label="תפריט" aria-haspopup="dialog">${esc(initials(myName()))}</button></span>`;
   if (S.tab === "home") return `<div class="glow ${glow}" aria-hidden="true"></div><header class="hm-hd"><div class="wrap">${homeTop()}${fnRole() === "owner" ? `<h1 class="hc-sr">סקירה</h1>` : `<h1 class="hm-hi">${esc(title)}</h1><p class="hm-date">${esc(new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }))}</p>`}</div></header>
     <main class="wrap ${S.enter || Date.now() < enterTill ? "enter" : ""}">${pendBan()}${body}</main>${navOn ? nav : ""}${viewSheet()}`;
-  return `<div class="glow ${glow}" aria-hidden="true"></div><header><div class="wrap"><div class="navbar">${back || rkSw || (mySites().length > 1 ? `<button class="glassbtn cap sitesw" id="siteSw" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : "<span></span>")}<b class="navtitle">${esc(title)}</b>${sub2 || "<span></span>"}</div>
+  return `<div class="glow ${glow}" aria-hidden="true"></div><header><div class="wrap">${ownDataTop ? homeTop() : `<div class="navbar">${back || rkSw || (mySites().length > 1 ? `<button class="glassbtn cap sitesw" id="siteSw" aria-label="החלפת מסעדה">${esc(siteOf(S.site).f)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>` : "<span></span>")}<b class="navtitle">${esc(title)}</b>${sub2 || "<span></span>"}</div>`}
       ${S.tab === "room" ? `<div class="ovtop">${MIZO}</div><p class="eyebrow">${esc(new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" }))}</p>` : IS_DEMO && !rkSw && mySites().length <= 1 && !back ? `<p class="eyebrow dsite">${esc(siteOf(S.site).f)}</p>` /* דמו: שם המסעדה שהמבקר בחר, מעל הכותרת */ : ""}<h1 class="lt">${esc(title)}</h1>${sub ? `<p class="lsub">${esc(sub)}</p>` : S.tab === "control" && !S.ctl ? `<p class="lsub">${MIZO}</p>` : ""}
       ${showDays ? `<div class="days" role="group" aria-label="יום משלוח"><i class="dpill" aria-hidden="true"></i>${days}</div>` : ""}</div></header>
     <main class="wrap ${S.enter || Date.now() < enterTill ? "enter" : ""}">${pendBan()}${body}</main>${barH}${navOn ? nav : ""}${coach}${viewSheet()}`;
@@ -11019,9 +11091,9 @@ app.addEventListener("click", (e) => {
   else if (t.id === "swap") { S.authMode = S.authMode === "login" ? "signup" : "login"; S.authErr = ""; render(); }
   else if (t.id === "logout") { clearTimeout(flushTimer); S.sheet = null; render(); document.querySelectorAll("#logout").forEach((b) => (b.disabled = true)); /* סבב 1: הלחיצה נקלטה, גם אם מחכים לשרת כמה שניות */ logout(); }
   else if (t.id === "pmBtn" && can.admin()) { S.pmode = true; S.pmQ = false; S.pmDay = todayKey(); S.sheet = null; S.tab = "prod"; S.set = null; render(); jumpTo(0); keepAwake(true); }
-  else if (t.id === "pmExit") { S.pmQ = true; render(); }
+  else if (t.id === "pmExit" && !t.dataset.pmnow) { S.pmQ = true; render(); }
   else if (t.id === "pmNo") { S.pmQ = false; render(); }
-  else if (t.id === "pmYes" || t.id === "pmOut") { S.pmode = false; S.pmQ = false; keepAwake(false); render(); jumpTo(0); }
+  else if (t.id === "pmYes" || t.id === "pmOut" || t.id === "pmExit") { /* 12.12 גדי: כפתור יציאה אחד. בלי הזמנה מאושרת אין מה לאבד, יוצאים בלי לשאול */ S.pmode = false; S.pmQ = false; keepAwake(false); render(); jumpTo(0); }
   else if (t.id === "menu") { S.sheet = { type: "drawer" }; render(); } /* v2: המגירה האחת */
   else if ((t.id === "dwShow" || t.id === "dwLang") && S.sheet && S.sheet.type === "drawer") { const k = t.id === "dwShow" ? "oshow" : "lang"; S.sheet[k] = !S.sheet[k]; render(); } /* v2: הרחבה בתוך המגירה, כמו מחשבונים */
   else if (t.id === "dwCalc" && homeOn() && S.sheet && S.sheet.type === "drawer") { S.sheet.calc = !S.sheet.calc; render(); }
@@ -11069,7 +11141,7 @@ app.addEventListener("click", (e) => {
   else if (d.closeday) setClosedDay(d.closeday, true);
   else if (d.openday) setClosedDay(d.openday, false);
   else if (t.id === "markAll") markAll();
-  else if (d.mym) { S.moneyYm = d.mym; render(); }
+  else if (d.mym) { S.moneyYm = d.mym; S.histAll = false; render(); } /* בורר התקופה בעמוד הנתונים: render → dataSync טוען רק אם צריך */
   else if (d.ctl) { S.ctl = d.ctl; S.enter = true; if (d.ctl === "log" || d.ctl === "reports") loadCtl(); render(); jumpTo(0); }
   else if (d.logf) { S.logF = d.logf; render(); }
   else if (d.prolesel) { S.permRole = d.prolesel; render(); }
@@ -11198,7 +11270,6 @@ app.addEventListener("click", (e) => {
   else if (t.id === "dcMove") moveOrderTo(sh.next);
   else if (t.id === "moveBtn") openMove();
   else if (d.moveto && sh && sh.type === "move") moveOrderTo(d.moveto);
-  else if (d.range) { S.range = +d.range; S.histAll = false; loadData(); }
   else if (d.orow) { S.openRow = S.openRow === d.orow ? null : d.orow; render(); }
   else if (d.oday) { S.openDay = S.openDay === d.oday ? null : d.oday; render(); }
   else if (d.delw && uiOk(t, null, can.admin() && S.tab === "data")) { const wid = d.delw, w0 = (S.data.waste || []).find((w) => w.id === wid); ask({ t: "למחוק את רישום הפחת?", ok: "מחיקה", danger: true }).then((ok) => { if (ok) runTransaction(db, async (tx) => {

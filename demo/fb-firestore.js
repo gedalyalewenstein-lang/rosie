@@ -46,7 +46,7 @@ function __apply(cur, val) {
   return undefined;
 }
 
-function colDocs(ref){const f=ref.wheres.filter(w=>w&&w.f!==undefined),ob=ref.wheres.find(w=>w&&w.ob),lm=ref.wheres.find(w=>w&&w.lim);let r=colDocs0(Object.assign({},ref,{wheres:f}));if(ob){r.sort((a,b)=>{const x=(a.data()||{})[ob.ob],y=(b.data()||{})[ob.ob];return (x>y?1:x<y?-1:0)*(ob.dir==="desc"?-1:1)})}if(lm)r=r.slice(0,lm.lim);return r}
+function colDocs(ref){const f=ref.wheres.filter(w=>w&&w.f!==undefined),ob=ref.wheres.find(w=>w&&w.ob),lm=ref.wheres.find(w=>w&&w.lim);let r=colDocs0(Object.assign({},ref,{wheres:f}));if(ob){r.sort((a,b)=>{const x=ob.ob==="__id__"?a.id:(a.data()||{})[ob.ob],y=ob.ob==="__id__"?b.id:(b.data()||{})[ob.ob];return (x>y?1:x<y?-1:0)*(ob.dir==="desc"?-1:1)})}if(lm)r=r.slice(0,lm.lim);return r}
 
 /* "השרת" של הדמו: Claude עונה, קורא קבלות ומכין דוחות — בתשובות מוכנות מראש */
 const S_=()=>window.__DEMO_STATS||{}, ils=(v)=>"₪"+Math.round(v).toLocaleString("en-US");
