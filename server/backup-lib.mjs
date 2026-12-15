@@ -2,7 +2,7 @@
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 
-// אוספים כלליים (לא של מסעדה אחת). rosie = כל השאר בשורש, מסעדה אחרת = sites/<מפתח>/...
+// אוספים כלליים (לא של מסעדה אחת). המסעדה הראשית = כל השאר בשורש, מסעדה אחרת = sites/<מפתח>/...
 export const GLOBAL = ["users", "deletions", "group", "broadcasts", "feedback", "errors", "waitlist", "siteRegistry", "pwReset"];
 
 // סוגי Firestore שלא עוברים JSON כמו שהם: תאריך שרת, נקודה, הפניה, בייטים
@@ -26,7 +26,7 @@ export function dec(v, T = {}) {
   return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, dec(x, T)]));
 }
 
-// ייצוא: כל האוספים, כולל תת-אוספים ומסמכים "ריקים" שיש להם תת-אוספים (כמו sites/jaco)
+// ייצוא: כל האוספים, כולל תת-אוספים ומסמכים "ריקים" שיש להם תת-אוספים (כמו sites/<מפתח>)
 // stat (לא חובה): stat.reads = כמה קריאות Firestore הגיבוי עלה (מסמכים + רשימות מסמכים + רשימות תת-אוספים) — למונה היומי
 // 2.17: deep=false (הגיבוי הלילי הרגיל) = לפי מבנה המסד שהחוקים מתירים: אוספים בשורש, ו-sites/<מפתח>/<אוסף>/<מסמך> בלבד.
 //   קריאה אחת לכל מסמך (במקום 3: מסמך + רשימת מסמכים + בדיקת תת-אוספים לכל מסמך). deep=true (ברירת המחדל כאן, ופעם בחודש בגיבוי) = הסריקה המלאה כמו קודם
@@ -87,7 +87,7 @@ export function unpack(buf, pass) {
   return JSON.parse(zlib.gunzipSync(raw).toString("utf8"));
 }
 
-// עובד שייך למסעדה: rosie = role פעיל, אחרת = sites.<מפתח>
+// עובד שייך למסעדה: המסעדה הראשית = role פעיל, אחרת = sites.<מפתח>
 const ACTIVE = ["rosie", "prod", "admin", "fmgr", "snap", "pending"];
 export const userOf = (d, site) => !!d && (site === "rosie" ? ACTIVE.includes(d.role) : !!(d.sites && d.sites[site]));
 // אילו מסמכים נכנסים לשחזור: הכול (כולל users, siteRegistry ו-settings/app של השורש), או מסעדה אחת.

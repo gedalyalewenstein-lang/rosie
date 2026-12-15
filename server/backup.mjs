@@ -1,4 +1,4 @@
-// גיבוי לילי: כל המסד (rosie, כל המסעדות, משתמשים והגדרות) לקובץ אחד מוצפן. רץ ב-GitHub Actions (backup.yml)
+// גיבוי לילי: כל המסד (המסעדה הראשית, כל המסעדות, משתמשים והגדרות) לקובץ אחד מוצפן. רץ ב-GitHub Actions (backup.yml)
 // המאגר החי ציבורי — לכן הקובץ תמיד מוצפן ב-BACKUP_KEY, ובלי המפתח אי אפשר לקרוא אותו
 import fs from "node:fs";
 import { exportAll, pack, needKey, countsOf, unpack, drill, usageKey, budgetCheck } from "./backup-lib.mjs";

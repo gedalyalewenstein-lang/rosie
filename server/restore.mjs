@@ -1,7 +1,7 @@
 // שחזור מגיבוי מוצפן. ברירת מחדל: רק מראה מה ישוחזר (כלום לא נכתב)
 //   node restore.mjs mizo-backup.enc                       ← תוכנית לכל המסד
-//   node restore.mjs mizo-backup.enc --site jaco           ← רק מסעדה אחת
-//   node restore.mjs mizo-backup.enc --site jaco --as test ← לתוך מסעדה אחרת (תרגיל, בלי לגעת בנתונים האמיתיים)
+//   node restore.mjs mizo-backup.enc --site <מפתח>        ← רק מסעדה אחת
+//   node restore.mjs mizo-backup.enc --site <מפתח> --as test ← לתוך מסעדה אחרת (תרגיל, בלי לגעת בנתונים האמיתיים)
 //   node restore.mjs mizo-backup.enc --drill               ← תרגיל שחזור מלא בזיכרון
 //   כתיבה באמת: --apply, וגם RESTORE_CONFIRM=<project_id של היעד>. היעד: FIREBASE_SERVICE_ACCOUNT_TARGET (או FIREBASE_SERVICE_ACCOUNT)
 // השחזור דורס מסמכים שבגיבוי ולא מוחק מסמכים אחרים. מסעדה אחת = הנתונים + העובדים שלה (users) + siteRegistry שלה.
