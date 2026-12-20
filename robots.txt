@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /*.mjs$
-Disallow: /server/
-Allow: /
-Sitemap: https://mizoik.co.il/sitemap.xml
