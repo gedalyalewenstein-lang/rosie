@@ -1,0 +1,47 @@
+name: העתקת מפתחות ל-Google Secret Manager (חד-פעמי)
+# רץ רק על הענף claude/sm-copy. לא מדפיס ערכים, רק שמות וסטטוס.
+on:
+  push:
+    branches: [claude/sm-copy]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Copy secrets
+        env:
+          SA: ${{ secrets.FIREBASE_DEPLOY_SA }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          BACKUP_KEY: ${{ secrets.BACKUP_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          V_AI_MODEL: ${{ vars.AI_MODEL }}
+          V_APP_URL: ${{ vars.APP_URL }}
+          V_CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          V_READS_SOFT: ${{ vars.READS_SOFT }}
+          V_READS_HARD: ${{ vars.READS_HARD }}
+          V_PHOTO_SHRINK: ${{ vars.PHOTO_SHRINK }}
+          V_SCAN_COLD_MIN: ${{ vars.SCAN_COLD_MIN }}
+          V_BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+        shell: bash
+        run: |
+          O=/tmp/out.txt; : > $O; P=mizo-db6f7
+          if [ -z "$SA" ]; then echo "FIREBASE_DEPLOY_SA missing" >> $O; else
+            umask 077; K=$(mktemp); printf '%s' "$SA" > "$K"
+            gcloud auth activate-service-account --key-file="$K" -q >/dev/null 2>&1 && echo auth=ok >> $O || echo auth=FAIL >> $O
+            gcloud services enable secretmanager.googleapis.com --project $P -q >/dev/null 2>&1 && echo api=ok >> $O || echo api=FAIL >> $O
+            for N in ANTHROPIC_API_KEY ANTHROPIC_WORKSPACE_ID BACKUP_KEY CF_API_TOKEN; do
+              V="${!N}"
+              if [ -z "$V" ]; then echo "$N=EMPTY_IN_GITHUB" >> $O; continue; fi
+              gcloud secrets describe $N --project $P >/dev/null 2>&1 || gcloud secrets create $N --project $P --replication-policy=automatic -q >/dev/null 2>&1
+              if printf '%s' "$V" | gcloud secrets versions add $N --project $P --data-file=- -q >/dev/null 2>&1; then echo "$N=copied len=${#V}" >> $O; else echo "$N=FAIL" >> $O; fi
+            done
+            rm -f "$K"
+          fi
+          echo "--- vars (not secret)" >> $O
+          for N in AI_MODEL APP_URL CF_ACCOUNT_ID READS_SOFT READS_HARD PHOTO_SHRINK SCAN_COLD_MIN BACKUP_BUCKET; do v="V_$N"; echo "$N=${!v}" >> $O; done
+          cd /tmp && rm -rf r && mkdir r && cd r && git init -q && git checkout -q -b sm-results && cp $O results.txt && git add results.txt
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm sm
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sm-results
