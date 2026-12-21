@@ -10,6 +10,7 @@ concurrency:
 jobs:
   # רשימת המסעדות: rosie ו-jaco + כל מסעדה שנוספה מחדר הבקרה (siteRegistry). תקלה → rosie ו-jaco בלבד
   sites:
+    if: false  # 21.12: השרת עבר ל-Cloud Functions (mizo-db6f7). לחזרה: למחוק את שתי שורות if: false
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -34,7 +35,7 @@ jobs:
         run: node sites.mjs
   notify:
     needs: sites
-    if: always()
+    if: false  # 21.12: השרת עבר ל-Cloud Functions. לחזרה: if: always()
     permissions:
       contents: write  # רק בשביל "Keep schedule alive" (commit אחד כל 40 יום)
     runs-on: ubuntu-latest
